@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GST Calculator India – Add or Remove GST | MoneyTools</title><meta name="description" content="Calculate GST amount and total price by adding GST or extracting GST included in a price.">
+<link rel="canonical" href="https://moneytools-five.vercel.app/gst-calculator.html"><meta name="theme-color" content="#123c69">
+<style>
+:root{--primary:#123c69;--secondary:#1769aa;--bg:#f4f7fb;--text:#243247;--muted:#65758b;--border:#dce4ee}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--primary);color:white;text-align:center;padding:24px 14px}header h1{margin:0;font-size:30px}
+header p{margin:6px 0 0;color:#e1edfa}main{max-width:820px;margin:22px auto;padding:0 14px}
+.card{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;margin-bottom:17px}
+h2,h3{color:var(--primary)}label{display:block;font-weight:bold;margin:13px 0 5px}
+input,select{width:100%;min-height:46px;padding:10px;border:1px solid #bdcbd9;border-radius:8px;font-size:16px}
+button{width:100%;min-height:48px;margin-top:17px;background:var(--secondary);color:white;border:0;border-radius:8px;font-weight:bold;font-size:16px}
+.result{margin-top:16px;padding:14px;background:#edf7ff;border-left:4px solid var(--secondary);border-radius:7px}
+.small{color:var(--muted);font-size:13px}.notice{padding:13px;background:#fff8e7;border-left:4px solid #d69b22}
+a{color:var(--secondary);overflow-wrap:anywhere}footer{text-align:center;background:var(--primary);color:white;padding:20px}
+footer a{color:#dceeff;margin:0 8px}
+</style></head><body>
+<header><h1>MoneyTools</h1><p>Free financial calculators and simple guides for everyone</p></header>
+<main><section class="card"><h2>GST Calculator</h2><p>Calculate the GST component of an amount. Select whether to add GST to a base price or remove GST from a tax-inclusive price.</p>
+<label for="a">Amount (₹)</label><input id="a" type="number" min="0" value="1000">
+<label for="r">GST rate (%)</label><input id="r" type="number" min="0" max="1000" value="18">
+<label for="mode">Calculation</label><select id="mode"><option value="add">Add GST</option><option value="remove">Remove GST</option></select>
+<button id="go">Calculate GST</button><div id="result" class="result" aria-live="polite"></div></section>
+<section class="card"><h2>How GST calculation works</h2><p>When adding GST, the tax is calculated as base amount multiplied by the rate. The tax is then added to the base amount. When removing GST from a tax-inclusive total, the base amount is calculated by dividing the total by one plus the tax rate.</p>
+<h3>Important GST information for India</h3><p>The applicable GST rate depends on the classification of the goods or services and current government notifications. This calculator does not determine the legally correct rate for a particular product, service or transaction.</p>
+<p>Verify current information through the <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">official GST Portal</a>, <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">CBIC</a> and <a href="https://gstcouncil.gov.in/" target="_blank" rel="noopener noreferrer">GST Council</a>.</p>
+<p class="notice">Tax rates, exemptions and rules can change. MoneyTools does not automatically sync government updates. This tool is for calculation only, not tax advice.</p></section>
+<section class="card"><p>Related: <a href="/percentage-calculator.html">percentage calculator</a>, <a href="/emi-calculator.html">EMI calculator</a>, <a href="/sip-calculator.html">SIP calculator</a>.</p></section></main>
+<footer><p>© <span id="year"></span> MoneyTools</p>
+<a href="/">Home</a><a href="/emi-calculator.html">EMI</a><a href="/sip-calculator.html">SIP</a>
+<a href="/gst-calculator.html">GST</a><a href="/percentage-calculator.html">Percentage</a>
+<a href="/privacy-policy.html">Privacy</a></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+const n=id=>Number(document.getElementById(id).value),money=x=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(x);
+document.getElementById('go').onclick=()=>{let a=n('a'),r=n('r'),mode=document.getElementById('mode').value,o=document.getElementById('result');
+if(!Number.isFinite(a)||a<0||!Number.isFinite(r)||r<0||r>1000){o.textContent='Enter a non-negative amount and a GST rate from 0 to 1,000%.';return}
+let base,gst,total;if(mode==='add'){base=a;gst=base*r/100;total=base+gst}else{total=a;base=total/(1+r/100);gst=total-base}
+o.innerHTML='<b>Amount before GST:</b> '+money(base)+'<br><b>GST amount:</b> '+money(gst)+'<br><b>Total amount:</b> '+money(total);
+};document.getElementById('go').click();
+</script>
+</body></html>

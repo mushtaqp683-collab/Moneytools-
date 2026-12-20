@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIP Calculator – Estimate Monthly Investment Growth | MoneyTools</title><meta name="description" content="Estimate the possible future value of a monthly SIP investment, total invested amount and illustrative gain.">
+<link rel="canonical" href="https://moneytools-five.vercel.app/sip-calculator.html"><meta name="theme-color" content="#123c69">
+<style>
+:root{--primary:#123c69;--secondary:#1769aa;--bg:#f4f7fb;--text:#243247;--muted:#65758b;--border:#dce4ee}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--primary);color:white;text-align:center;padding:24px 14px}header h1{margin:0;font-size:30px}
+header p{margin:6px 0 0;color:#e1edfa}main{max-width:820px;margin:22px auto;padding:0 14px}
+.card{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;margin-bottom:17px}
+h2,h3{color:var(--primary)}label{display:block;font-weight:bold;margin:13px 0 5px}
+input,select{width:100%;min-height:46px;padding:10px;border:1px solid #bdcbd9;border-radius:8px;font-size:16px}
+button{width:100%;min-height:48px;margin-top:17px;background:var(--secondary);color:white;border:0;border-radius:8px;font-weight:bold;font-size:16px}
+.result{margin-top:16px;padding:14px;background:#edf7ff;border-left:4px solid var(--secondary);border-radius:7px}
+.small{color:var(--muted);font-size:13px}.notice{padding:13px;background:#fff8e7;border-left:4px solid #d69b22}
+a{color:var(--secondary);overflow-wrap:anywhere}footer{text-align:center;background:var(--primary);color:white;padding:20px}
+footer a{color:#dceeff;margin:0 8px}
+</style></head><body>
+<header><h1>MoneyTools</h1><p>Free financial calculators and simple guides for everyone</p></header>
+<main><section class="card"><h2>SIP Calculator</h2><p>Estimate how regular monthly investments may grow over time at an assumed annual return. The result is an illustration, not a prediction.</p>
+<label for="m">Monthly investment (₹)</label><input id="m" type="number" min="0.01" value="2000">
+<label for="r">Expected annual return (%)</label><input id="r" type="number" min="0" step="any" value="12">
+<label for="y">Investment period (years)</label><input id="y" type="number" min="0.01" value="10">
+<button id="go">Calculate SIP</button><div id="result" class="result" aria-live="polite"></div>
+<p class="notice"><b>Risk warning:</b> SIP returns are not guaranteed. Mutual fund investments are subject to market risks, and the value can fall as well as rise.</p></section>
+<section class="card"><h2>How this SIP estimate works</h2><p>The calculator assumes a fixed contribution every month and a constant illustrative monthly rate derived from the annual return assumption. Contributions are assumed to be made at the beginning of each month. Real market returns vary and are not smooth or fixed.</p>
+<h3>Invested amount and estimated gain</h3><p>Invested amount is the monthly contribution multiplied by the number of months. Estimated gain is the projected value minus the invested amount. It is not a guaranteed profit.</p>
+<h3>Before investing</h3><p>Consider your goals, time horizon, ability to tolerate losses, fund costs and diversification. Read scheme documents and consult a qualified financial professional if needed.</p></section>
+<section class="card"><p>Other tools: <a href="/emi-calculator.html">EMI calculator</a>, <a href="/gst-calculator.html">GST calculator</a>, <a href="/percentage-calculator.html">percentage calculator</a>.</p></section></main>
+<footer><p>© <span id="year"></span> MoneyTools</p>
+<a href="/">Home</a><a href="/emi-calculator.html">EMI</a><a href="/sip-calculator.html">SIP</a>
+<a href="/gst-calculator.html">GST</a><a href="/percentage-calculator.html">Percentage</a>
+<a href="/privacy-policy.html">Privacy</a></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+const n=id=>Number(document.getElementById(id).value),money=x=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(x);
+document.getElementById('go').onclick=()=>{let m=n('m'),r=n('r'),y=n('y'),o=document.getElementById('result');
+if(!(m>0)||!Number.isFinite(r)||r<0||!(y>0)){o.textContent='Enter a positive monthly investment and period, and a non-negative return.';return}
+let months=y*12;if(!Number.isFinite(months)||months>12000){o.textContent='Please enter a valid period up to 1,000 years.';return}
+let rate=r/1200,invested=m*months,growth=Math.pow(1+rate,months),value=rate===0?invested:m*((growth-1)/rate)*(1+rate);
+if(!Number.isFinite(value)){o.textContent='Values are too large. Please enter smaller numbers.';return}
+o.innerHTML='<b>Invested amount:</b> '+money(invested)+'<br><b>Estimated value:</b> '+money(value)+'<br><b>Estimated gain:</b> '+money(value-invested);
+};document.getElementById('go').click();
+</script>
+</body></html>

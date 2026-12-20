@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://moneytools-five.vercel.app/</loc>
-  </url>
+  <url><loc>https://moneytools-five.vercel.app/</loc></url>
+  <url><loc>https://moneytools-five.vercel.app/emi-calculator.html</loc></url>
+  <url><loc>https://moneytools-five.vercel.app/sip-calculator.html</loc></url>
+  <url><loc>https://moneytools-five.vercel.app/gst-calculator.html</loc></url>
+  <url><loc>https://moneytools-five.vercel.app/percentage-calculator.html</loc></url>
+  <url><loc>https://moneytools-five.vercel.app/emi-calculation-guide.html</loc></url>
+  <url><loc>https://moneytools-five.vercel.app/sip-investment-guide.html</loc></url>
+  <url><loc>https://moneytools-five.vercel.app/gst-guide-india.html</loc></url>
+  <url><loc>https://moneytools-five.vercel.app/percentage-guide.html</loc></url>
 </urlset>
