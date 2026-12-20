@@ -4,291 +4,1761 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MoneyTools – Free EMI, SIP, GST & Percentage Calculators + Guides</title>
-<meta name="description" content="Free online EMI, SIP, GST and percentage calculators, plus simple guides on loans, investments and GST in India.">
+
+<title>MoneyTools – Free EMI, SIP, GST & Percentage Calculators</title>
+
+<meta name="description" content="Free online EMI, SIP, GST and percentage calculators with simple financial guides for India.">
+
 <meta name="google-site-verification" content="ttd0fvmkrFUPDSqxzktc3LyX3szdIuLKNcXvHzj7RtM" />
+
+<meta name="theme-color" content="#123c69">
+
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: #f4f6f9; color: #1a1a1a; line-height: 1.6; }
-  header { background: #0d6efd; color: #fff; padding: 18px 16px; text-align: center; }
-  header h1 { font-size: 1.4rem; }
-  header p { font-size: .85rem; opacity: .9; }
-  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px; background: #fff; border-bottom: 1px solid #e0e0e0; position: sticky; top: 0; z-index: 10; }
-  nav button { border: 1px solid #0d6efd; background: #fff; color: #0d6efd; padding: 8px 14px; border-radius: 20px; font-size: .85rem; cursor: pointer; }
-  nav button.active { background: #0d6efd; color: #fff; }
-  main { max-width: 720px; margin: 0 auto; padding: 16px; }
-  .tool, .article { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.06); display: none; }
-  .tool.active, .article.active { display: block; }
-  .tool h2, .article h2 { font-size: 1.2rem; margin-bottom: 4px; }
-  .sub { font-size: .8rem; color: #666; margin-bottom: 16px; }
-  label { display: block; font-size: .85rem; font-weight: 600; margin: 12px 0 4px; }
-  input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
-  input:focus { outline: 2px solid #0d6efd; border-color: transparent; }
-  .result { margin-top: 18px; background: #eef5ff; border-radius: 10px; padding: 14px; }
-  .result .row { display: flex; justify-content: space-between; padding: 6px 0; font-size: .95rem; }
-  .result .row.big { font-weight: 700; font-size: 1.1rem; border-top: 1px solid #cfe0ff; margin-top: 6px; padding-top: 10px; }
-  .note { font-size: .75rem; color: #777; margin-top: 14px; }
-  .article h3 { font-size: 1rem; margin: 18px 0 6px; }
-  .article p { font-size: .92rem; margin-bottom: 10px; color: #333; }
-  .article ul { margin: 8px 0 12px 20px; font-size: .92rem; }
-  .article li { margin-bottom: 6px; }
-  .article .back { display: inline-block; margin-bottom: 12px; color: #0d6efd; font-size: .85rem; cursor: pointer; text-decoration: underline; background: none; border: none; padding: 0; }
-  footer { text-align: center; font-size: .75rem; color: #888; padding: 24px 16px; }
+:root {
+  --primary: #123c69;
+  --secondary: #1769aa;
+  --background: #f4f7fb;
+  --white: #ffffff;
+  --text: #243247;
+  --muted: #65758b;
+  --border: #dce4ee;
+  --success: #087443;
+  --danger: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--primary);
+  color: white;
+  padding: 25px 16px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(25px, 5vw, 36px);
+}
+
+header p {
+  margin: 8px 0 0;
+  color: #e1edfa;
+}
+
+nav {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+nav button {
+  background: #edf3fa;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  min-height: 42px;
+}
+
+nav button.active,
+nav button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+main {
+  width: 100%;
+  max-width: 850px;
+  margin: 22px auto;
+  padding: 0 14px;
+}
+
+section.page {
+  display: none;
+}
+
+section.page.active {
+  display: block;
+}
+
+.card {
+  background: var(--white);
+  padding: 22px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(20, 45, 75, 0.04);
+}
+
+h2 {
+  color: var(--primary);
+  margin-top: 0;
+}
+
+h3 {
+  color: var(--secondary);
+}
+
+label {
+  display: block;
+  margin: 14px 0 5px;
+  font-weight: bold;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid #bdcbd9;
+  border-radius: 8px;
+  font-size: 16px;
+  color: var(--text);
+  background: white;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #83b8eb;
+  border-color: var(--secondary);
+}
+
+.calculate {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  min-height: 48px;
+  background: var(--secondary);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.calculate:hover {
+  background: var(--primary);
+}
+
+.result {
+  display: none;
+  margin-top: 18px;
+  padding: 15px;
+  background: #edf7ff;
+  border-left: 4px solid var(--secondary);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.result p {
+  margin: 6px 0;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: bold;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.notice {
+  background: #fff8e7;
+  border-left: 4px solid #d69b22;
+  padding: 13px;
+  border-radius: 7px;
+  margin: 15px 0;
+}
+
+a {
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: var(--primary);
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+  margin-top: 35px;
+}
+
+footer a {
+  color: #dceeff;
+  margin: 5px 9px;
+  display: inline-block;
+}
+
+footer p {
+  font-size: 13px;
+  color: #e1edfa;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 20px 12px;
+  }
+
+  nav {
+    gap: 5px;
+    padding: 8px 5px;
+  }
+
+  nav button {
+    flex: 1 1 28%;
+    padding: 9px 5px;
+    font-size: 13px;
+  }
+
+  main {
+    padding: 0 10px;
+    margin-top: 14px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 11px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <h1>MoneyTools</h1>
-  <p>Free Calculators & Money Guides</p>
+  <p>Free financial calculators and simple guides for everyone</p>
 </header>
-<nav>
-  <button class="active" data-tool="emi">EMI</button>
-  <button data-tool="sip">SIP</button>
-  <button data-tool="gst">GST</button>
-  <button data-tool="pct">Percentage</button>
-  <button data-tool="blog">Guides</button>
+
+<nav aria-label="Main navigation">
+  <button class="active" data-page="emi">EMI</button>
+  <button data-page="sip">SIP</button>
+  <button data-page="gst">GST</button>
+  <button data-page="percentage">Percentage</button>
+  <button data-page="guides">Guides</button>
+  <button data-page="about">About</button>
+  <button data-page="contact">Contact</button>
+  <button data-page="privacy">Privacy</button>
 </nav>
+
 <main>
 
-  <!-- EMI -->
-  <section class="tool active" id="emi">
+<!-- EMI CALCULATOR -->
+<section id="emi" class="page active">
+  <div class="card">
     <h2>EMI Calculator</h2>
-    <p class="sub">Calculate your monthly loan installment.</p>
-    <label>Loan Amount (₹)</label>
-    <input type="number" id="emiP" placeholder="e.g. 500000" min="0">
-    <label>Annual Interest Rate (%)</label>
-    <input type="number" id="emiR" placeholder="e.g. 9.5" min="0" step="0.01">
-    <label>Loan Tenure (years)</label>
-    <input type="number" id="emiT" placeholder="e.g. 5" min="0" step="0.5">
-    <div class="result" id="emiOut" style="display:none">
-      <div class="row"><span>Monthly EMI</span><span id="emiEmi">₹0</span></div>
-      <div class="row"><span>Total Interest</span><span id="emiInt">₹0</span></div>
-      <div class="row big"><span>Total Payment</span><span id="emiTot">₹0</span></div>
-    </div>
-    <p class="note">Formula: EMI = P × r × (1+r)^n / ((1+r)^n − 1), where r = monthly rate, n = months.</p>
-  </section>
+    <p>Calculate your estimated monthly loan payment.</p>
 
-  <!-- SIP -->
-  <section class="tool" id="sip">
+    <label for="emiP">Loan amount (₹)</label>
+    <input id="emiP" type="number" min="1" step="any" value="500000">
+
+    <label for="emiR">Annual interest rate (%)</label>
+    <input id="emiR" type="number" min="0" step="any" value="9.5">
+
+    <label for="emiT">Loan tenure (years)</label>
+    <input id="emiT" type="number" min="0.01" step="any" value="5">
+
+    <button class="calculate" id="emiBtn">Calculate EMI</button>
+
+    <div class="result" id="emiResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- SIP CALCULATOR -->
+<section id="sip" class="page">
+  <div class="card">
     <h2>SIP Calculator</h2>
-    <p class="sub">Estimate your mutual fund SIP returns.</p>
-    <label>Monthly Investment (₹)</label>
-    <input type="number" id="sipM" placeholder="e.g. 5000" min="0">
-    <label>Expected Annual Return (%)</label>
-    <input type="number" id="sipR" placeholder="e.g. 12" min="0" step="0.1">
-    <label>Investment Period (years)</label>
-    <input type="number" id="sipY" placeholder="e.g. 10" min="0" step="0.5">
-    <div class="result" id="sipOut" style="display:none">
-      <div class="row"><span>Invested Amount</span><span id="sipInv">₹0</span></div>
-      <div class="row"><span>Estimated Returns</span><span id="sipRet">₹0</span></div>
-      <div class="row big"><span>Total Value</span><span id="sipTot">₹0</span></div>
-    </div>
-    <p class="note">Formula: M × [((1+i)^n − 1) / i] × (1+i), i = monthly rate, n = months.</p>
-  </section>
+    <p>Estimate the possible future value of monthly investments.</p>
 
-  <!-- GST -->
-  <section class="tool" id="gst">
+    <label for="sipM">Monthly investment (₹)</label>
+    <input id="sipM" type="number" min="1" step="any" value="2000">
+
+    <label for="sipR">Expected annual return (%)</label>
+    <input id="sipR" type="number" min="0" step="any" value="12">
+
+    <label for="sipY">Investment period (years)</label>
+    <input id="sipY" type="number" min="0.01" step="any" value="10">
+
+    <button class="calculate" id="sipBtn">Calculate SIP</button>
+
+    <div class="result" id="sipResult" aria-live="polite"></div>
+
+    <p class="small">
+      Calculation assumes monthly investments are made at the beginning
+      of each month. Actual investment returns are not fixed.
+    </p>
+
+    <div class="notice">
+      <strong>Important:</strong> SIP calculator results are estimates,
+      not guaranteed returns. Mutual fund investments are subject to
+      market risks. Actual returns may be higher or lower, and you may
+      lose money.
+    </div>
+  </div>
+</section>
+
+<!-- GST CALCULATOR -->
+<section id="gst" class="page">
+  <div class="card">
     <h2>GST Calculator</h2>
-    <p class="sub">Add or remove GST from an amount.</p>
-    <label>Amount (₹)</label>
-    <input type="number" id="gstA" placeholder="e.g. 1000" min="0">
-    <label>GST Rate (%)</label>
-    <input type="number" id="gstR" placeholder="e.g. 18" min="0" step="0.1">
-    <label>Mode</label>
+    <p>Calculate GST addition or removal from an amount.</p>
+
+    <label for="gstA">Amount (₹)</label>
+    <input id="gstA" type="number" min="0" step="any" value="1000">
+
+    <label for="gstR">GST rate (%)</label>
+    <input id="gstR" type="number" min="0" step="any" value="18">
+
+    <label for="gstMode">Calculation type</label>
     <select id="gstMode">
-      <option value="add">Add GST (amount is pre-GST)</option>
-      <option value="remove">Remove GST (amount includes GST)</option>
+      <option value="add">Add GST</option>
+      <option value="remove">Remove GST</option>
     </select>
-    <div class="result" id="gstOut" style="display:none">
-      <div class="row"><span>Base Amount</span><span id="gstBase">₹0</span></div>
-      <div class="row"><span>GST Amount</span><span id="gstAmt">₹0</span></div>
-      <div class="row big"><span>Total Amount</span><span id="gstTot">₹0</span></div>
-    </div>
-  </section>
 
-  <!-- Percentage -->
-  <section class="tool" id="pct">
+    <button class="calculate" id="gstBtn">Calculate GST</button>
+
+    <div class="result" id="gstResult" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <h2>GST Information in India</h2>
+    <p>
+      GST is an indirect tax applied to the supply of goods and services
+      in India. Applicable rates depend on the product or service and
+      the relevant government notifications.
+    </p>
+
+    <div class="notice">
+      GST rates, exemptions and rules can change. Do not rely on an
+      old rate list when preparing an invoice or filing a tax return.
+      Always verify the current applicable rate through official
+      government information.
+    </div>
+
+    <h3>Official GST information</h3>
+    <ul>
+      <li>
+        <a href="https://www.gst.gov.in/" target="_blank" rel="noopener">
+          Official GST Portal
+        </a>
+      </li>
+      <li>
+        <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener">
+          Central Board of Indirect Taxes and Customs (CBIC)
+        </a>
+      </li>
+      <li>
+        <a href="https://gstcouncil.gov.in/" target="_blank" rel="noopener">
+          GST Council
+        </a>
+      </li>
+    </ul>
+
+    <p class="small">
+      MoneyTools does not automatically receive government tax updates.
+      Please check official notifications for the latest rules.
+    </p>
+  </div>
+</section>
+
+<!-- PERCENTAGE CALCULATOR -->
+<section id="percentage" class="page">
+  <div class="card">
     <h2>Percentage Calculator</h2>
-    <p class="sub">Quick percentage calculations.</p>
-    <label>What is X% of Y?</label>
-    <div style="display:flex;gap:8px;">
-      <input type="number" id="pX" placeholder="X %" style="flex:1">
-      <input type="number" id="pY" placeholder="Y" style="flex:1">
+
+    <label for="percentMode">Calculation type</label>
+    <select id="percentMode">
+      <option value="of">What is X% of Y?</option>
+      <option value="change">Percentage increase or decrease</option>
+    </select>
+
+    <div id="percentOfFields">
+      <label for="pX">Percentage (%)</label>
+      <input id="pX" type="number" step="any" value="10">
+
+      <label for="pY">Amount (₹ or number)</label>
+      <input id="pY" type="number" step="any" value="1000">
     </div>
-    <div class="result" id="pctOut" style="display:none">
-      <div class="row big"><span>Result</span><span id="pctRes">0</span></div>
+
+    <div id="percentChangeFields" style="display:none">
+      <label for="oldValue">Old value</label>
+      <input id="oldValue" type="number" min="0.000001" step="any" value="100">
+
+      <label for="newValue">New value</label>
+      <input id="newValue" type="number" min="0" step="any" value="120">
     </div>
-  </section>
 
-  <!-- Blog index -->
-  <section class="article" id="blog">
-    <h2>Money Guides</h2>
-    <p class="sub">Simple, practical explainers.</p>
-    <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
-      <button class="postLink" data-post="post1" style="text-align:left;padding:14px;border:1px solid #e0e0e0;border-radius:10px;background:#fff;cursor:pointer;font-size:.95rem;">📘 How EMI is calculated (with formula and examples)</button>
-      <button class="postLink" data-post="post2" style="text-align:left;padding:14px;border:1px solid #e0e0e0;border-radius:10px;background:#fff;cursor:pointer;font-size:.95rem;">📈 SIP vs lump sum: which is better?</button>
-      <button class="postLink" data-post="post3" style="text-align:left;padding:14px;border:1px solid #e0e0e0;border-radius:10px;background:#fff;cursor:pointer;font-size:.95rem;">🧾 GST rates in India explained</button>
-      <button class="postLink" data-post="post4" style="text-align:left;padding:14px;border:1px solid #e0e0e0;border-radius:10px;background:#fff;cursor:pointer;font-size:.95rem;">➗ How to calculate percentage increase/decrease</button>
-    </div>
-  </section>
+    <button class="calculate" id="percentBtn">Calculate Percentage</button>
 
-  <!-- Post 1 -->
-  <section class="article" id="post1">
-    <button class="back" data-back>← Back to guides</button>
-    <h2>How EMI is calculated (with formula and examples)</h2>
-    <p>An EMI (Equated Monthly Installment) is the fixed amount you pay every month to repay a loan. It includes both principal and interest.</p>
-    <h3>The formula</h3>
-    <p><strong>EMI = P × r × (1+r)^n / ((1+r)^n − 1)</strong></p>
-    <ul>
-      <li><strong>P</strong> = loan amount (principal)</li>
-      <li><strong>r</strong> = monthly interest rate = annual rate ÷ 12 ÷ 100</li>
-      <li><strong>n</strong> = total number of months</li>
-    </ul>
-    <h3>Example</h3>
-    <p>Loan of ₹5,00,000 at 9.5% for 5 years:</p>
-    <ul>
-      <li>r = 9.5 ÷ 12 ÷ 100 = 0.007917</li>
-      <li>n = 5 × 12 = 60</li>
-      <li>EMI ≈ ₹10,498</li>
-      <li>Total payment ≈ ₹6,29,880 → interest ≈ ₹1,29,880</li>
-    </ul>
-    <p>Use the EMI calculator on this site to try your own numbers.</p>
-  </section>
+    <div class="result" id="percentResult" aria-live="polite"></div>
+  </div>
+</section>
 
-  <!-- Post 2 -->
-  <section class="article" id="post2">
-    <button class="back" data-back>← Back to guides</button>
-    <h2>SIP vs lump sum: which is better?</h2>
-    <p>A <strong>SIP</strong> invests a fixed amount every month. A <strong>lump sum</strong> invests a large amount all at once.</p>
-    <h3>When SIP works well</h3>
-    <ul>
-      <li>You earn monthly and want to invest regularly</li>
-      <li>You want to average out market ups and downs (rupee-cost averaging)</li>
-      <li>You're building a habit over years</li>
-    </ul>
-    <h3>When lump sum works well</h3>
-    <ul>
-      <li>You have a large idle amount and a long horizon</li>
-      <li>Markets are relatively low or fairly valued</li>
-      <li>You won't panic during short-term drops</li>
-    </ul>
-    <p>For most salaried investors, SIP is simpler and more disciplined. Use the SIP calculator to estimate returns at different rates and periods.</p>
-  </section>
+<!-- GUIDES -->
+<section id="guides" class="page">
 
-  <!-- Post 3 -->
-  <section class="article" id="post3">
-    <button class="back" data-back>← Back to guides</button>
-    <h2>GST rates in India explained</h2>
-    <p>GST (Goods and Services Tax) is a destination-based tax on goods and services. Common slabs are <strong>0%, 5%, 12%, 18%, and 28%</strong>.</p>
-    <h3>Typical examples</h3>
-    <ul>
-      <li>Essential food items: 0% or 5%</li>
-      <li>Restaurant meals, some electronics: 5%–18%</li>
-      <li>Most services (consulting, IT, etc.): 18%</li>
-      <li>Luxury goods, tobacco, some vehicles: 28% + cess</li>
-    </ul>
-    <h3>Adding vs removing GST</h3>
-    <ul>
-      <li><strong>Add GST:</strong> base × (1 + rate/100)</li>
-      <li><strong>Remove GST:</strong> total ÷ (1 + rate/100)</li>
-    </ul>
-    <p>Rates change with government notifications — always verify the latest slab for your product or service.</p>
-  </section>
+  <div class="card">
+    <h2>Simple Financial Guides</h2>
 
-  <!-- Post 4 -->
-  <section class="article" id="post4">
-    <button class="back" data-back>← Back to guides</button>
-    <h2>How to calculate percentage increase/decrease</h2>
-    <p>Percentage change tells you how much a value grew or shrank relative to its original value.</p>
-    <h3>Formula</h3>
-    <p><strong>% change = ((New − Old) ÷ Old) × 100</strong></p>
-    <ul>
-      <li>Positive result = increase</li>
-      <li>Negative result = decrease</li>
-    </ul>
-    <h3>Examples</h3>
-    <ul>
-      <li>Price goes from ₹200 to ₹250 → ((250−200)/200)×100 = <strong>+25%</strong></li>
-      <li>Price goes from ₹500 to ₹400 → ((400−500)/500)×100 = <strong>−20%</strong></li>
-    </ul>
-    <p>Note: a 20% decrease does not reverse with a 20% increase — ₹500 → ₹400 → ₹480, not ₹500. This is a common trap.</p>
-  </section>
+    <h3>1. How is EMI calculated?</h3>
+    <p>
+      EMI means Equated Monthly Instalment. It is the amount paid
+      every month towards a loan.
+    </p>
+    <p>
+      The EMI depends on the principal amount, interest rate and
+      loan duration.
+    </p>
+    <p>
+      For a loan of ₹5,00,000 at an annual interest rate of 9.5%
+      for 5 years, the monthly EMI is approximately ₹10,501.
+      The actual lender amount may differ because of fees,
+      rounding or loan terms.
+    </p>
+
+    <h3>2. SIP vs Lump Sum</h3>
+    <p>
+      SIP means Systematic Investment Plan. It allows an investor
+      to invest a fixed amount regularly, such as every month.
+    </p>
+    <p>
+      A lump sum investment means investing a larger amount at
+      one time. Both approaches carry investment risk.
+    </p>
+    <p>
+      SIP does not guarantee profits or protect against market losses.
+    </p>
+
+    <h3>3. Understanding GST</h3>
+    <p>
+      GST is a tax on the supply of goods and services. The applicable
+      rate depends on the classification and current government rules.
+    </p>
+    <p>
+      Rates and exemptions may change through official notifications.
+      Always check the GST Portal, CBIC or GST Council before using
+      a rate for business or tax purposes.
+    </p>
+
+    <h3>4. How to calculate percentage increase or decrease</h3>
+    <p>
+      Percentage change = ((New Value - Old Value) / Old Value) × 100.
+    </p>
+    <p>
+      Example: If a price increases from ₹100 to ₹120, the increase
+      is 20%.
+    </p>
+    <p>
+      If a price decreases from ₹100 to ₹80, the decrease is 20%.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Financial Disclaimer</h2>
+    <p>
+      MoneyTools calculators provide estimates for educational
+      and informational purposes only.
+    </p>
+    <p>
+      Loan EMI calculations may not include processing fees,
+      insurance, penalties or other lender charges.
+    </p>
+    <p>
+      SIP returns are not guaranteed. Mutual fund returns depend
+      on market performance and can be negative.
+    </p>
+    <p>
+      Nothing on this website should be treated as personal
+      financial, investment, legal or tax advice. Consult a
+      qualified professional before making important decisions.
+    </p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <div class="card">
+    <h2>About MoneyTools</h2>
+    <p>
+      MoneyTools is a simple online calculator website designed
+      to help people understand common financial calculations.
+    </p>
+    <p>
+      Our website provides free EMI, SIP, GST and percentage
+      calculators, along with easy-to-understand educational guides.
+    </p>
+    <p>
+      Our aim is to make everyday calculations easier and more
+      accessible, especially on mobile phones.
+    </p>
+    <p>
+      MoneyTools is an independent informational website. It is
+      not a bank, financial institution, mutual fund company
+      or government website.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+  <div class="card">
+    <h2>Contact MoneyTools</h2>
+    <p>
+      Have a suggestion, found a calculation issue, or want to
+      report a problem? You can contact us through our GitHub
+      repository.
+    </p>
+    <p>
+      <a href="https://github.com/mushtaqp683-collab/Moneytools-/issues"
+         target="_blank" rel="noopener">
+        Contact MoneyTools / Report an Issue
+      </a>
+    </p>
+    <p class="small">
+      Please do not share passwords, bank details, personal financial
+      information or other sensitive data in public issue reports.
+    </p>
+  </div>
+</section>
+
+<!-- PRIVACY POLICY -->
+<section id="privacy" class="page">
+  <div class="card">
+    <h2>Privacy Policy</h2>
+    <p><strong>Last updated: 20 December 2026</strong></p>
+
+    <h3>1. Calculator information</h3>
+    <p>
+      The values entered into MoneyTools calculators are processed
+      in your browser to calculate the displayed results.
+      MoneyTools does not intentionally send calculator input values
+      to its own server or save them in a personal account.
+    </p>
+
+    <h3>2. Analytics</h3>
+    <p>
+      This website uses Vercel Web Analytics to understand general
+      website usage and improve the website. Analytics may process
+      technical information and usage data according to Vercel's
+      privacy practices.
+    </p>
+    <p>
+      For more information, visit
+      <a href="https://vercel.com/legal/privacy-policy"
+         target="_blank" rel="noopener">
+        Vercel's Privacy Policy
+      </a>.
+    </p>
+
+    <h3>3. Cookies and third-party services</h3>
+    <p>
+      MoneyTools does not require users to create an account.
+      Third-party services used to host or measure website usage
+      may use their own technologies and policies.
+    </p>
+
+    <h3>4. External links</h3>
+    <p>
+      This website may link to government websites and other
+      external resources. We do not control their content or
+      privacy practices.
+    </p>
+
+    <h3>5. Children's privacy</h3>
+    <p>
+      MoneyTools is a general informational website and does not
+      knowingly request personal information from children.
+    </p>
+
+    <h3>6. Policy updates</h3>
+    <p>
+      This policy may be updated when website features or
+      services change. Please review this page periodically.
+    </p>
+
+    <h3>7. Contact</h3>
+    <p>
+      For privacy questions, please use our
+      <a href="https://github.com/mushtaqp683-collab/Moneytools-/issues"
+         target="_blank" rel="noopener">
+        GitHub contact page
+      </a>.
+    </p>
+  </div>
+</section>
 
 </main>
-<footer>© <span id="yr"></span> MoneyTools · Free calculators & guides · No data stored</footer>
+
+<footer>
+  <p>© <span id="year"></span> MoneyTools. All rights reserved.</p>
+
+  <p>
+    Free calculators and educational guides.
+  </p>
+
+  <p>
+    <a href="#" data-goto="about">About Us</a>
+    <a href="#" data-goto="contact">Contact</a>
+    <a href="#" data-goto="privacy">Privacy Policy</a>
+    <a href="#" data-goto="guides">Financial Disclaimer</a>
+  </p>
+
+  <p>
+    Calculations are estimates only. SIP returns are not guaranteed.
+    Verify GST rates with official government sources.
+  </p>
+</footer>
 
 <script>
-document.getElementById('yr').textContent = new Date().getFullYear();
+"use strict";
 
-const showSection = id => {
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tool === id));
-  document.querySelectorAll('.tool, .article').forEach(s => s.classList.toggle('active', s.id === id));
-  window.scrollTo(0, 0);
+const $ = id => document.getElementById(id);
+
+const money = value => {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2
+  }).format(value);
 };
 
-document.querySelectorAll('nav button').forEach(btn => {
-  btn.addEventListener('click', () => showSection(btn.dataset.tool));
+const number = value => {
+  return Number(value);
+};
+
+function showResult(id, html) {
+  const element = $(id);
+  element.innerHTML = html;
+  element.style.display = "block";
+}
+
+function errorResult(id, message) {
+  showResult(id, '<p class="error">' + message + '</p>');
+}
+
+function validNonNegative(value) {
+  return Number.isFinite(value) && value >= 0;
+}
+
+function validPositive(value) {
+  return Number.isFinite(value) && value > 0;
+}
+
+// NAVIGATION
+function showPage(pageId) {
+  document.querySelectorAll("section.page").forEach(section => {
+    section.classList.toggle("active", section.id === pageId);
+  });
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
 });
 
-document.querySelectorAll('.postLink').forEach(btn => {
-  btn.addEventListener('click', () => showSection(btn.dataset.post));
+document.querySelectorAll("[data-goto]").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    showPage(link.dataset.goto);
+  });
 });
 
-document.querySelectorAll('[data-back]').forEach(btn => {
-  btn.addEventListener('click', () => showSection('blog'));
+$("year").textContent = new Date().getFullYear();
+
+// EMI CALCULATOR
+function calculateEMI() {
+  const P = number($("emiP").value);
+  const annualRate = number($("emiR").value);
+  const years = number($("emiT").value);
+
+  if (!validPositive(P) || !validNonNegative(annualRate) ||
+      !validPositive(years)) {
+    errorResult("emiResult",
+      "Enter a positive loan amount and tenure, and a non-negative interest rate.");
+    return;
+  }
+
+  const months = years * 12;
+
+!Number.isFinite(months) || months > 12000) {
+    errorResult("emiResult", "Please enter a valid loan tenure.");
+    return;
+  }
+
+  const monthlyRate = annualRate / 12 / 100;
+
+  let emi;
+
+  if (monthlyRate === 0) {
+    emi = P / months;
+  } else {
+    const power = Math.pow(1 + monthlyRate, months);
+    emi = P * monthlyRate * power / (power - 1);
+  }
+
+  const totalPaym
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MoneyTools – Free EMI, SIP, GST & Percentage Calculators</title>
+
+<meta name="description" content="Free online EMI, SIP, GST and percentage calculators with simple financial guides for India.">
+
+<meta name="google-site-verification" content="ttd0fvmkrFUPDSqxzktc3LyX3szdIuLKNcXvHzj7RtM" />
+
+<meta name="theme-color" content="#123c69">
+
+<style>
+:root {
+  --primary: #123c69;
+  --secondary: #1769aa;
+  --background: #f4f7fb;
+  --white: #ffffff;
+  --text: #243247;
+  --muted: #65758b;
+  --border: #dce4ee;
+  --success: #087443;
+  --danger: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--primary);
+  color: white;
+  padding: 25px 16px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(25px, 5vw, 36px);
+}
+
+header p {
+  margin: 8px 0 0;
+  color: #e1edfa;
+}
+
+nav {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+nav button {
+  background: #edf3fa;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  min-height: 42px;
+}
+
+nav button.active,
+nav button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+main {
+  width: 100%;
+  max-width: 850px;
+  margin: 22px auto;
+  padding: 0 14px;
+}
+
+section.page {
+  display: none;
+}
+
+section.page.active {
+  display: block;
+}
+
+.card {
+  background: var(--white);
+  padding: 22px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(20, 45, 75, 0.04);
+}
+
+h2 {
+  color: var(--primary);
+  margin-top: 0;
+}
+
+h3 {
+  color: var(--secondary);
+}
+
+label {
+  display: block;
+  margin: 14px 0 5px;
+  font-weight: bold;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid #bdcbd9;
+  border-radius: 8px;
+  font-size: 16px;
+  color: var(--text);
+  background: white;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #83b8eb;
+  border-color: var(--secondary);
+}
+
+.calculate {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  min-height: 48px;
+  background: var(--secondary);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.calculate:hover {
+  background: var(--primary);
+}
+
+.result {
+  display: none;
+  margin-top: 18px;
+  padding: 15px;
+  background: #edf7ff;
+  border-left: 4px solid var(--secondary);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.result p {
+  margin: 6px 0;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: bold;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.notice {
+  background: #fff8e7;
+  border-left: 4px solid #d69b22;
+  padding: 13px;
+  border-radius: 7px;
+  margin: 15px 0;
+}
+
+a {
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: var(--primary);
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+  margin-top: 35px;
+}
+
+footer a {
+  color: #dceeff;
+  margin: 5px 9px;
+  display: inline-block;
+}
+
+footer p {
+  font-size: 13px;
+  color: #e1edfa;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 20px 12px;
+  }
+
+  nav {
+    gap: 5px;
+    padding: 8px 5px;
+  }
+
+  nav button {
+    flex: 1 1 28%;
+    padding: 9px 5px;
+    font-size: 13px;
+  }
+
+  main {
+    padding: 0 10px;
+    margin-top: 14px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 11px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>MoneyTools</h1>
+  <p>Free financial calculators and simple guides for everyone</p>
+</header>
+
+<nav aria-label="Main navigation">
+  <button class="active" data-page="emi">EMI</button>
+  <button data-page="sip">SIP</button>
+  <button data-page="gst">GST</button>
+  <button data-page="percentage">Percentage</button>
+  <button data-page="guides">Guides</button>
+  <button data-page="about">About</button>
+  <button data-page="contact">Contact</button>
+  <button data-page="privacy">Privacy</button>
+</nav>
+
+<main>
+
+<!-- EMI CALCULATOR -->
+<section id="emi" class="page active">
+  <div class="card">
+    <h2>EMI Calculator</h2>
+    <p>Calculate your estimated monthly loan payment.</p>
+
+    <label for="emiP">Loan amount (₹)</label>
+    <input id="emiP" type="number" min="1" step="any" value="500000">
+
+    <label for="emiR">Annual interest rate (%)</label>
+    <input id="emiR" type="number" min="0" step="any" value="9.5">
+
+    <label for="emiT">Loan tenure (years)</label>
+    <input id="emiT" type="number" min="0.01" step="any" value="5">
+
+    <button class="calculate" id="emiBtn">Calculate EMI</button>
+
+    <div class="result" id="emiResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- SIP CALCULATOR -->
+<section id="sip" class="page">
+  <div class="card">
+    <h2>SIP Calculator</h2>
+    <p>Estimate the possible future value of monthly investments.</p>
+
+    <label for="sipM">Monthly investment (₹)</label>
+    <input id="sipM" type="number" min="1" step="any" value="2000">
+
+    <label for="sipR">Expected annual return (%)</label>
+    <input id="sipR" type="number" min="0" step="any" value="12">
+
+    <label for="sipY">Investment period (years)</label>
+    <input id="sipY" type="number" min="0.01" step="any" value="10">
+
+    <button class="calculate" id="sipBtn">Calculate SIP</button>
+
+    <div class="result" id="sipResult" aria-live="polite"></div>
+
+    <p class="small">
+      Calculation assumes monthly investments are made at the beginning
+      of each month. Actual investment returns are not fixed.
+    </p>
+
+    <div class="notice">
+      <strong>Important:</strong> SIP calculator results are estimates,
+      not guaranteed returns. Mutual fund investments are subject to
+      market risks. Actual returns may be higher or lower, and you may
+      lose money.
+    </div>
+  </div>
+</section>
+
+<!-- GST CALCULATOR -->
+<section id="gst" class="page">
+  <div class="card">
+    <h2>GST Calculator</h2>
+    <p>Calculate GST addition or removal from an amount.</p>
+
+    <label for="gstA">Amount (₹)</label>
+    <input id="gstA" type="number" min="0" step="any" value="1000">
+
+    <label for="gstR">GST rate (%)</label>
+    <input id="gstR" type="number" min="0" step="any" value="18">
+
+    <label for="gstMode">Calculation type</label>
+    <select id="gstMode">
+      <option value="add">Add GST</option>
+      <option value="remove">Remove GST</option>
+    </select>
+
+    <button class="calculate" id="gstBtn">Calculate GST</button>
+
+    <div class="result" id="gstResult" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <h2>GST Information in India</h2>
+    <p>
+      GST is an indirect tax applied to the supply of goods and services
+      in India. Applicable rates depend on the product or service and
+      the relevant government notifications.
+    </p>
+
+    <div class="notice">
+      GST rates, exemptions and rules can change. Do not rely on an
+      old rate list when preparing an invoice or filing a tax return.
+      Always verify the current applicable rate through official
+      government information.
+    </div>
+
+    <h3>Official GST information</h3>
+    <ul>
+      <li>
+        <a href="https://www.gst.gov.in/" target="_blank" rel="noopener">
+          Official GST Portal
+        </a>
+      </li>
+      <li>
+        <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener">
+          Central Board of Indirect Taxes and Customs (CBIC)
+        </a>
+      </li>
+      <li>
+        <a href="https://gstcouncil.gov.in/" target="_blank" rel="noopener">
+          GST Council
+        </a>
+      </li>
+    </ul>
+
+    <p class="small">
+      MoneyTools does not automatically receive government tax updates.
+      Please check official notifications for the latest rules.
+    </p>
+  </div>
+</section>
+
+<!-- PERCENTAGE CALCULATOR -->
+<section id="percentage" class="page">
+  <div class="card">
+    <h2>Percentage Calculator</h2>
+
+    <label for="percentMode">Calculation type</label>
+    <select id="percentMode">
+      <option value="of">What is X% of Y?</option>
+      <option value="change">Percentage increase or decrease</option>
+    </select>
+
+    <div id="percentOfFields">
+      <label for="pX">Percentage (%)</label>
+      <input id="pX" type="number" step="any" value="10">
+
+      <label for="pY">Amount (₹ or number)</label>
+      <input id="pY" type="number" step="any" value="1000">
+    </div>
+
+    <div id="percentChangeFields" style="display:none">
+      <label for="oldValue">Old value</label>
+      <input id="oldValue" type="number" min="0.000001" step="any" value="100">
+
+      <label for="newValue">New value</label>
+      <input id="newValue" type="number" min="0" step="any" value="120">
+    </div>
+
+    <button class="calculate" id="percentBtn">Calculate Percentage</button>
+
+    <div class="result" id="percentResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- GUIDES -->
+<section id="guides" class="page">
+
+  <div class="card">
+    <h2>Simple Financial Guides</h2>
+
+    <h3>1. How is EMI calculated?</h3>
+    <p>
+      EMI means Equated Monthly Instalment. It is the amount paid
+      every month towards a loan.
+    </p>
+    <p>
+      The EMI depends on the principal amount, interest rate and
+      loan duration.
+    </p>
+    <p>
+      For a loan of ₹5,00,000 at an annual interest rate of 9.5%
+      for 5 years, the monthly EMI is approximately ₹10,501.
+      The actual lender amount may differ because of fees,
+      rounding or loan terms.
+    </p>
+
+    <h3>2. SIP vs Lump Sum</h3>
+    <p>
+      SIP means Systematic Investment Plan. It allows an investor
+      to invest a fixed amount regularly, such as every month.
+    </p>
+    <p>
+      A lump sum investment means investing a larger amount at
+      one time. Both approaches carry investment risk.
+    </p>
+    <p>
+      SIP does not guarantee profits or protect against market losses.
+    </p>
+
+    <h3>3. Understanding GST</h3>
+    <p>
+      GST is a tax on the supply of goods and services. The applicable
+      rate depends on the classification and current government rules.
+    </p>
+    <p>
+      Rates and exemptions may change through official notifications.
+      Always check the GST Portal, CBIC or GST Council before using
+      a rate for business or tax purposes.
+    </p>
+
+    <h3>4. How to calculate percentage increase or decrease</h3>
+    <p>
+      Percentage change = ((New Value - Old Value) / Old Value) × 100.
+    </p>
+    <p>
+      Example: If a price increases from ₹100 to ₹120, the increase
+      is 20%.
+    </p>
+    <p>
+      If a price decreases from ₹100 to ₹80, the decrease is 20%.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Financial Disclaimer</h2>
+    <p>
+      MoneyTools calculators provide estimates for educational
+      and informational purposes only.
+    </p>
+    <p>
+      Loan EMI calculations may not include processing fees,
+      insurance, penalties or other lender charges.
+    </p>
+    <p>
+      SIP returns are not guaranteed. Mutual fund returns depend
+      on market performance and can be negative.
+    </p>
+    <p>
+      Nothing on this website should be treated as personal
+      financial, investment, legal or tax advice. Consult a
+      qualified professional before making important decisions.
+    </p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <div class="card">
+    <h2>About MoneyTools</h2>
+    <p>
+      MoneyTools is a simple online calculator website designed
+      to help people understand common financial calculations.
+    </p>
+    <p>
+      Our website provides free EMI, SIP, GST and percentage
+      calculators, along with easy-to-understand educational guides.
+    </p>
+    <p>
+      Our aim is to make everyday calculations easier and more
+      accessible, especially on mobile phones.
+    </p>
+    <p>
+      MoneyTools is an independent informational website. It is
+      not a bank, financial institution, mutual fund company
+      or government website.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+  <div class="card">
+    <h2>Contact MoneyTools</h2>
+    <p>
+      Have a suggestion, found a calculation issue, or want to
+      report a problem? You can contact us through our GitHub
+      repository.
+    </p>
+    <p>
+      <a href="https://github.com/mushtaqp683-collab/Moneytools-/issues"
+         target="_blank" rel="noopener">
+        Contact MoneyTools / Report an Issue
+      </a>
+    </p>
+    <p class="small">
+      Please do not share passwords, bank details, personal financial
+      information or other sensitive data in public issue reports.
+    </p>
+  </div>
+</section>
+
+<!-- PRIVACY POLICY -->
+<section id="privacy" class="page">
+  <div class="card">
+    <h2>Privacy Policy</h2>
+    <p><strong>Last updated: 20 December 2026</strong></p>
+
+    <h3>1. Calculator information</h3>
+    <p>
+      The values entered into MoneyTools calculators are processed
+      in your browser to calculate the displayed results.
+      MoneyTools does not intentionally send calculator input values
+      to its own server or save them in a personal account.
+    </p>
+
+    <h3>2. Analytics</h3>
+    <p>
+      This website uses Vercel Web Analytics to understand general
+      website usage and improve the website. Analytics may process
+      technical information and usage data according to Vercel's
+      privacy practices.
+    </p>
+    <p>
+      For more information, visit
+      <a href="https://vercel.com/legal/privacy-policy"
+         target="_blank" rel="noopener">
+        Vercel's Privacy Policy
+      </a>.
+    </p>
+
+    <h3>3. Cookies and third-party services</h3>
+    <p>
+      MoneyTools does not require users to create an account.
+      Third-party services used to host or measure website usage
+      may use their own technologies and policies.
+    </p>
+
+    <h3>4. External links</h3>
+    <p>
+      This website may link to government websites and other
+      external resources. We do not control their content or
+      privacy practices.
+    </p>
+
+    <h3>5. Children's privacy</h3>
+    <p>
+      MoneyTools is a general informational website and does not
+      knowingly request personal information from children.
+    </p>
+
+    <h3>6. Policy updates</h3>
+    <p>
+      This policy may be updated when website features or
+      services change. Please review this page periodically.
+    </p>
+
+    <h3>7. Contact</h3>
+    <p>
+      For privacy questions, please use our
+      <a href="https://github.com/mushtaqp683-collab/Moneytools-/issues"
+         target="_blank" rel="noopener">
+        GitHub contact page
+      </a>.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> MoneyTools. All rights reserved.</p>
+
+  <p>
+    Free calculators and educational guides.
+  </p>
+
+  <p>
+    <a href="#" data-goto="about">About Us</a>
+    <a href="#" data-goto="contact">Contact</a>
+    <a href="#" data-goto="privacy">Privacy Policy</a>
+    <a href="#" data-goto="guides">Financial Disclaimer</a>
+  </p>
+
+  <p>
+    Calculations are estimates only. SIP returns are not guaranteed.
+    Verify GST rates with official government sources.
+  </p>
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const money = value => {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2
+  }).format(value);
+};
+
+const number = value => {
+  return Number(value);
+};
+
+function showResult(id, html) {
+  const element = $(id);
+  element.innerHTML = html;
+  element.style.display = "block";
+}
+
+function errorResult(id, message) {
+  showResult(id, '<p class="error">' + message + '</p>');
+}
+
+function validNonNegative(value) {
+  return Number.isFinite(value) && value >= 0;
+}
+
+function validPositive(value) {
+  return Number.isFinite(value) && value > 0;
+}
+
+// NAVIGATION
+function showPage(pageId) {
+  document.querySelectorAll("section.page").forEach(section => {
+    section.classList.toggle("active", section.id === pageId);
+  });
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
 });
 
-const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
-const num = id => parseFloat(document.getElementById(id).value) || 0;
+document.querySelectorAll("[data-goto]").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    showPage(link.dataset.goto);
+  });
+});
 
-['emiP','emiR','emiT'].forEach(id => document.getElementById(id).addEventListener('input', () => {
-  const P = num('emiP'), R = num('emiR'), T = num('emiT');
-  if (!P || !T) { document.getElementById('emiOut').style.display='none'; return; }
-  const r = R/12/100, n = T*12;
-  const emi = r === 0 ? P/n : P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
-  const total = emi*n;
-  document.getElementById('emiEmi').textContent = fmt(emi);
-  document.getElementById('emiInt').textContent = fmt(total - P);
-  document.getElementById('emiTot').textContent = fmt(total);
-  document.getElementById('emiOut').style.display='block';
-}));
+$("year").textContent = new Date().getFullYear();
 
-['sipM','sipR','sipY'].forEach(id => document.getElementById(id).addEventListener('input', () => {
-  const M = num('sipM'), R = num('sipR'), Y = num('sipY');
-  if (!M || !Y) { document.getElementById('sipOut').style.display='none'; return; }
-  const i = R/12/100, n = Y*12;
-  const total = i === 0 ? M*n : M*((Math.pow(1+i,n)-1)/i)*(1+i);
-  const invested = M*n;
-  document.getElementById('sipInv').textContent = fmt(invested);
-  document.getElementById('sipRet').textContent = fmt(total - invested);
-  document.getElementById('sipTot').textContent = fmt(total);
-  document.getElementById('sipOut').style.display='block';
-}));
+// EMI CALCULATOR
+function calculateEMI() {
+  const P = number($("emiP").value);
+  const annualRate = number($("emiR").value);
+  const years = number($("emiT").value);
 
-['gstA','gstR','gstMode'].forEach(id => document.getElementById(id).addEventListener('input', () => {
-  const A = num('gstA'), R = num('gstR'), mode = document.getElementById('gstMode').value;
-  if (!A || !R) { document.getElementById('gstOut').style.display='none'; return; }
-  let base, gst;
-  if (mode === 'add') { base = A; gst = A*R/100; }
-  else { base = A/(1+R/100); gst = A - base; }
-  document.getElementById('gstBase').textContent = fmt(base);
-  document.getElementById('gstAmt').textContent = fmt(gst);
-  document.getElementById('gstTot').textContent = fmt(base + gst);
-  document.getElementById('gstOut').style.display='block';
-}));
+  if (!validPositive(P) || !validNonNegative(annualRate) ||
+      !validPositive(years)) {
+    errorResult("emiResult",
+      "Enter a positive loan amount and tenure, and a non-negative interest rate.");
+    return;
+  }
 
-['pX','pY'].forEach(id => document.getElementById(id).addEventListener('input', () => {
-  const X = num('pX'), Y = num('pY');
-  if (!X && !Y) { document.getElementById('pctOut').style.display='none'; return; }
-  document.getElementById('pctRes').textContent = (X*Y/100).toLocaleString('en-IN');
-  document.getElementById('pctOut').style.display='block';
-}));
+  const months = years * 12;
+
+  if (!Number.isFinite(months) || months > 12000) {
+    errorResult("emiResult", "Please enter a valid loan tenure.");
+    return;
+  }
+
+  const monthlyRate = annualRate / 12 / 100;
+
+  let emi;
+
+  if (monthlyRate === 0) {
+    emi = P / months;
+  } else {
+    const power = Math.pow(1 + monthlyRate, months);
+    emi = P * monthlyRate * power / (power - 1);
+  }
+
+  const totalPayment = emi * months;
+  const totalInterest = totalPayment - P;
+
+  if (![emi, totalPayment, totalInterest].every(Number.isFinite)) {
+    errorResult("emiResult", "Unable to calculate. Please check your inputs.");
+    return;
+  }
+
+  showResult("emiResult", `
+    <h3>Estimated EMI Result</h3>
+    <p>Monthly EMI: <strong>${money(emi)}</strong></p>
+    <p>Total interest: <strong>${money(totalInterest)}</strong></p>
+    <p>Total payment: <strong>${money(totalPayment)}</strong></p>
+  `);
+}
+
+$("emiBtn").addEventListener("click", calculateEMI);
+
+// SIP CALCULATOR
+function calculateSIP() {
+  const monthly = number($("sipM").value);
+  const annualReturn = number($("sipR").value);
+  const years = number($("sipY").value);
+
+  if (!validPositive(monthly) || !validNonNegative(annualReturn) ||
+      !validPositive(years)) {
+    errorResult("sipResult",
+      "Enter a positive monthly investment and period, and a non-negative expected return.");
+    return;
+  }
+
+  const months = years * 12;
+
+  if (!Number.isFinite(months) || months > 12000) {
+    errorResult("sipResult", "Please enter a valid investment period.");
+    return;
+  }
+
+  const i = annualReturn / 12 / 100;
+  let futureValue;
+
+  if (i === 0) {
+    futureValue = monthly * months;
+  } else {
+    futureValue =
+      monthly * ((Math.pow(1 + i, months) - 1) / i) * (1 + i);
+  }
+
+  const invested = monthly * months;
+  const estimatedGain = futureValue - invested;
+
+  if (![futureValue, invested, estimatedGain].every(Number.isFinite)) {
+    errorResult("sipResult", "Unable to calculate. Please check your inputs.");
+    return;
+  }
+
+  showResult("sipResult", `
+    <h3>Estimated SIP Result</h3>
+    <p>Total invested: <strong>${money(invested)}</strong></p>
+    <p>Estimated returns: <strong>${money(estimatedGain)}</strong></p>
+    <p>Estimated future value: <strong>${money(futureValue)}</strong></p>
+    <p class="small">This is an illustration, not a guaranteed return.</p>
+  `);
+}
+
+$("sipBtn").addEventListener("click", calculateSIP);
+
+// GST CALCULATOR
+function calculateGST() {
+  const amount = number($("gstA").value);
+  const rate = number($("gstR").value);
+  const mode = $("gstMode").value;
+
+  if (!validNonNegative(amount) || !validNonNegative(rate)) {
+    errorResult("gstResult",
+      "Enter a non-negative amount and GST rate.");
+    return;
+  }
+
+  let base;
+  let gst;
+  let total;
+
+  if (mode === "add") {
+    base = amount;
+    gst = amount * rate / 100;
+    total = base + gst;
+  } else {
+    total = amount;
+    base = amount / (1 + rate / 100);
+    gst = total - base;
+  }
+
+  if (![base, gst, total].every(Number.isFinite)) {
+    errorResult("gstResult", "Unable to calculate. Please check your inputs.");
+    return;
+  }
+
+  showResult("gstResult", `
+    <h3>GST Result</h3>
+    <p>Original amount / Taxable value: <strong>${money(base)}</strong></p>
+    <p>GST amount: <strong>${money(gst)}</strong></p>
+    <p>Total amount: <strong>${money(total)}</strong></p>
+  `);
+}
+
+$("gstBtn").addEventListener("click", calculateGST);
+
+// PERCENTAGE CALCULATOR
+$("percentMode").addEventListener("change", () => {
+  const mode = $("percentMode").value;
+  $("percentOfFields").style.display =
+    mode === "of" ? "block" : "none";
+  $("percentChangeFields").style.display =
+    mode === "change" ? "block" : "none";
+  $("percentResult").style.display = "none";
+});
+
+function calculatePercentage() {
+  const mode = $("percentMode").value;
+
+  if (mode === "of") {
+    const percentage = number($("pX").value);
+    const amount = number($("pY").value);
+
+    if (!Number.isFinite(percentage) || !Number.isFinite(amount)) {
+      errorResult("percentResult", "Enter valid numbers.");
+      return;
+    }
+
+    const result = percentage * amount / 100;
+
+    if (!Number.isFinite(result)) {
+      errorResult("percentResult", "Unable to calculate.");
+      return;
+    }
+
+    showResult("percentResult", `
+      <h3>Percentage Result</h3>
+      <p>${percentage}% of ${amount} = <strong>${result.toLocaleString("en-IN")}</strong></p>
+    `);
+
+  } else {
+    const oldValue = number($("oldValue").value);
+    const newValue = number($("newValue").value);
+
+    if (!validPositive(oldValue) || !validNonNegative(newValue)) {
+      errorResult("percentResult",
+        "Old value must be greater than zero. New value cannot be negative.");
+      return;
+    }
+
+    const change = ((newValue - oldValue) / oldValue) * 100;
+
+    if (!Number.isFinite(change)) {
+      errorResult("percentResult", "Unable to calculate.");
+      return;
+    }
+
+    let description;
+
+    if (change > 0) {
+      description = "Increase";
+    } else if (change < 0) {
+      description = "Decrease";
+    } else {
+      description = "No change";
+    }
+
+    showResult("percentResult", `
+      <h3>Percentage Change Result</h3>
+      <p>${description}: <strong>${Math.abs(change).toFixed(2)}%</strong></p>
+      <p>Old value: ${oldValue.toLocaleString("en-IN")}</p>
+      <p>New value: ${newValue.toLocaleString("en-IN")}</p>
+    `);
+  }
+}
+
+$("percentBtn").addEventListener("click", calculatePercentage);
+
+// Recalculate when select values change only when a result is already visible.
+$("gstMode").addEventListener("change", () => {
+  if ($("gstResult").style.display === "block") calculateGST();
+});
 </script>
 
 <!-- Vercel Web Analytics -->
 <script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.va = window.va || function () {
+    (window.vaq = window.vaq || []).push(arguments);
+  };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+
 </body>
 </html>
+
+  const totalInterest = totalPayment - P;
+
+  if (![emi, totalPayment, totalInterest].every(Number.isFinite)) {
+    errorResult("emiResult", "Unable to calculate. Please check your inputs.");
+    return;
+  }
+
+  showResult("emiResult", `
+    <h3>Estimated EMI Result</h3>
+    <p>Monthly EMI: <strong>${money(emi)}</strong></p>
+    <p>Total interest: <strong>${money(totalInterest)}</strong></p>
+    <p>Total payment: <strong>${money(totalPayment)}</strong></p>
+  `);
+}
+
+$("emiBtn").addEventListener("click", calculateEMI);
+
+// SIP CALCULATOR
+function calculateSIP() {
+  const monthly = number($("sipM").value);
+  const annualReturn = number($("sipR").value);
+  const years = number($("sipY").value);
+
+  if (!validPositive(monthly) || !validNonNegative(annualReturn) ||
+      !validPositive(years)) {
+    errorResult("sipResult",
+      "Enter a positive monthly investment and period, and a non-negative expected return.");
+    return;
+  }
+
+  const months = years * 12;
+
+  if (!Number.isFinite(months) || months > 12000) {
+    errorResult("sipResult", "Please enter a valid investment period.");
+    return;
+  }
+
+  const i = annualReturn / 12 / 100;
+  let futureValue;
+
+  if (i === 0) {
+    futureValue = monthly * months;
+  } else {
+    futureValue =
+      monthly * ((Math.pow(1 + i, months) - 1) / i) * (1 + i);
+  }
+
+  const invested = monthly * months;
+  const estimatedGain = futureValue - invested;
+
+  if (![futureValue, invested, estimatedGain].every(Number.isFinite)) {
+    errorResult("sipResult", "Unable to calculate. Please check your inputs.");
+    return;
+  }
+
+  showResult("sipResult", `
+    <h3>Estimated SIP Result</h3>
+    <p>Total invested: <strong>${money(invested)}</strong></p>
+    <p>Estimated returns: <strong>${money(estimatedGain)}</strong></p>
+    <p>Estimated future value: <strong>${money(futureValue)}</strong></p>
+    <p class="small">This is an illustration, not a guaranteed return.</p>
+  `);
+}
+
+$("sipBtn").addEventListener("click", calculateSIP);
+
+// GST CALCULATOR
+function calculateGST() {
+  const amount = number($("gstA").value);
+  const rate = number($("gstR").value);
+  const mode = $("gstMode").value;
+
+  if (!validNonNegative(amount) || !validNonNegative(rate)) {
+    errorResult("gstResult",
+      "Enter a non-negative amount and GST rate.");
+    return;
+  }
+
+  let base;
+  let gst;
+  let total;
+
+  if (mode === "add") {
+    base = amount;
+    gst = amount * rate / 100;
+    total = base + gst;
+  } else {
+    total = amount;
+    base = amount / (1 + rate / 100);
