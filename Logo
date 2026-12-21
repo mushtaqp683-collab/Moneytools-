@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#E99A00"/>
+      <stop offset="1" stop-color="#FFD43B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="220" fill="#FFFFFF"/>
+
+  <path d="M35 165 L35 55 L70 55 L125 120
+           L180 55 L215 55 L215 165 L178 165
+           L178 105 L125 165 L72 105 L72 165 Z"
+        fill="#123C69"/>
+
+  <path d="M20 157 Q95 190 165 115
+           L207 65 L190 66 L221 35
+           L230 83 L215 72
+           Q115 210 20 157 Z"
+        fill="url(#gold)"/>
+
+  <path d="M75 180 H215" stroke="#D99B18" stroke-width="3"/>
+
+  <text x="265" y="115" font-family="Arial, sans-serif"
+        font-size="72" font-weight="bold" fill="#123C69">Money</text>
+  <text x="490" y="115" font-family="Arial, sans-serif"
+        font-size="72" font-weight="bold" fill="#D99B18">Tools</text>
+
+  <text x="270" y="157" font-family="Arial, sans-serif"
+        font-size="25" letter-spacing="2" fill="#123C69">
+    Smart Tools. Simple Solutions.
+  </text>
+</svg>
