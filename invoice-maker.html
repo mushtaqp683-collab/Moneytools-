@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c69">
+<title>Invoice & Quotation Maker | MoneyTools</title>
+<meta name="description" content="Create simple invoices and quotations with automatic totals and GST. Free, private and browser-based.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{--navy:#123c69;--blue:#1769aa;--bg:#f4f7fb;--ink:#243247;--line:#dce4ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header{background:var(--navy);color:white;text-align:center;padding:18px 12px}header img{width:min(100%,360px);height:auto;background:white;border-radius:7px}header p{margin:8px 0 0}
+main{max-width:1000px;margin:20px auto;padding:0 12px}.back{font-weight:bold}.card,.paper{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;margin:14px 0}
+h1,h2{color:var(--navy);margin-top:0}h1{font-size:24px}h2{font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-weight:bold;margin-bottom:5px}
+input,select,textarea{width:100%;min-height:43px;padding:9px;border:1px solid #bdcbd9;border-radius:7px;font:inherit;background:white;color:var(--ink)}textarea{min-height:70px}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{background:#edf3fa;color:var(--navy)}td input{min-width:60px}
+.items{overflow-x:auto}button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;font-size:15px;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#edf3fa;color:var(--navy)}.danger{background:#fff0ef;color:#a32118;padding:7px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.hint{font-size:13px;color:#65758b}.totals{max-width:400px;margin:14px 0 0 auto}.total{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}.grand{font-size:20px;font-weight:bold;color:var(--navy)}
+.privacy{background:#fff8e7;border-left:4px solid #d99b18;padding:11px;margin-top:14px;font-size:13px}.print-head{display:none}.print-details{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}.print-details h3{color:var(--navy);margin-bottom:5px}.print-notes{white-space:pre-wrap;margin-top:18px}
+footer{text-align:center;color:#65758b;font-size:13px;padding:16px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:13px}}
+@media print{@page{size:A4;margin:12mm}body{background:white;font-size:12px}header,.back,.editor,footer,.no-print{display:none!important}main{margin:0;padding:0}.paper{display:block!important;border:0;padding:0;margin:0}.print-head{display:block!important}.print-head table{min-width:0;font-size:11px}.print-head th,.print-head td{border:1px solid #bbb;padding:6px}.print-head th{background:#eee!important;print-color-adjust:exact}.totals{max-width:360px}}
+</style>
+</head>
+<body>
+<header><img src="/moneytools-logo.svg" alt="MoneyTools — Smart Tools. Simple Solutions."><p>Smart Tools. Simple Solutions.</p></header>
+<main>
+<a class="back" href="/">← Back to MoneyTools</a>
+<section class="card editor">
+<h1>Invoice & Quotation Maker</h1>
+<p>Create a simple business document, calculate GST and print or save it as PDF. No account or server upload.</p>
+<div class="grid">
+<div class="field"><label for="kind">Document type</label><select id="kind"><option>Tax Invoice</option><option>Quotation / Estimate</option></select></div>
+<div class="field"><label for="docno">Document number</label><input id="docno" value="INV-001" maxlength="40"></div>
+<div class="field"><label for="date">Date</label><input id="date" type="date"></div>
+<div class="field"><label for="valid">Due date / Valid until</label><input id="valid" type="date"></div>
+<div class="field"><label for="seller">Your business name *</label><input id="seller" maxlength="100" placeholder="Business / seller name"></div>
+<div class="field"><label for="sellerGST">Your GSTIN (optional)</label><input id="sellerGST" maxlength="20"></div>
+<div class="field"><label for="sellerAddr">Business address</label><textarea id="sellerAddr" maxlength="400"></textarea></div>
+<div class="field"><label for="sellerContact">Phone / email</label><input id="sellerContact" maxlength="120"></div>
+<div class="field"><label for="buyer">Customer name *</label><input id="buyer" maxlength="100"></div>
+<div class="field"><label for="buyerGST">Customer GSTIN (optional)</label><input id="buyerGST" maxlength="20"></div>
+<div class="field"><label for="buyerAddr">Customer address</label><textarea id="buyerAddr" maxlength="400"></textarea></div>
+<div class="field"><label for="taxMode">GST treatment</label><select id="taxMode"><option value="intra">Same state — CGST + SGST</option><option value="inter">Different state — IGST</option><option value="none">No GST / not applied</option></select></div>
+</div>
+<p class="hint">Confirm place of supply, registration status and applicable GST treatment before issuing a tax invoice.</p>
+</section>
+<section class="card editor">
+<h2>Items / services</h2>
+<div class="items"><table><thead><tr><th>Description</th><th>HSN/SAC</th><th>Qty</th><th>Rate ₹</th><th>GST %</th><th>Line total</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="actions"><button class="secondary" id="add" type="button">+ Add item</button></div>
+<div class="grid" style="margin-top:14px">
+<div class="field"><label for="discount">Discount (₹)</label><input id="discount" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label for="round">Final total</label><select id="round"><option value="no">Exact amount</option><option value="yes">Round to nearest rupee</option></select></div>
+</div>
+<div class="totals">
+<div class="total"><span>Subtotal</span><b id="subtotal">₹0.00</b></div>
+<div class="total"><span>Discount</span><b id="discountView">₹0.00</b></div>
+<div class="total"><span>Taxable amount</span><b id="taxable">₹0.00</b></div>
+<div class="total" id="cgstRow"><span>CGST</span><b id="cgst">₹0.00</b></div>
+<div class="total" id="sgstRow"><span>SGST</span><b id="sgst">₹0.00</b></div>
+<div class="total" id="igstRow" hidden><span>IGST</span><b id="igst">₹0.00</b></div>
+<div class="total grand"><span>Grand total</span><b id="grand">₹0.00</b></div>
+</div>
+<p class="hint">Discount is distributed proportionally across items before GST. Amounts are rounded to two decimals.</p>
+</section>
+<section class="card editor">
+<h2>Notes and payment details</h2>
+<div class="grid">
+<div class="field"><label for="notes">Notes / terms</label><textarea id="notes" maxlength="1000" placeholder="Thank you for your business."></textarea></div>
+<div class="field"><label for="payment">Payment details (optional)</label><textarea id="payment" maxlength="500" placeholder="Bank details / UPI ID"></textarea></div>
+</div>
+<div class="privacy"><b>Privacy:</b> This version calculates in your browser and does not upload or save the entered business/customer details to a MoneyTools server. Avoid shared devices and clear the form after use.</div>
+<div class="actions"><button class="primary" id="print" type="button">Preview / Print / Save PDF</button><button class="secondary" id="clear" type="button">Clear form</button></div>
+</section>
+<section class="paper print-head" id="printArea">
+<h1 id="pTitle">TAX INVOICE</h1><p><b id="pNo"></b> &nbsp; <span id="pDate"></span></p>
+<div class="print-details">
+<div><h3>From</h3><b id="pSeller"></b><p id="pSellerAddr"></p><p id="pSellerContact"></p><p id="pSellerGST"></p></div>
+<div><h3>Bill to</h3><b id="pBuyer"></b><p id="pBuyerAddr"></p><p id="pBuyerGST"></p><p id="pValid"></p></div>
+</div>
+<table><thead><tr><th>Description</th><th>HSN/SAC</th><th>Qty</th><th>Rate</th><th>GST</th><th>Amount</th></tr></thead><tbody id="pRows"></tbody></table>
+<div class="totals">
+<div class="total"><span>Subtotal</span><b id="pSubtotal"></b></div><div class="total"><span>Discount</span><b id="pDiscount"></b></div><div class="total"><span>Taxable amount</span><b id="pTaxable"></b></div>
+<div class="total" id="pCgstRow"><span>CGST</span><b id="pCgst"></b></div><div class="total" id="pSgstRow"><span>SGST</span><b id="pSgst"></b></div><div class="total" id="pIgstRow" hidden><span>IGST</span><b id="pIgst"></b></div><div class="total grand"><span>Grand total</span><b id="pGrand"></b></div>
+</div>
+<div class="print-notes"><b>Notes / terms</b><p id="pNotes"></p><b>Payment details</b><p id="pPayment"></p></div>
+<p style="text-align:right;margin-top:35px">Authorised signatory: ____________________</p>
+<p class="hint">Generated using MoneyTools. Verify all details and applicable tax requirements before issuing.</p>
+</section>
+</main>
+<footer>MoneyTools • Smart Tools. Simple Solutions. • <a href="/">Home</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), val=id=>$(id).value.trim();
+const money=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:2,maximumFractionDigits:2}).format(n||0);
+function addRow(){
+ const tr=document.createElement("tr");
+ [["","text","Description"],["","text","HSN/SAC"],["1","number","Quantity"],["0","number","Rate"],["18","number","GST rate"]].forEach((v,i)=>{
+  const td=document.createElement("td"),input=document.createElement("input");input.type=v[1];input.value=v[0];input.setAttribute("aria-label",v[2]);
+  if(i===0)input.maxLength=140;if(i===2){input.min=".001";input.step="any"}if(i===3){input.min="0";input.step=".01"}if(i===4){input.min="0";input.max="100";input.step=".01"}
+  input.addEventListener("input",update);td.append(input);tr.append(td);
+ });
+ const amount=document.createElement("td");amount.textContent="₹0.00";amount.className="amount";tr.append(amount);
+ const td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.className="danger";btn.textContent="×";btn.setAttribute("aria-label","Remove item");btn.onclick=()=>{if($("rows").children.length>1){tr.remove();update()}};td.append(btn);tr.append(td);$("rows").append(tr);update();
+}
+function calc(){
+ const items=[...$("rows").rows].map(tr=>{const a=[...tr.querySelectorAll("input")];let q=Number(a[2].value),r=Number(a[3].value),g=Number(a[4].value);return{name:a[0].value,hsn:a[1].value,q:Number.isFinite(q)&&q>0?q:0,r:Number.isFinite(r)&&r>=0?r:0,g:Number.isFinite(g)&&g>=0&&g<=100?g:0}});
+ const sub=items.reduce((s,x)=>s+x.q*x.r,0),disc=Math.min(Math.max(0,Number($("discount").value)||0),sub),taxable=sub-disc;let cg=0,sg=0,ig=0;
+ items.forEach(x=>{const base=x.q*x.r-(sub?disc*x.q*x.r/sub:0),tax=base*x.g/100;if(val("taxMode")==="intra"){cg+=tax/2;sg+=tax/2}else if(val("taxMode")==="inter")ig+=tax});
+ const raw=taxable+cg+sg+ig;return{items,sub,disc,taxable,cg,sg,ig,total:$("round").value==="yes"?Math.round(raw):raw};
+}
+function update(){
+ const c=calc();["subtotal","discountView","taxable","cgst","sgst","igst","grand"].forEach((id,i)=>$(id).textContent=money([c.sub,c.disc,c.taxable,c.cg,c.sg,c.ig,c.total][i]));
+ $("cgstRow").hidden=$("taxMode").value!=="intra";$("sgstRow").hidden=$("taxMode").value!=="intra";$("igstRow").hidden=$("taxMode").value!=="inter";
+ [...$("rows").rows].forEach((tr,i)=>tr.querySelector(".amount").textContent=money(c.items[i].q*c.items[i].r));
+}
+function set(id,v){$(id).textContent=v||""}
+function prepare(){
+ if(!val("seller")||!val("buyer")){alert("Please enter your business name and customer name.");return false}
+ const c=calc();set("pTitle",val("kind").toUpperCase());set("pNo","Document no: "+val("docno"));set("pDate","Date: "+val("date"));
+ set("pSeller",val("seller"));set("pSellerAddr",val("sellerAddr"));set("pSellerContact",val("sellerContact"));set("pSellerGST",val("sellerGST")?"GSTIN: "+val("sellerGST"):"");
+ set("pBuyer",val("buyer"));set("pBuyerAddr",val("buyerAddr"));set("pBuyerGST",val("buyerGST")?"GSTIN: "+val("buyerGST"):"");set("pValid",val("valid")?(val("kind")==="Tax Invoice"?"Due date: ":"Valid until: ")+val("valid"):"");
+ $("pRows").replaceChildren();c.items.forEach(x=>{const tr=document.createElement("tr");[x.name,x.hsn,x.q, money(x.r),x.g+"%",money(x.q*x.r)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});$("pRows").append(tr)});
+ ["pSubtotal","pDiscount","pTaxable","pCgst","pSgst","pIgst","pGrand"].forEach((id,i)=>set(id,money([c.sub,c.disc,c.taxable,c.cg,c.sg,c.ig,c.total][i])));
+ const intra=val("taxMode")==="intra",inter=val("taxMode")==="inter";$("pCgstRow").hidden=!intra;$("pSgstRow").hidden=!intra;$("pIgstRow").hidden=!inter;set("pNotes",val("notes"));set("pPayment",val("payment"));return true;
+}
+$("add").onclick=addRow;$("discount").oninput=update;$("taxMode").onchange=update;$("round").onchange=update;$("print").onclick=()=>{if(prepare())window.print()};
+$("clear").onclick=()=>{if(!confirm("Clear all entered details?"))return;document.querySelectorAll("input,textarea").forEach(x=>x.value="");$("docno").value="INV-001";$("discount").value="0";$("kind").value="Tax Invoice";$("taxMode").value="intra";$("round").value="no";$("rows").replaceChildren();addRow()};
+const now=new Date();$("date").value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);addRow();
+</script>
+</body></html>
