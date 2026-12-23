@@ -68,7 +68,7 @@ if (header && tagline) {
     }
 
     if (deferredPrompt) {
-      deferredPrompt.prompt();
+      await deferredPrompt.prompt();
       const choice = await deferredPrompt.userChoice;
 
       if (choice.outcome === "accepted") {
