@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "MoneyTools - Smart Tools. Simple Solutions.",
+  "short_name": "MoneyTools",
+  "description": "Free online financial calculators and useful business tools.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7fb",
+  "theme_color": "#123c69",
+  "categories": ["finance", "business", "utilities"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
