@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c69">
+<title>Inventory Management | MoneyTools</title>
+<meta name="description" content="Free inventory management with automatic product codes, stock tracking and backup.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  --navy:#123c69;
+  --blue:#1769aa;
+  --gold:#d5a53b;
+  --bg:#f4f7fb;
+  --ink:#243247;
+  --muted:#64748b;
+  --line:#dce4ee;
+  --red:#b42318;
+  --green:#16794a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Arial,sans-serif;line-height:1.5;
+}
+header{
+  background:var(--navy);color:white;text-align:center;
+  padding:20px 12px;
+}
+header img{
+  width:min(100%,260px);background:white;border-radius:7px;
+}
+header p{margin:7px 0 0}
+main{max-width:1050px;margin:20px auto;padding:0 12px}
+.back{display:inline-block;margin-bottom:14px;color:var(--blue);font-weight:bold;text-decoration:none}
+h1,h2,h3{color:var(--navy)}
+.panel{
+  background:white;border:1px solid var(--line);
+  border-radius:12px;padding:17px;margin-bottom:16px;
+}
+.panel h2{margin:0 0 14px;font-size:20px}
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;margin-bottom:16px;
+}
+.stat{
+  background:white;border:1px solid var(--line);
+  border-radius:10px;padding:13px;
+}
+.stat strong{display:block;font-size:23px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--muted)}
+label{display:block;font-weight:bold;font-size:13px;margin:10px 0 5px}
+input,select{
+  width:100%;min-height:43px;padding:10px;
+  border:1px solid #cbd5e1;border-radius:7px;
+  background:white;color:var(--ink);font-size:15px;
+}
+input:focus,select:focus{
+  outline:2px solid #8bbce7;border-color:var(--blue);
+}
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+button,.btn{
+  border:0;border-radius:7px;padding:11px 15px;
+  background:var(--blue);color:white;font-weight:bold;
+  font-size:14px;cursor:pointer;text-decoration:none;
+  display:inline-block;text-align:center;
+}
+button.secondary,.btn.secondary{background:#e9eef5;color:var(--navy)}
+button.danger{background:#fff0ef;color:var(--red)}
+button.green{background:var(--green)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.code-preview{
+  background:#edf3fa;border:1px dashed #9ab5d2;
+  border-radius:7px;padding:11px;margin-top:10px;
+}
+.code-preview strong{color:var(--navy);font-size:18px}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.search{margin-bottom:12px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+th{background:#edf3fa;color:var(--navy)}
+td small{display:block;color:var(--muted)}
+.low{color:var(--red);font-weight:bold}
+.good{color:var(--green);font-weight:bold}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.notice{
+  background:#fff8e7;border-left:4px solid var(--gold);
+  padding:12px;border-radius:5px;font-size:13px;margin:14px 0;
+}
+.status{font-size:13px;margin-top:10px;min-height:20px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:600px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:1fr}
+  .panel{padding:14px}
+  .actions button,.actions .btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="/moneytools-logo.svg" alt="MoneyTools">
+  <p>Smart Tools. Simple Solutions.</p>
+</header>
+
+<main>
+<a class="back" href="/business-tools.html">← Back to Business Tools</a>
+
+<div class="panel">
+  <h1>Inventory Management</h1>
+  <p>Manage products, materials and stock in one simple place.</p>
+  <div class="notice">
+    <strong>Privacy:</strong> Your inventory records are stored in this browser on this device. Export backups regularly. Clearing browser data may permanently erase records.
+  </div>
+</div>
+
+<section class="stats">
+  <div class="stat"><strong id="totalProducts">0</strong><span>Total products</span></div>
+  <div class="stat"><strong id="totalQuantity">0</strong><span>Total stock units</span></div>
+  <div class="stat"><strong id="lowCount">0</strong><span>Low-stock products</span></div>
+  <div class="stat"><strong id="stockValue">₹0</strong><span>Stock value at cost</span></div>
+</section>
+
+<section class="panel">
+  <h2 id="formTitle">Add New Product / Material</h2>
+
+  <form id="productForm">
+    <input type="hidden" id="editId">
+
+    <div class="grid">
+      <div>
+        <label for="productName">Product / Material Name *</label>
+        <input id="productName" required maxlength="100" placeholder="e.g. PVC Pipe 2 Inch">
+      </div>
+      <div>
+        <label for="category">Category</label>
+        <input id="category" maxlength="60" placeholder="e.g. Plumbing">
+      </div>
+      <div>
+        <label for="customCode">Product Code</label>
+        <input id="customCode" maxlength="40" placeholder="Leave blank for automatic code">
+        <div class="hint">Automatic code is generated when you save. You may enter your own unique code.</div>
+      </div>
+      <div>
+        <label for="unit">Unit</label>
+        <select id="unit">
+          <option>Piece</option>
+          <option>Packet</option>
+          <option>Box</option>
+          <option>Kg</option>
+          <option>Gram</option>
+          <option>Ton</option>
+          <option>Metre</option>
+          <option>Foot</option>
+          <option>Litre</option>
+          <option>Bag</option>
+          <option>Roll</option>
+          <option>Set</option>
+          <option>Pair</option>
+          <option>Bottle</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="quantity">Opening Stock *</label>
+        <input id="quantity" type="number" min="0" step="any" value="0" required>
+      </div>
+      <div>
+        <label for="minStock">Low-stock Alert Level</label>
+        <input id="minStock" type="number" min="0" step="any" value="5">
+      </div>
+      <div>
+        <label for="costPrice">Purchase Price (₹)</label>
+        <input id="costPrice" type="number" min="0" step="any" value="0">
+      </div>
+      <div>
+        <label for="sellingPrice">Selling Price (₹)</label>
+        <input id="sellingPrice" type="number" min="0" step="any" value="0">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" id="saveButton">Save Product</button>
+      <button type="button" class="secondary" id="cancelEdit" hidden>Cancel Edit</button>
+    </div>
+    <div id="formStatus" class="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Find Products / Materials</h2>
+  <input class="search" id="searchBox" type="search"
+    placeholder="Search by product name, material name or code...">
+  <div class="hint">Example: search PVC Pipe, Copper Wire or MT-000001.</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Product / Code</th>
+          <th>Category</th>
+          <th>Stock</th>
+          <th>Purchase Price</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="productRows"></tbody>
+    </table>
+  </div>
+  <div id="emptyMessage" class="empty">No products added yet.</div>
+</section>
+
+<section class="panel">
+  <h2>Stock In / Stock Out</h2>
+  <form id="movementForm">
+    <label for="movementProduct">Select Product *</label>
+    <select id="movementProduct" required>
+      <option value="">Select a product</option>
+    </select>
+
+    <div class="grid">
+      <div>
+        <label for="movementType">Movement Type</label>
+        <select id="movementType">
+          <option value="in">Stock In (Received)</option>
+          <option value="out">Stock Out (Issued / Sold)</option>
+        </select>
+      </div>
+      <div>
+        <label for="movementQuantity">Quantity *</label>
+        <input id="movementQuantity" type="number" min="0.001" step="any" required>
+      </div>
+    </div>
+
+    <label for="movementNote">Reference / Remarks</label>
+    <input id="movementNote" maxlength="120" placeholder="e.g. Purchase, sale or material issue">
+    <div class="actions">
+      <button type="submit">Record Stock Movement</button>
+    </div>
+    <div id="movementStatus" class="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Recent Stock Movements</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Product</th><th>Code</th><th>Movement</th><th>Quantity</th><th>Remarks</th></tr>
+      </thead>
+      <tbody id="movementRows"></tbody>
+    </table>
+  </div>
+  <div id="movementEmpty" class="empty">No stock movements recorded yet.</div>
+</section>
+
+<section class="panel">
+  <h2>Backup & Restore</h2>
+  <p>Download a backup regularly and keep it somewhere safe.</p>
+  <div class="actions">
+    <button type="button" id="exportButton">Download Backup</button>
+    <button type="button" class="secondary" id="importButton">Restore Backup</button>
+    <input type="file" id="backupFile" accept=".json,application/json" hidden>
+  </div>
+  <div id="backupStatus" class="status" aria-live="polite"></div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> MoneyTools · Smart Tools. Simple Solutions.
+  <p><a href="/business-tools.html">Business Tools</a> · <a href="/">Home</a></p>
+</footer>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "moneytools_inventory_v1";
+
+let products = [];
+let movements = [];
+let nextCode = 1;
+
+const $ = id => document.getElementById(id);
+
+function makeId(){
+  return "p-" + Date.now().toString(36) + "-" +
+    Math.random().toString(36).slice(2,8);
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+function money(value){
+  return Number(value || 0).toLocaleString("en-IN",{
+    style:"currency",currency:"INR",maximumFractionDigits:2
+  });
+}
+
+function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({
+      version:1,nextCode,products,movements
+    }));
+    return true;
+  }catch(error){
+    alert("Could not save data. Your browser storage may be full. Please download a backup.");
+    return false;
+  }
+}
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    if(data.version !== 1 || !Array.isArray(data.products) ||
+       !Array.isArray(data.movements)) throw new Error("Invalid data");
+    products = data.products;
+    movements = data.movements;
+    nextCode = Math.max(1,Number(data.nextCode) || 1);
+  }catch(error){
+    alert("Saved inventory data could not be read. Do not clear browser data. Check whether you have a backup.");
+  }
+}
+
+function generateCode(){
+  let code;
+  do{
+    code = "MT-" + String(nextCode).padStart(6,"0");
+    nextCode++;
+  }while(products.some(p => p.code.toLowerCase() === code.toLowerCase()));
+  return code;
+}
+
+function duplicateCode(code,id){
+  return products.some(p =>
+    p.id !== id && p.code.toLowerCase() === code.toLowerCase()
+  );
+}
+
+function render(){
+  const query = $("searchBox").value.trim().toLowerCase();
+  const filtered = products.filter(p =>
+    p.name.toLowerCase().includes(query) ||
+    p.code.toLowerCase().includes(query) ||
+    (p.category || "").toLowerCase().includes(query)
+  );
+
+  $("totalProducts").textContent = products.length;
+  $("totalQuantity").textContent =
+    products.reduce((sum,p)=>sum+Number(p.quantity),0).toLocaleString("en-IN");
+
+  $("lowCount").textContent =
+    products.filter(p=>Number(p.quantity)<=Number(p.minStock)).length;
+
+  $("stockValue").textContent = money(
+    products.reduce((sum,p)=>sum+Number(p.quantity)*Number(p.costPrice),0)
+  );
+
+  $("productRows").innerHTML = filtered.map(p=>{
+    const low = Number(p.quantity)<=Number(p.minStock);
+    return `<tr>
+      <td><strong>${escapeHTML(p.name)}</strong>
+      <small>${escapeHTML(p.code)} · ${escapeHTML(p.unit)}</small></td>
+      <td>${escapeHTML(p.category || "-")}</td>
+      <td>${Number(p.quantity).toLocaleString("en-IN")}</td>
+      <td>${money(p.costPrice)}</td>
+      <td class="${low?"low":"good"}">${low?"Low stock":"Available"}</td>
+      <td>
+        <button type="button" class="secondary" data-edit="${escapeHTML(p.id)}">Edit</button>
+        <button type="button" class="danger" data-delete="${escapeHTML(p.id)}">Delete</button>
+      </td>
+    </tr>`;
+  }).join("");
+
+  $("emptyMessage").hidden = filtered.length>0;
+
+  $("movementProduct").innerHTML =
+    '<option value="">Select a product</option>' +
+    products.map(p=>`<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)} — ${escapeHTML(p.code)}</option>`).join("");
+
+  const recent = movements.slice().reverse().slice(0,30);
+  $("movementRows").innerHTML = recent.map(m=>`
+    <tr>
+      <td>${escapeHTML(new Date(m.date).toLocaleString("en-IN"))}</td>
+      <td>${escapeHTML(m.name)}</td>
+      <td>${escapeHTML(m.code)}</td>
+      <td>${m.type==="in"?"Stock In":"Stock Out"}</td>
+      <td>${Number(m.quantity).toLocaleString("en-IN")}</td>
+      <td>${escapeHTML(m.note || "-")}</td>
+    </tr>`).join("");
+
+  $("movementEmpty").hidden = recent.length>0;
+}
+
+function resetForm(){
+  $("productForm").reset();
+  $("editId").value="";
+  $("quantity").value="0";
+  $("minStock").value="5";
+  $("costPrice").value="0";
+  $("sellingPrice").value="0";
+  $("formTitle").textContent="Add New Product / Material";
+  $("saveButton").textContent="Save Product";
+  $("cancelEdit").hidden=true;
+  $("formStatus").textContent="";
+}
+
+$("productForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const id = $("editId").value;
+  const old = products.find(p=>p.id===id);
+  const name = $("productName").value.trim();
+  const enteredCode = $("customCode").value.trim();
+  const code = enteredCode || (old ? old.code : generateCode());
+
+  if(!name){
+    $("formStatus").textContent="Please enter a product name.";
+    return;
+  }
+
+  if(duplicateCode(code,id)){
+    $("formStatus").textContent="This product code already exists. Please use a different code.";
+    return;
+  }
+
+  const quantity = Number($("quantity").value);
+  const minStock = Number($("minStock").value);
+  const costPrice = Number($("costPrice").value);
+  const sellingPrice = Number($("sellingPrice").value);
+
+  if(![quantity,minStock,costPrice,sellingPrice].every(Number.isFinite) ||
+     quantity<0 || minStock<0 || costPrice<0 || sellingPrice<0){
+    $("formStatus").textContent="Please enter valid non-negative numbers.";
+    return;
+  }
+
+  const product = {
+    id: old ? old.id : makeId(),
+    name,code,
+    category:$("category").value.trim(),
+    unit:$("unit").value,
+    quantity,
+    minStock,
+    costPrice,
+    sellingPrice
+  };
+
+  if(old){
+    products = products.map(p=>p.id===id?product:p);
+  }else{
+    products.push(product);
+  }
+
+  if(!saveData()) return;
+
+  $("formStatus").textContent =
+    old ? "Product updated successfully." : "Product saved. Code: "+code;
+  resetForm();
+  render();
+});
+
+$("cancelEdit").addEventListener("click",resetForm);
+
+$("productRows").addEventListener("click",event=>{
+  const editButton = event.target.closest("[data-edit]");
+  const deleteButton = event.target.closest("[data-delete]");
+
+  if(editButton){
+    const p = products.find(item=>item.id===editButton.dataset.edit);
+    if(!p) return;
+
+    $("editId").value=p.id;
+    $("productName").value=p.name;
+    $("customCode").value=p.code;
+    $("category").value=p.category;
+    $("unit").value=p.unit;
+    $("quantity").value=p.quantity;
+    $("minStock").value=p.minStock;
+    $("costPrice").value=p.costPrice;
+    $("sellingPrice").value=p.sellingPrice;
+    $("formTitle").textContent="Edit Product";
+    $("saveButton").textContent="Update Product";
+    $("cancelEdit").hidden=false;
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  if(deleteButton){
+    const p = products.find(item=>item.id===deleteButton.dataset.delete);
+    if(!p) return;
+
+    if(!confirm("Delete "+p.name+" ("+p.code+")? This cannot be undone unless you have a backup.")) return;
+
+    products=products.filter(item=>item.id!==p.id);
+    if(saveData()) render();
+  }
+});
+
+$("searchBox").addEventListener("input",render);
+
+$("movementForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const id=$("movementProduct").value;
+  const p=products.find(item=>item.id===id);
+  const type=$("movementType").value;
+  const quantity=Number($("movementQuantity").value);
+  const note=$("movementNote").value.trim();
+
+  if(!p || !Number.isFinite(quantity) || quantity<=0){
+    $("movementStatus").textContent="Select a product and enter a valid quantity.";
+    return;
+  }
+
+  if(type==="out" && quantity>Number(p.quantity)){
+    $("movementStatus").textContent="Not enough stock available. Current stock: "+p.quantity;
+    return;
+  }
+
+  const oldQuantity=p.quantity;
+  p.quantity=type==="in"
+    ? Number(p.quantity)+quantity
+    : Number(p.quantity)-quantity;
+
+  movements.push({
+    date:new Date().toISOString(),
+    productId:p.id,
+    name:p.name,
+    code:p.code,
+    type,quantity,note
+  });
+
+  if(!saveData()){
+    p.quantity=oldQuantity;
+    movements.pop();
+    return;
+  }
+
+  $("movementForm").reset();
+  $("movementStatus").textContent="Stock movement recorded successfully.";
+  render();
+});
+
+$("exportButton").addEventListener("click",()=>{
+  const backup={
+    app:"MoneyTools Inventory",
+    version:1,
+    exportedAt:new Date().toISOString(),
+    nextCode,products,movements
+  };
+
+  const blob=new Blob([JSON.stringify(backup,null,2)],{
+    type:"application/json"
+  });
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="moneytools-inventory-backup-"+new Date().toISOString().slice(0,10)+".json";
+  a.click();
+  URL.revokeObjectURL(url);
+  $("backupStatus").textContent="Backup download requested. Check your Downloads folder.";
+});
+
+$("importButton").addEventListener("click",()=>{
+  $("backupFile").click();
+});
+
+$("backupFile").addEventListener("change",async event=>{
+  const file=event.target.files[0];
+  if(!file) return;
+
+  try{
+    const data=JSON.parse(await file.text());
+
+    if(data.version!==1 || !Array.isArray(data.products) ||
+       !Array.isArray(data.movements)){
+      throw new Error("Invalid backup format");
+    }
+
+    const validProducts=data.products.every(p=>
+      p && typeof p.id==="string" &&
+      typeof p.name==="string" &&
+      typeof p.code==="string" &&
+      Number.isFinite(Number(p.quantity)) &&
+      Number(p.quantity)>=0
+    );
+
+    const validMovements=data.movements.every(m=>
+      m && typeof m.name==="string" &&
+      typeof m.code==="string" &&
+      ["in","out"].includes(m.type) &&
+      Number.isFinite(Number(m.quantity)) &&
+      Number(m.quantity)>0
+    );
+
+    if(!validProducts || !validMovements) throw new Error("Invalid backup records");
+
+    const codes=data.products.map(p=>p.code.toLowerCase());
+    if(new Set(codes).size!==codes.length) throw new Error("Duplicate product codes in backup");
+
+    if(!confirm("Restore this backup? Your current inventory will be replaced.")) return;
+
+    const previous={products,movements,nextCode};
+    products=data.products;
+    movements=data.movements;
+    nextCode=Math.max(1,Number(data.nextCode)||1);
+
+    if(!saveData()){
+      products=previous.products;
+      movements=previous.movements;
+      nextCode=previous.nextCode;
+      return;
+    }
+
+    $("backupStatus").textContent="Backup restored successfully.";
+    render();
+  }catch(error){
+    $("backupStatus").textContent="Could not restore backup: "+error.message;
+  }finally{
+    event.target.value="";
+  }
+});
+
+$("year").textContent=new Date().getFullYear();
+
+loadData();
+render();
+</script>
+</body>
+</html>
