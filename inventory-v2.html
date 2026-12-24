@@ -80,7 +80,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="stat"><small>Total Stock Units</small><strong id="statUnits">0</strong></div>
 <div class="stat"><small>Goods Receipts</small><strong id="statReceipts">0</strong></div>
 <div class="stat"><small>Low Stock Items</small><strong id="statLow">0</strong></div>
-<div class="stat"><small>Stock Value at Cost</small><strong id="statValue">₹0.00</strong></div>
+<div class="stat"><small>Stock Value at Weighted Average Cost</small><strong id="statValue">₹0.00</strong></div>
 </section>
 
 <nav class="tabs">
@@ -88,6 +88,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <button class="tab" data-tab="suppliers">Suppliers</button>
 <button class="tab" data-tab="grn">Goods Receipt (GRN)</button>
 <button class="tab" data-tab="history">Receipt History</button>
+<button class="tab" data-tab="valuation">Stock Valuation</button>
 <button class="tab" data-tab="backup">Backup</button>
 </nav>
 
@@ -115,7 +116,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <h3>Material List</h3>
 <input class="search" id="productSearch" placeholder="Search by material name, code or category">
 <div class="table-wrap"><table>
-<thead><tr><th>Code</th><th>Material</th><th>Category</th><th>Unit</th><th>Current Stock</th><th>Purchase Rate</th><th>Actions</th></tr></thead>
+<thead><tr><th>Code</th><th>Material</th><th>Category</th><th>Unit</th><th>Current Stock</th><th>Reference Purchase Rate</th><th>Average Cost</th><th>Stock Value</th><th>Actions</th></tr></thead>
 <tbody id="productRows"></tbody>
 </table></div>
 <div id="materialDetails"></div>
@@ -177,6 +178,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div id="receiptDetails"></div>
 </section>
 
+<section class="panel" id="valuation">
+<h2>Stock Valuation Report</h2>
+<p class="muted">Values use weighted-average cost from opening stock and accepted supplier receipts. Rejected quantities are excluded. Older opening stock without a saved unit cost uses the existing product purchase rate as an estimate.</p>
+<div id="valuationSummary" class="card"></div>
+<div class="table-wrap"><table><thead><tr><th>Material</th><th>Code</th><th>Current Stock</th><th>Reference Purchase Rate</th><th>Average Cost</th><th>Stock Value</th><th>Cost Basis</th></tr></thead><tbody id="valuationRows"></tbody></table></div>
+</section>
+
 <section class="panel" id="backup">
 <h2>Backup and Restore</h2>
 <p>Download a copy of your products, suppliers, receipts and stock ledger. Keep it in a safe place.</p>
@@ -189,7 +197,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <hr>
 <h3>Important information</h3>
 <p class="muted">The backup contains your current inventory records. Restoring a backup replaces the records currently saved in this browser. Download a fresh backup before restoring an older one.</p>
-<p class="muted">Stock value at cost is an estimate using each material's current purchase rate multiplied by its stock. It is not a weighted-average costing report.</p>
+<p class="muted">Stock valuation uses weighted-average cost from opening stock and accepted supplier receipts. Older opening-stock records without a saved unit cost use the existing product purchase rate as an estimate.</p>
 <p class="muted">This stage covers material registration, supplier registration, goods receipts and traceability. Stock issues, returns, transfers, physical audits, expiry/batch management and user permissions are not yet included.</p>
 </section>
 </main>
@@ -237,12 +245,27 @@ function loadDB(){
    db=x;
    db.version=2;
    db.nextProductCode=Number(db.nextProductCode)||1;
-   // Keep compatibility with older records created by the first foundation.
    db.products.forEach(p=>{p.lowStock=num(p.lowStock);p.purchasePrice=num(p.purchasePrice);p.sellingPrice=num(p.sellingPrice);});
   }
+  migrateCostHistory();
  }catch(e){
   alert("Saved data could not be read. Do not clear browser data. Use your downloaded backup if available.");
  }
+}
+function migrateCostHistory(){
+ let changed=false;
+ db.ledger.forEach(entry=>{
+  if(entry.unitCost!==undefined&&entry.unitCost!==null&&Number.isFinite(Number(entry.unitCost)))return;
+  if(entry.type==="OPENING"){
+   const p=product(entry.productId);
+   if(p){entry.unitCost=num(p.purchasePrice);entry.costSource="estimated_from_existing_product_purchase_rate";changed=true;}
+  }else if(entry.type==="GRN"){
+   const receipt=db.receipts.find(r=>r.grnNumber===entry.reference);
+   const line=receipt&&(receipt.lines||[]).find(l=>l.productId===entry.productId);
+   if(line&&Number.isFinite(Number(line.rate))){entry.unitCost=num(line.rate);entry.costSource="recovered_from_saved_grn_line";changed=true;}
+  }
+ });
+ if(changed)saveDB();
 }
 function product(id){return db.products.find(p=>p.id===id);}
 function supplier(id){return db.suppliers.find(s=>s.id===id);}
@@ -262,16 +285,40 @@ function nextGRN(){
  while(db.receipts.some(r=>String(r.grnNumber).toLowerCase()===code.toLowerCase()));
  return code;
 }
+function valuationOf(id){
+ const p=product(id);if(!p)return {averageCost:0,stockValue:0,estimated:false,totalQty:0,totalCost:0};
+ const entries=db.ledger.filter(x=>x.productId===id&&(x.type==="OPENING"||x.type==="GRN"));
+ let totalQty=0,totalCost=0,estimated=false;
+ entries.forEach(x=>{
+  const qty=num(x.quantity),cost=Number(x.unitCost);
+  if(qty>0&&Number.isFinite(cost)&&cost>=0){
+   totalQty+=qty;totalCost+=qty*cost;
+   if(String(x.costSource||"").startsWith("estimated"))estimated=true;
+  }
+ });
+ const averageCost=totalQty>0?totalCost/totalQty:0;
+ return {averageCost,stockValue:stockOf(id)*averageCost,estimated,totalQty,totalCost};
+}
+function renderValuation(){
+ const rows=db.products.map(p=>{
+  const v=valuationOf(p.id);
+  return "<tr><td>"+esc(p.name)+"</td><td>"+esc(p.code)+"</td><td>"+fmt(stockOf(p.id))+" "+esc(p.unit)+"</td><td>"+money(p.purchasePrice)+"</td><td>"+money(v.averageCost)+"</td><td><strong>"+money(v.stockValue)+"</strong></td><td>"+(v.estimated?"Includes estimated opening cost":"Recorded receipt costs")+"</td></tr>";
+ }).join("");
+ const total=db.products.reduce((a,p)=>a+valuationOf(p.id).stockValue,0);
+ $("valuationRows").innerHTML=rows||'<tr><td colspan="7" class="empty">No materials registered.</td></tr>';
+ $("valuationSummary").innerHTML="<strong>Total inventory value: "+money(total)+"</strong><br><span class='muted'>Calculated from weighted-average cost. Current stock quantities are unchanged.</span>";
+}
 function refreshStats(){
  const units=db.products.reduce((a,p)=>a+stockOf(p.id),0);
  const low=db.products.filter(p=>num(p.lowStock)>0&&stockOf(p.id)<=num(p.lowStock)).length;
- const value=db.products.reduce((a,p)=>a+stockOf(p.id)*num(p.purchasePrice),0);
+ const value=db.products.reduce((a,p)=>a+valuationOf(p.id).stockValue,0);
  $("statProducts").textContent=db.products.length;
  $("statSuppliers").textContent=db.suppliers.length;
  $("statUnits").textContent=fmt(units);
  $("statReceipts").textContent=db.receipts.length;
  $("statLow").textContent=low;
  $("statValue").textContent=money(value);
+ renderValuation();
 }
 function renderProducts(){
  const q=$("productSearch").value.trim().toLowerCase();
@@ -283,10 +330,12 @@ function renderProducts(){
   <td>${esc(p.category||"-")}</td><td>${esc(p.unit)}</td>
   <td>${fmt(st)} ${esc(p.unit)} ${isLow?'<br><span class="low">Low stock</span>':""}</td>
   <td>${money(p.purchasePrice)}</td>
+  <td>${money(valuationOf(p.id).averageCost)}</td>
+  <td>${money(valuationOf(p.id).stockValue)}</td>
   <td><button class="btn small light" data-edit="${esc(p.id)}">Edit</button>
   <button class="btn small" data-material-history="${esc(p.id)}">Material History</button></td>
   </tr>`;
- }).join(""):'<tr><td colspan="7" class="empty">No materials found.</td></tr>';
+ }).join(""):'<tr><td colspan="9" class="empty">No materials found.</td></tr>';
 }
 function renderSuppliers(){
  const q=$("supplierSearch").value.trim().toLowerCase();
@@ -423,7 +472,7 @@ $("productForm").addEventListener("submit",e=>{
   const opening=num($("openingStock").value);
   const p={id:newId(),name,code,category:$("productCategory").value.trim(),unit,lowStock:low,purchasePrice:purchase,sellingPrice:selling,createdAt:new Date().toISOString()};
   db.products.push(p);
-  if(opening>0)db.ledger.push({id:newId(),productId:p.id,type:"OPENING",quantity:opening,date:today(),reference:"Opening balance",createdAt:new Date().toISOString()});
+  if(opening>0)db.ledger.push({id:newId(),productId:p.id,type:"OPENING",quantity:opening,unitCost:purchase,costSource:"entered_opening_purchase_rate",date:today(),reference:"Opening balance",createdAt:new Date().toISOString()});
   if(!saveDB()){db.products.pop();db.ledger=db.ledger.filter(x=>x.productId!==p.id);return;}
   resetProduct();show("productMessage","Material saved successfully. Code: "+code,"success");
  }
@@ -499,7 +548,7 @@ $("grnForm").addEventListener("submit",e=>{
  receivedBy:$("receivedBy").value.trim(),checkedBy:$("checkedBy").value.trim(),
  remarks:$("grnRemarks").value.trim(),lines,createdAt:new Date().toISOString()};
  db.receipts.push(receipt);
- lines.forEach(l=>{if(l.accepted>0)db.ledger.push({id:newId(),productId:l.productId,type:"GRN",quantity:l.accepted,date:receipt.grnDate,reference:receipt.grnNumber,deliveryNumber:receipt.deliveryNumber,supplierId:sid,createdAt:new Date().toISOString()});});
+ lines.forEach(l=>{if(l.accepted>0)db.ledger.push({id:newId(),productId:l.productId,type:"GRN",quantity:l.accepted,unitCost:l.rate,costSource:"saved_grn_line",date:receipt.grnDate,reference:receipt.grnNumber,deliveryNumber:receipt.deliveryNumber,supplierId:sid,createdAt:new Date().toISOString()});});
  if(!saveDB()){db.receipts.pop();db.ledger=db.ledger.filter(x=>x.reference!==grn);return;}
  show("grnMessage","Goods receipt saved. Accepted quantities have been added to stock.","success");
  resetGRN();refresh();
