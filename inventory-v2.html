@@ -2,1215 +2,554 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b50">
 <title>MoneyTools Inventory Management</title>
 <style>
-:root {
-  --navy:#102b50;
-  --gold:#d6a947;
-  --bg:#f4f6fa;
-  --white:#fff;
-  --text:#1d2939;
-  --muted:#667085;
-  --border:#dce2ea;
-  --green:#16834a;
-  --red:#c0392b;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  font-family:Arial, sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-header {
-  background:var(--navy);
-  color:white;
-  padding:20px 16px;
-}
-.header-inner {
-  max-width:1100px;
-  margin:auto;
-}
-.brand {
-  font-size:22px;
-  font-weight:bold;
-}
-.brand span { color:var(--gold); }
-header p {
-  margin:7px 0 0;
-  color:#dce5f1;
-  font-size:13px;
-}
-main {
-  max-width:1100px;
-  margin:20px auto;
-  padding:0 12px 35px;
-}
-.notice {
-  background:#fff8e8;
-  border:1px solid #efd99d;
-  padding:12px;
-  border-radius:9px;
-  font-size:13px;
-  line-height:1.5;
-  margin-bottom:16px;
-}
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin-bottom:16px;
-}
-.stat {
-  background:white;
-  padding:15px 12px;
-  border:1px solid var(--border);
-  border-radius:10px;
-}
-.stat small {
-  display:block;
-  color:var(--muted);
-  font-size:12px;
-}
-.stat strong {
-  display:block;
-  font-size:22px;
-  margin-top:7px;
-  color:var(--navy);
-  overflow-wrap:anywhere;
-}
-.tabs {
-  display:flex;
-  gap:7px;
-  overflow-x:auto;
-  padding-bottom:10px;
-  margin-bottom:12px;
-}
-.tab {
-  border:1px solid var(--border);
-  background:white;
-  color:var(--navy);
-  padding:11px 14px;
-  border-radius:8px;
-  white-space:nowrap;
-  font-weight:bold;
-  cursor:pointer;
-}
-.tab.active {
-  background:var(--navy);
-  color:white;
-  border-color:var(--navy);
-}
-.panel {
-  display:none;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:16px;
-}
-.panel.active { display:block; }
-h2 {
-  font-size:19px;
-  margin:0 0 14px;
-  color:var(--navy);
-}
-h3 {
-  font-size:15px;
-  color:var(--navy);
-  margin:18px 0 10px;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.field {
-  min-width:0;
-  margin-bottom:12px;
-}
-.field.full { grid-column:1/-1; }
-label {
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin-bottom:6px;
-}
-input,select,textarea {
-  width:100%;
-  padding:11px;
-  border:1px solid #cbd3df;
-  border-radius:7px;
-  font-size:14px;
-  background:white;
-  color:var(--text);
-}
-textarea { min-height:70px; resize:vertical; }
-input:focus,select:focus,textarea:focus {
-  outline:2px solid #b7c9e3;
-  border-color:var(--navy);
-}
-button {
-  font-size:14px;
-}
-.btn {
-  border:0;
-  background:var(--navy);
-  color:white;
-  padding:11px 15px;
-  border-radius:7px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.btn.gold {
-  background:var(--gold);
-  color:#17253a;
-}
-.btn.light {
-  background:#edf1f6;
-  color:var(--navy);
-}
-.btn.danger { background:var(--red); }
-.btn.small {
-  padding:7px 10px;
-  font-size:12px;
-}
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:8px;
-}
-.search {
-  margin:10px 0 14px;
-}
-.table-wrap {
-  overflow-x:auto;
-  width:100%;
-  border:1px solid var(--border);
-  border-radius:8px;
-}
-table {
-  width:100%;
-  border-collapse:collapse;
-  min-width:650px;
-  font-size:13px;
-}
-th,td {
-  padding:11px 9px;
-  border-bottom:1px solid var(--border);
-  text-align:left;
-  vertical-align:top;
-}
-th {
-  background:#f0f3f8;
-  color:var(--navy);
-}
-tr:last-child td { border-bottom:0; }
-.muted { color:var(--muted); font-size:12px; }
-.empty {
-  padding:20px;
-  color:var(--muted);
-  text-align:center;
-}
-.line-card {
-  border:1px solid var(--border);
-  background:#fafbfd;
-  padding:12px;
-  border-radius:8px;
-  margin-bottom:10px;
-}
-.line-card .grid { gap:9px; }
-.line-card .field { margin-bottom:5px; }
-.status {
-  margin-top:12px;
-  font-size:13px;
-  font-weight:bold;
-  line-height:1.5;
-}
-.status.success { color:var(--green); }
-.status.error { color:var(--red); }
-footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  padding:20px;
-}
-hr {
-  border:0;
-  border-top:1px solid var(--border);
-  margin:18px 0;
-}
-@media(max-width:600px) {
-  .stats { grid-template-columns:repeat(2,1fr); }
-  .grid { grid-template-columns:1fr; }
-  .field.full { grid-column:auto; }
-  .panel { padding:13px; }
-  .stat strong { font-size:19px; }
-}
+:root{--navy:#102b50;--gold:#d6a947;--bg:#f4f6fa;--text:#1d2939;--muted:#667085;--border:#dce2ea;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:white;padding:20px 16px}
+.header-inner,main{max-width:1150px;margin:auto}
+.brand{font-size:23px;font-weight:bold}.brand span{color:var(--gold)}
+header p{margin:7px 0 0;color:#dce5f1;font-size:13px}
+main{padding:18px 12px 35px}
+.notice{background:#fff8e8;border:1px solid #efd99d;padding:12px;border-radius:9px;font-size:13px;line-height:1.5;margin-bottom:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}
+.stat{background:white;padding:13px;border:1px solid var(--border);border-radius:9px;min-width:0}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:21px;margin-top:7px;color:var(--navy);overflow-wrap:anywhere}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:8px}
+.tab{border:1px solid var(--border);background:white;color:var(--navy);padding:11px 13px;border-radius:8px;white-space:nowrap;font-weight:bold;cursor:pointer}
+.tab.active{background:var(--navy);color:white}
+.panel{display:none;background:white;border:1px solid var(--border);border-radius:11px;padding:15px}
+.panel.active{display:block}
+h2{font-size:19px;margin:0 0 12px;color:var(--navy)}
+h3{font-size:15px;color:var(--navy);margin:18px 0 10px}
+h4{font-size:14px;color:var(--navy);margin:12px 0 7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{min-width:0;margin-bottom:10px}.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd3df;border-radius:7px;font-size:14px;background:white;color:var(--text)}
+textarea{min-height:70px;resize:vertical}
+button{font-size:14px}
+.btn{border:0;background:var(--navy);color:white;padding:10px 14px;border-radius:7px;font-weight:bold;cursor:pointer}
+.btn.gold{background:var(--gold);color:#17253a}
+.btn.light{background:#edf1f6;color:var(--navy)}
+.btn.danger{background:var(--red)}
+.btn.small{padding:7px 9px;font-size:12px;margin:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.search{margin:10px 0 13px}
+.table-wrap{overflow-x:auto;width:100%;border:1px solid var(--border);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
+th,td{padding:10px 9px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:#f0f3f8;color:var(--navy)}
+tr:last-child td{border-bottom:0}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.empty{padding:20px;color:var(--muted);text-align:center}
+.card{border:1px solid var(--border);background:#fafbfd;padding:12px;border-radius:8px;margin:10px 0}
+.line-card{border:1px solid var(--border);background:#fafbfd;padding:12px;border-radius:8px;margin-bottom:10px}
+.line-card .field{margin-bottom:5px}
+.status{margin-top:10px;font-size:13px;font-weight:bold;line-height:1.5}
+.success{color:var(--green)}.error{color:var(--red)}
+.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#edf1f6;color:var(--navy);font-size:11px}
+.low{color:var(--red);font-weight:bold}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.detail-box{background:#f7f9fc;padding:10px;border-radius:7px;overflow-wrap:anywhere}
+.detail-box small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+.detail-box strong{font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:17px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:12px}.stat strong{font-size:19px}.detail-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <div class="brand">Money<span>Tools</span></div>
-    <p>Inventory Management · Smart Tools. Simple Solutions.</p>
-  </div>
-</header>
+<header><div class="header-inner">
+<div class="brand">Money<span>Tools</span></div>
+<p>Inventory Management · Smart Tools. Simple Solutions.</p>
+</div></header>
 
 <main>
-  <div class="notice">
-    <strong>Important:</strong> This first version saves information in this browser on this device.
-    It does not upload business or customer data to a server.
-    Export regular backups. Clearing browser data may erase saved records.
-  </div>
+<div class="notice">
+<strong>Privacy and backup:</strong> Your records are stored in this browser on this device. They are not uploaded to a server. Download backups regularly. Clearing browser data, changing browsers or changing devices can make these records unavailable.
+</div>
 
-  <section class="stats">
-    <div class="stat">
-      <small>Registered Materials</small>
-      <strong id="statProducts">0</strong>
-    </div>
-    <div class="stat">
-      <small>Registered Suppliers</small>
-      <strong id="statSuppliers">0</strong>
-    </div>
-    <div class="stat">
-      <small>Total Stock Units</small>
-      <strong id="statUnits">0</strong>
-    </div>
-    <div class="stat">
-      <small>Goods Receipts</small>
-      <strong id="statReceipts">0</strong>
-    </div>
-    <div class="stat">
-      <small>Low Stock Items</small>
-      <strong id="statLow">0</strong>
-    </div>
-    <div class="stat">
-      <small>Stock Value at Cost</small>
-      <strong id="statValue">₹0.00</strong>
-    </div>
-  </section>
+<section class="stats">
+<div class="stat"><small>Registered Materials</small><strong id="statProducts">0</strong></div>
+<div class="stat"><small>Registered Suppliers</small><strong id="statSuppliers">0</strong></div>
+<div class="stat"><small>Total Stock Units</small><strong id="statUnits">0</strong></div>
+<div class="stat"><small>Goods Receipts</small><strong id="statReceipts">0</strong></div>
+<div class="stat"><small>Low Stock Items</small><strong id="statLow">0</strong></div>
+<div class="stat"><small>Stock Value at Cost</small><strong id="statValue">₹0.00</strong></div>
+</section>
 
-  <nav class="tabs">
-    <button class="tab active" data-tab="products">Products</button>
-    <button class="tab" data-tab="suppliers">Suppliers</button>
-    <button class="tab" data-tab="grn">Goods Receipt (GRN)</button>
-    <button class="tab" data-tab="history">Receipt History</button>
-    <button class="tab" data-tab="backup">Backup</button>
-  </nav>
+<nav class="tabs">
+<button class="tab active" data-tab="products">Products</button>
+<button class="tab" data-tab="suppliers">Suppliers</button>
+<button class="tab" data-tab="grn">Goods Receipt (GRN)</button>
+<button class="tab" data-tab="history">Receipt History</button>
+<button class="tab" data-tab="backup">Backup</button>
+</nav>
 
-  <!-- PRODUCTS -->
-  <section class="panel active" id="products">
-    <h2>Product / Material Register</h2>
-    <p class="muted">Register materials once. Each material receives a unique code automatically, or you can enter your own code.</p>
+<section class="panel active" id="products">
+<h2>Product / Material Register</h2>
+<p class="muted">Every material gets a unique code. Search by name, code or category. Opening stock is recorded separately from supplier receipts.</p>
+<form id="productForm">
+<div class="grid">
+<div class="field"><label>Material Name *</label><input id="productName" required maxlength="100" placeholder="PVC Pipe 2 Inch"></div>
+<div class="field"><label>Material Code</label><input id="productCode" maxlength="40" placeholder="Leave blank for automatic code"></div>
+<div class="field"><label>Category</label><input id="productCategory" maxlength="60" placeholder="Plumbing"></div>
+<div class="field"><label>Unit *</label><input id="productUnit" required maxlength="25" placeholder="Piece, Kg, Box"></div>
+<div class="field"><label>Opening Stock</label><input id="openingStock" type="number" min="0" step="0.001" value="0"></div>
+<div class="field"><label>Low Stock Alert Level</label><input id="lowStock" type="number" min="0" step="0.001" value="0"></div>
+<div class="field"><label>Purchase Rate (₹)</label><input id="purchasePrice" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>Selling Rate (₹)</label><input id="sellingPrice" type="number" min="0" step="0.01" value="0"></div>
+</div>
+<div class="actions">
+<button class="btn" id="productSave" type="submit">Save Material</button>
+<button class="btn light" id="productCancel" type="button" hidden>Cancel Edit</button>
+</div>
+<div class="status" id="productMessage"></div>
+</form>
+<hr>
+<h3>Material List</h3>
+<input class="search" id="productSearch" placeholder="Search by material name, code or category">
+<div class="table-wrap"><table>
+<thead><tr><th>Code</th><th>Material</th><th>Category</th><th>Unit</th><th>Current Stock</th><th>Purchase Rate</th><th>Actions</th></tr></thead>
+<tbody id="productRows"></tbody>
+</table></div>
+<div id="materialDetails"></div>
+</section>
 
-    <form id="productForm">
-      <div class="grid">
-        <div class="field">
-          <label for="productName">Product / Material Name *</label>
-          <input id="productName" required maxlength="100" placeholder="Example: PVC Pipe 2 Inch">
-        </div>
-        <div class="field">
-          <label for="productCode">Material Code</label>
-          <input id="productCode" maxlength="40" placeholder="Leave blank for automatic code">
-        </div>
-        <div class="field">
-          <label for="productCategory">Category</label>
-          <input id="productCategory" maxlength="60" placeholder="Example: Plumbing">
-        </div>
-        <div class="field">
-          <label for="productUnit">Unit *</label>
-          <input id="productUnit" required maxlength="25" placeholder="Piece, Kg, Box, Litre">
-        </div>
-        <div class="field">
-          <label for="openingStock">Opening Stock</label>
-          <input id="openingStock" type="number" min="0" step="0.001" value="0">
-        </div>
-        <div class="field">
-          <label for="lowStock">Low Stock Alert Level</label>
-          <input id="lowStock" type="number" min="0" step="0.001" value="0">
-        </div>
-        <div class="field">
-          <label for="purchasePrice">Purchase Rate (₹)</label>
-          <input id="purchasePrice" type="number" min="0" step="0.01" value="0">
-        </div>
-        <div class="field">
-          <label for="sellingPrice">Selling Rate (₹)</label>
-          <input id="sellingPrice" type="number" min="0" step="0.01" value="0">
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn" type="submit" id="productSave">Save Material</button>
-        <button class="btn light" type="button" id="productCancel" hidden>Cancel Edit</button>
-      </div>
-      <div class="status" id="productMessage" role="status"></div>
-    </form>
+<section class="panel" id="suppliers">
+<h2>Supplier Register</h2>
+<form id="supplierForm">
+<div class="grid">
+<div class="field"><label>Supplier / Company Name *</label><input id="supplierName" required maxlength="100"></div>
+<div class="field"><label>Phone Number</label><input id="supplierPhone" maxlength="25" inputmode="tel"></div>
+<div class="field"><label>Email</label><input id="supplierEmail" type="email" maxlength="100"></div>
+<div class="field"><label>GST Number</label><input id="supplierGST" maxlength="20"></div>
+<div class="field full"><label>Address</label><textarea id="supplierAddress" maxlength="300"></textarea></div>
+</div>
+<button class="btn" type="submit">Save Supplier</button>
+<div class="status" id="supplierMessage"></div>
+</form>
+<hr><h3>Registered Suppliers</h3>
+<input class="search" id="supplierSearch" placeholder="Search supplier name, phone, GST or address">
+<div class="table-wrap"><table>
+<thead><tr><th>Supplier</th><th>Phone</th><th>GST</th><th>Address</th></tr></thead>
+<tbody id="supplierRows"></tbody>
+</table></div>
+</section>
 
-    <hr>
-    <h3>Material List</h3>
-    <input class="search" id="productSearch" placeholder="Search by material name, code or category">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Material Code</th>
-            <th>Material Name</th>
-            <th>Category</th>
-            <th>Unit</th>
-            <th>Current Stock</th>
-            <th>Purchase Rate</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="productRows"></tbody>
-      </table>
-    </div>
-  </section>
+<section class="panel" id="grn">
+<h2>Goods Receipt Note (GRN)</h2>
+<p class="muted">Record every delivery. A single GRN can contain several materials. Accepted quantities increase usable stock; rejected quantities do not.</p>
+<form id="grnForm">
+<div class="grid">
+<div class="field"><label>Goods Received Date *</label><input id="grnDate" type="date" required></div>
+<div class="field"><label>Our GRN Number *</label><input id="grnNumber" required maxlength="40"></div>
+<div class="field"><label>Supplier *</label><select id="grnSupplier" required><option value="">Select supplier</option></select></div>
+<div class="field"><label>Supplier Delivery Note Number *</label><input id="deliveryNumber" required maxlength="50"></div>
+<div class="field"><label>Delivery Note Date *</label><input id="deliveryDate" type="date" required></div>
+<div class="field"><label>Supplier Invoice Number</label><input id="invoiceNumber" maxlength="50"></div>
+<div class="field"><label>Invoice Date</label><input id="invoiceDate" type="date"></div>
+<div class="field"><label>Received By</label><input id="receivedBy" maxlength="80"></div>
+<div class="field"><label>Checked By</label><input id="checkedBy" maxlength="80"></div>
+<div class="field full"><label>Receipt Remarks</label><textarea id="grnRemarks" maxlength="500" placeholder="Damage, shortage, condition or other observations"></textarea></div>
+</div>
+<hr><h3>Materials Received</h3>
+<div id="grnLines"></div>
+<button class="btn light" type="button" id="addLine">+ Add Material Line</button>
+<div class="actions"><button class="btn gold" type="submit">Save Goods Receipt</button></div>
+<div class="status" id="grnMessage"></div>
+</form>
+</section>
 
-  <!-- SUPPLIERS -->
-  <section class="panel" id="suppliers">
-    <h2>Supplier Register</h2>
-    <form id="supplierForm">
-      <div class="grid">
-        <div class="field">
-          <label for="supplierName">Supplier / Company Name *</label>
-          <input id="supplierName" required maxlength="100">
-        </div>
-        <div class="field">
-          <label for="supplierPhone">Phone Number</label>
-          <input id="supplierPhone" maxlength="25" inputmode="tel">
-        </div>
-        <div class="field">
-          <label for="supplierEmail">Email</label>
-          <input id="supplierEmail" type="email" maxlength="100">
-        </div>
-        <div class="field">
-          <label for="supplierGST">GST Number</label>
-          <input id="supplierGST" maxlength="20">
-        </div>
-        <div class="field full">
-          <label for="supplierAddress">Address</label>
-          <textarea id="supplierAddress" maxlength="300"></textarea>
-        </div>
-      </div>
-      <button class="btn" type="submit">Save Supplier</button>
-      <div class="status" id="supplierMessage" role="status"></div>
-    </form>
+<section class="panel" id="history">
+<h2>Goods Receipt History</h2>
+<p class="muted">Search by GRN, supplier, delivery note, invoice, material name or material code.</p>
+<input class="search" id="historySearch" placeholder="Search all receipt records">
+<div class="table-wrap"><table>
+<thead><tr><th>GRN</th><th>Received Date</th><th>Supplier</th><th>Delivery Note</th><th>Note Date</th><th>Lines</th><th>Action</th></tr></thead>
+<tbody id="historyRows"></tbody>
+</table></div>
+<div id="receiptDetails"></div>
+</section>
 
-    <hr>
-    <h3>Registered Suppliers</h3>
-    <input class="search" id="supplierSearch" placeholder="Search supplier name, phone or GST number">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Supplier</th>
-            <th>Phone</th>
-            <th>GST Number</th>
-            <th>Address</th>
-          </tr>
-        </thead>
-        <tbody id="supplierRows"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- GRN -->
-  <section class="panel" id="grn">
-    <h2>Goods Receipt Note (GRN)</h2>
-    <p class="muted">Record exactly which delivery note brought each material into your stock. One GRN can contain multiple materials.</p>
-
-    <form id="grnForm">
-      <div class="grid">
-        <div class="field">
-          <label for="grnDate">Goods Received Date *</label>
-          <input id="grnDate" type="date" required>
-        </div>
-        <div class="field">
-          <label for="grnNumber">Our GRN Number *</label>
-          <input id="grnNumber" required maxlength="40" placeholder="Example: GRN-0001">
-        </div>
-        <div class="field">
-          <label for="grnSupplier">Supplier *</label>
-          <select id="grnSupplier" required>
-            <option value="">Select supplier</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="deliveryNumber">Supplier Delivery Note Number *</label>
-          <input id="deliveryNumber" required maxlength="50">
-        </div>
-        <div class="field">
-          <label for="deliveryDate">Supplier Delivery Note Date *</label>
-          <input id="deliveryDate" type="date" required>
-        </div>
-        <div class="field">
-          <label for="invoiceNumber">Supplier Invoice Number</label>
-          <input id="invoiceNumber" maxlength="50">
-        </div>
-        <div class="field">
-          <label for="invoiceDate">Supplier Invoice Date</label>
-          <input id="invoiceDate" type="date">
-        </div>
-        <div class="field">
-          <label for="receivedBy">Received By</label>
-          <input id="receivedBy" maxlength="80">
-        </div>
-        <div class="field">
-          <label for="checkedBy">Checked By</label>
-          <input id="checkedBy" maxlength="80">
-        </div>
-        <div class="field full">
-          <label for="grnRemarks">Remarks</label>
-          <textarea id="grnRemarks" maxlength="500" placeholder="Condition, shortages, damage or other observations"></textarea>
-        </div>
-      </div>
-
-      <hr>
-      <h3>Materials Received</h3>
-      <div id="grnLines"></div>
-      <button class="btn light" type="button" id="addLine">+ Add Material Line</button>
-
-      <div class="actions">
-        <button class="btn gold" type="submit">Save Goods Receipt</button>
-      </div>
-      <div class="status" id="grnMessage" role="status"></div>
-    </form>
-  </section>
-
-  <!-- HISTORY -->
-  <section class="panel" id="history">
-    <h2>Goods Receipt History</h2>
-    <p class="muted">Search GRNs by document number, supplier, delivery note number or material code.</p>
-    <input class="search" id="historySearch" placeholder="Search receipt history">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>GRN Number</th>
-            <th>Received Date</th>
-            <th>Supplier</th>
-            <th>Delivery Note</th>
-            <th>Delivery Note Date</th>
-            <th>Materials</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="historyRows"></tbody>
-      </table>
-    </div>
-    <div id="receiptDetails"></div>
-  </section>
-
-  <!-- BACKUP -->
-  <section class="panel" id="backup">
-    <h2>Backup and Restore</h2>
-    <p>Download a backup of your products, suppliers, goods receipts and stock records. Keep the file somewhere safe.</p>
-    <div class="actions">
-      <button class="btn" id="exportBackup" type="button">Download Backup</button>
-      <button class="btn light" id="importButton" type="button">Restore Backup</button>
-      <input type="file" id="importFile" accept=".json,application/json" hidden>
-    </div>
-    <div class="status" id="backupMessage" role="status"></div>
-    <hr>
-    <h3>How stock is calculated</h3>
-    <p class="muted">Opening stock and accepted quantities from saved goods receipts are added to the stock ledger. Rejected quantities are recorded but are not added to usable stock.</p>
-    <p class="muted">This foundation does not yet include stock issues, returns, transfers or physical audits. Those will be added in later stages.</p>
-  </section>
+<section class="panel" id="backup">
+<h2>Backup and Restore</h2>
+<p>Download a copy of your products, suppliers, receipts and stock ledger. Keep it in a safe place.</p>
+<div class="actions">
+<button class="btn" id="exportBackup" type="button">Download Backup</button>
+<button class="btn light" id="importButton" type="button">Restore Backup</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+</div>
+<div class="status" id="backupMessage"></div>
+<hr>
+<h3>Important information</h3>
+<p class="muted">The backup contains your current inventory records. Restoring a backup replaces the records currently saved in this browser. Download a fresh backup before restoring an older one.</p>
+<p class="muted">Stock value at cost is an estimate using each material's current purchase rate multiplied by its stock. It is not a weighted-average costing report.</p>
+<p class="muted">This stage covers material registration, supplier registration, goods receipts and traceability. Stock issues, returns, transfers, physical audits, expiry/batch management and user permissions are not yet included.</p>
+</section>
 </main>
-
-<footer>
-  MoneyTools · Inventory Management Foundation · Local browser storage
-</footer>
+<footer>MoneyTools · Inventory Management Foundation · Local browser storage</footer>
 
 <script>
-(function() {
+(function(){
 "use strict";
-
-const STORAGE_KEY = "moneytools_inventory_v2";
-
-const $ = id => document.getElementById(id);
-
-const today = () => {
-  const d = new Date();
-  const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
-  return local.toISOString().slice(0,10);
+const STORAGE_KEY="moneytools_inventory_v2";
+const $=id=>document.getElementById(id);
+const today=()=>{
+ const d=new Date();
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
 };
+const newId=()=>"ID-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);
+const num=v=>Number(v||0);
+const money=v=>"₹"+num(v).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=v=>num(v).toLocaleString("en-IN",{maximumFractionDigits:3});
+const dateText=v=>v||"-";
 
-const newId = () => "ID-" + Date.now().toString(36) + "-" +
-  Math.random().toString(36).slice(2,8);
+let db={version:2,products:[],suppliers:[],receipts:[],ledger:[],nextProductCode:1};
+let editingProductId=null;
+let lineCounter=0;
 
-const money = value => "₹" + Number(value || 0).toLocaleString("en-IN", {
-  minimumFractionDigits:2,
-  maximumFractionDigits:2
-});
-
-const number = value => Number(value || 0);
-
-const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
-}[ch]));
-
-let db = {
-  version:2,
-  products:[],
-  suppliers:[],
-  receipts:[],
-  ledger:[],
-  nextProductCode:1
-};
-
-let editingProductId = null;
-
-function saveDB() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-    return true;
-  } catch(error) {
-    alert("Could not save data. Your browser storage may be full.");
-    return false;
+function show(id,text,type){
+ $(id).textContent=text;
+ $(id).className="status "+(type||"");
+}
+function saveDB(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
+  return true;
+ }catch(e){
+  alert("Could not save. Browser storage may be full. Download a backup and free some space.");
+  return false;
+ }
+}
+function loadDB(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(!raw)return;
+  const x=JSON.parse(raw);
+  if(x&&Array.isArray(x.products)&&Array.isArray(x.suppliers)&&Array.isArray(x.receipts)&&Array.isArray(x.ledger)){
+   db=x;
+   db.version=2;
+   db.nextProductCode=Number(db.nextProductCode)||1;
+   // Keep compatibility with older records created by the first foundation.
+   db.products.forEach(p=>{p.lowStock=num(p.lowStock);p.purchasePrice=num(p.purchasePrice);p.sellingPrice=num(p.sellingPrice);});
   }
+ }catch(e){
+  alert("Saved data could not be read. Do not clear browser data. Use your downloaded backup if available.");
+ }
 }
-
-function loadDB() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
-    const parsed = JSON.parse(raw);
-    if (
-      parsed &&
-      Array.isArray(parsed.products) &&
-      Array.isArray(parsed.suppliers) &&
-      Array.isArray(parsed.receipts) &&
-      Array.isArray(parsed.ledger)
-    ) {
-      db = parsed;
-      db.nextProductCode = Number(db.nextProductCode) || 1;
-    }
-  } catch(error) {
-    alert("Saved inventory data could not be read. Do not clear your browser data.");
-  }
+function product(id){return db.products.find(p=>p.id===id);}
+function supplier(id){return db.suppliers.find(s=>s.id===id);}
+function stockOf(id){
+ return db.ledger.filter(x=>x.productId===id).reduce((a,x)=>a+num(x.quantity),0);
 }
-
-function message(id, text, type) {
-  const el = $(id);
-  el.textContent = text;
-  el.className = "status " + (type || "");
+function nextCode(){
+ let n=db.nextProductCode||1,code;
+ do{code="MT-"+String(n).padStart(6,"0");n++;}
+ while(db.products.some(p=>String(p.code).toLowerCase()===code.toLowerCase()));
+ db.nextProductCode=n;
+ return code;
 }
-
-function stockOf(productId) {
-  return db.ledger
-    .filter(entry => entry.productId === productId)
-    .reduce((total, entry) => total + number(entry.quantity), 0);
+function nextGRN(){
+ let n=db.receipts.length+1,code;
+ do{code="GRN-"+String(n).padStart(5,"0");n++;}
+ while(db.receipts.some(r=>String(r.grnNumber).toLowerCase()===code.toLowerCase()));
+ return code;
 }
-
-function generateProductCode() {
-  let code;
-  do {
-    code = "MT-" + String(db.nextProductCode).padStart(6,"0");
-    db.nextProductCode++;
-  } while(db.products.some(p => p.code.toLowerCase() === code.toLowerCase()));
-  return code;
+function refreshStats(){
+ const units=db.products.reduce((a,p)=>a+stockOf(p.id),0);
+ const low=db.products.filter(p=>num(p.lowStock)>0&&stockOf(p.id)<=num(p.lowStock)).length;
+ const value=db.products.reduce((a,p)=>a+stockOf(p.id)*num(p.purchasePrice),0);
+ $("statProducts").textContent=db.products.length;
+ $("statSuppliers").textContent=db.suppliers.length;
+ $("statUnits").textContent=fmt(units);
+ $("statReceipts").textContent=db.receipts.length;
+ $("statLow").textContent=low;
+ $("statValue").textContent=money(value);
 }
-
-function generateGRNNumber() {
-  let index = db.receipts.length + 1;
-  let code;
-  do {
-    code = "GRN-" + String(index).padStart(5,"0");
-    index++;
-  } while(db.receipts.some(r => r.grnNumber.toLowerCase() === code.toLowerCase()));
-  return code;
+function renderProducts(){
+ const q=$("productSearch").value.trim().toLowerCase();
+ const list=db.products.filter(p=>[p.name,p.code,p.category,p.unit].join(" ").toLowerCase().includes(q));
+ $("productRows").innerHTML=list.length?list.map(p=>{
+  const st=stockOf(p.id),isLow=num(p.lowStock)>0&&st<=num(p.lowStock);
+  return `<tr>
+  <td><strong>${esc(p.code)}</strong></td><td>${esc(p.name)}</td>
+  <td>${esc(p.category||"-")}</td><td>${esc(p.unit)}</td>
+  <td>${fmt(st)} ${esc(p.unit)} ${isLow?'<br><span class="low">Low stock</span>':""}</td>
+  <td>${money(p.purchasePrice)}</td>
+  <td><button class="btn small light" data-edit="${esc(p.id)}">Edit</button>
+  <button class="btn small" data-material-history="${esc(p.id)}">Material History</button></td>
+  </tr>`;
+ }).join(""):'<tr><td colspan="7" class="empty">No materials found.</td></tr>';
 }
-
-function refreshStats() {
-  const totalUnits = db.products.reduce((sum,p) => sum + stockOf(p.id),0);
-  const low = db.products.filter(p =>
-    number(p.lowStock) > 0 && stockOf(p.id) <= number(p.lowStock)
-  ).length;
-  const value = db.products.reduce((sum,p) =>
-    sum + stockOf(p.id) * number(p.purchasePrice),0
-  );
-
-  $("statProducts").textContent = db.products.length;
-  $("statSuppliers").textContent = db.suppliers.length;
-  $("statUnits").textContent = totalUnits.toLocaleString("en-IN");
-  $("statReceipts").textContent = db.receipts.length;
-  $("statLow").textContent = low;
-  $("statValue").textContent = money(value);
+function renderSuppliers(){
+ const q=$("supplierSearch").value.trim().toLowerCase();
+ const list=db.suppliers.filter(s=>[s.name,s.phone,s.email,s.gst,s.address].join(" ").toLowerCase().includes(q));
+ $("supplierRows").innerHTML=list.length?list.map(s=>`<tr>
+ <td><strong>${esc(s.name)}</strong><br><span class="muted">${esc(s.email||"")}</span></td>
+ <td>${esc(s.phone||"-")}</td><td>${esc(s.gst||"-")}</td><td>${esc(s.address||"-")}</td>
+ </tr>`).join(""):'<tr><td colspan="4" class="empty">No suppliers found.</td></tr>';
+ const select=$("grnSupplier"),selected=select.value;
+ select.innerHTML='<option value="">Select supplier</option>'+db.suppliers.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+ if(db.suppliers.some(s=>s.id===selected))select.value=selected;
 }
-
-function renderProducts() {
-  const query = $("productSearch").value.trim().toLowerCase();
-
-  const rows = db.products.filter(p =>
-    [p.name,p.code,p.category,p.unit].join(" ").toLowerCase().includes(query)
-  );
-
-  $("productRows").innerHTML = rows.length ? rows.map(p => {
-    const stock = stockOf(p.id);
-    const low = number(p.lowStock) > 0 && stock <= number(p.lowStock);
-    return `
-      <tr>
-        <td><strong>${escapeHTML(p.code)}</strong></td>
-        <td>${escapeHTML(p.name)}</td>
-        <td>${escapeHTML(p.category || "-")}</td>
-        <td>${escapeHTML(p.unit)}</td>
-        <td>${stock.toLocaleString("en-IN")} ${escapeHTML(p.unit)}
-          ${low ? '<br><span style="color:#c0392b">Low stock</span>' : ""}
-        </td>
-        <td>${money(p.purchasePrice)}</td>
-        <td>
-          <button class="btn small light" data-edit-product="${escapeHTML(p.id)}">Edit</button>
-        </td>
-      </tr>`;
-  }).join("") : `<tr><td colspan="7" class="empty">No materials found.</td></tr>`;
+function renderHistory(){
+ const q=$("historySearch").value.trim().toLowerCase();
+ const list=[...db.receipts].reverse().filter(r=>{
+  const s=supplier(r.supplierId);
+  const names=(r.lines||[]).map(l=>{const p=product(l.productId);return p?p.name+" "+p.code:"";}).join(" ");
+  return [r.grnNumber,r.grnDate,r.deliveryNumber,r.deliveryDate,r.invoiceNumber,r.invoiceDate,
+   s?s.name+" "+s.phone+" "+s.gst+" "+s.address:"",names].join(" ").toLowerCase().includes(q);
+ });
+ $("historyRows").innerHTML=list.length?list.map(r=>{
+  const s=supplier(r.supplierId);
+  return `<tr><td><strong>${esc(r.grnNumber)}</strong></td><td>${esc(r.grnDate)}</td>
+  <td>${esc(s?s.name:(r.supplierSnapshot?.name||"Unknown"))}</td>
+  <td>${esc(r.deliveryNumber)}</td><td>${esc(r.deliveryDate)}</td><td>${(r.lines||[]).length}</td>
+  <td><button class="btn small light" data-view="${esc(r.id)}">View Full Record</button></td></tr>`;
+ }).join(""):'<tr><td colspan="7" class="empty">No receipts found.</td></tr>';
 }
-
-function renderSuppliers() {
-  const query = $("supplierSearch").value.trim().toLowerCase();
-
-  const rows = db.suppliers.filter(s =>
-    [s.name,s.phone,s.gst,s.address].join(" ").toLowerCase().includes(query)
-  );
-
-  $("supplierRows").innerHTML = rows.length ? rows.map(s => `
-    <tr>
-      <td><strong>${escapeHTML(s.name)}</strong><br><span class="muted">${escapeHTML(s.email || "")}</span></td>
-      <td>${escapeHTML(s.phone || "-")}</td>
-      <td>${escapeHTML(s.gst || "-")}</td>
-      <td>${escapeHTML(s.address || "-")}</td>
-    </tr>
-  `).join("") : `<tr><td colspan="4" class="empty">No suppliers found.</td></tr>`;
-
-  const select = $("grnSupplier");
-  const selected = select.value;
-  select.innerHTML = '<option value="">Select supplier</option>' +
-    db.suppliers.map(s =>
-      `<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>`
-    ).join("");
-
-  if(db.suppliers.some(s => s.id === selected)) select.value = selected;
+function refresh(){refreshStats();renderProducts();renderSuppliers();renderHistory();}
+function resetProduct(){
+ $("productForm").reset();
+ $("openingStock").value="0";$("openingStock").disabled=false;
+ $("lowStock").value="0";$("purchasePrice").value="0";$("sellingPrice").value="0";
+ editingProductId=null;$("productSave").textContent="Save Material";$("productCancel").hidden=true;
 }
-
-function renderHistory() {
-  const query = $("historySearch").value.trim().toLowerCase();
-
-  const rows = [...db.receipts].reverse().filter(r => {
-    const supplier = db.suppliers.find(s => s.id === r.supplierId);
-    const materialText = r.lines.map(line => {
-      const p = db.products.find(item => item.id === line.productId);
-      return p ? p.name + " " + p.code : "";
-    }).join(" ");
-
-    return [
-      r.grnNumber,r.deliveryNumber,r.deliveryDate,
-      supplier ? supplier.name : "",materialText
-    ].join(" ").toLowerCase().includes(query);
+function detailBox(label,value){
+ return `<div class="detail-box"><small>${esc(label)}</small><strong>${esc(value||"-")}</strong></div>`;
+}
+function supplierDetails(s){
+ if(!s)return {name:"Unknown supplier",phone:"",email:"",gst:"",address:""};
+ return s;
+}
+function showMaterialHistory(id){
+ const p=product(id);if(!p)return;
+ const entries=[];
+ const opening=db.ledger.filter(x=>x.productId===id&&x.type==="OPENING");
+ opening.forEach(x=>entries.push({date:x.date||"",kind:"Opening Balance",reference:x.reference||"Opening balance",supplier:null,delivery:"-",deliveryDate:"-",invoice:"-",invoiceDate:"-",received:num(x.quantity),rejected:0,accepted:num(x.quantity),rate:null,remarks:"Opening stock"}));
+ db.receipts.forEach(r=>{
+  (r.lines||[]).filter(l=>l.productId===id).forEach(l=>{
+   const s=supplier(r.supplierId)||r.supplierSnapshot||null;
+   entries.push({date:r.grnDate||"",kind:"Goods Receipt",reference:r.grnNumber||"",supplier:s,delivery:r.deliveryNumber||"-",deliveryDate:r.deliveryDate||"-",invoice:r.invoiceNumber||"-",invoiceDate:r.invoiceDate||"-",received:num(l.received),rejected:num(l.rejected),accepted:num(l.accepted),rate:num(l.rate),remarks:l.remarks||r.remarks||""});
   });
-
-  $("historyRows").innerHTML = rows.length ? rows.map(r => {
-    const supplier = db.suppliers.find(s => s.id === r.supplierId);
-    return `
-      <tr>
-        <td><strong>${escapeHTML(r.grnNumber)}</strong></td>
-        <td>${escapeHTML(r.grnDate)}</td>
-        <td>${escapeHTML(supplier ? supplier.name : "Unknown")}</td>
-        <td>${escapeHTML(r.deliveryNumber)}</td>
-        <td>${escapeHTML(r.deliveryDate)}</td>
-        <td>${r.lines.length}</td>
-        <td><button class="btn small light" data-view-receipt="${escapeHTML(r.id)}">View</button></td>
-      </tr>`;
-  }).join("") : `<tr><td colspan="7" class="empty">No receipts found.</td></tr>`;
+ });
+ entries.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const totalReceived=entries.reduce((a,x)=>a+x.accepted,0);
+ $("materialDetails").innerHTML=`<hr><h3>Material History: ${esc(p.name)}</h3>
+ <p class="muted">Code: <strong>${esc(p.code)}</strong> · Current stock: <strong>${fmt(stockOf(id))} ${esc(p.unit)}</strong> · Total recorded inward: <strong>${fmt(totalReceived)} ${esc(p.unit)}</strong></p>
+ ${entries.length?entries.map((x,i)=>{
+  const s=supplierDetails(x.supplier);
+  return `<div class="card"><h4>${i+1}. ${esc(x.kind)} — ${esc(x.date||"-")}</h4>
+  <div class="detail-grid">
+  ${detailBox("GRN / Reference",x.reference)}
+  ${detailBox("Supplier",x.kind==="Opening Balance"?"Not applicable — opening stock":s.name)}
+  ${detailBox("Supplier Phone",x.kind==="Opening Balance"?"-":s.phone)}
+  ${detailBox("Supplier Email",x.kind==="Opening Balance"?"-":s.email)}
+  ${detailBox("Supplier GST",x.kind==="Opening Balance"?"-":s.gst)}
+  ${detailBox("Supplier Address",x.kind==="Opening Balance"?"-":s.address)}
+  ${detailBox("Delivery Note Number",x.delivery)}
+  ${detailBox("Delivery Note Date",x.deliveryDate)}
+  ${detailBox("Invoice Number",x.invoice)}
+  ${detailBox("Invoice Date",x.invoiceDate)}
+  ${detailBox("Received Quantity",fmt(x.received)+" "+p.unit)}
+  ${detailBox("Rejected Quantity",fmt(x.rejected)+" "+p.unit)}
+  ${detailBox("Accepted Quantity",fmt(x.accepted)+" "+p.unit)}
+  ${detailBox("Purchase Rate",x.rate===null?"Not recorded":money(x.rate))}
+  ${detailBox("Remarks",x.remarks)}
+  </div></div>`;
+ }).join(""):'<div class="empty">No supplier receipts recorded for this material yet. If it has opening stock, that is shown separately in the stock ledger.</div>'}
+ <button class="btn light" type="button" id="closeMaterialHistory">Close Material History</button>`;
+ $("closeMaterialHistory").addEventListener("click",()=>$("materialDetails").innerHTML="");
+ $("materialDetails").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showReceipt(id){
+ const r=db.receipts.find(x=>x.id===id);if(!r)return;
+ const s=supplier(r.supplierId)||r.supplierSnapshot||null;
+ const ss=supplierDetails(s);
+ const rows=(r.lines||[]).map(l=>{
+  const p=product(l.productId);
+  return `<tr><td>${esc(p?p.code:"-")}</td><td>${esc(p?p.name:"Unknown material")}</td>
+  <td>${fmt(l.received)}</td><td>${fmt(l.rejected)}</td><td>${fmt(l.accepted)}</td>
+  <td>${money(l.rate)}</td><td>${esc(l.remarks||"-")}</td></tr>`;
+ }).join("");
+ $("receiptDetails").innerHTML=`<hr><h3>Full Goods Receipt Record: ${esc(r.grnNumber)}</h3>
+ <div class="detail-grid">
+ ${detailBox("GRN Number",r.grnNumber)}
+ ${detailBox("Goods Received Date",r.grnDate)}
+ ${detailBox("Supplier",ss.name)}
+ ${detailBox("Supplier Phone",ss.phone)}
+ ${detailBox("Supplier Email",ss.email)}
+ ${detailBox("Supplier GST",ss.gst)}
+ ${detailBox("Supplier Address",ss.address)}
+ ${detailBox("Delivery Note Number",r.deliveryNumber)}
+ ${detailBox("Delivery Note Date",r.deliveryDate)}
+ ${detailBox("Invoice Number",r.invoiceNumber)}
+ ${detailBox("Invoice Date",r.invoiceDate)}
+ ${detailBox("Received By",r.receivedBy)}
+ ${detailBox("Checked By",r.checkedBy)}
+ ${detailBox("Receipt Remarks",r.remarks)}
+ </div>
+ <h4>Material Lines</h4><div class="table-wrap"><table>
+ <thead><tr><th>Code</th><th>Material</th><th>Received</th><th>Rejected</th><th>Accepted</th><th>Rate</th><th>Remarks</th></tr></thead>
+ <tbody>${rows}</tbody></table></div>
+ <p class="muted">Saved receipts are retained as records and cannot be silently edited or deleted.</p>
+ <button class="btn light" type="button" id="closeReceipt">Close Details</button>`;
+ $("closeReceipt").addEventListener("click",()=>$("receiptDetails").innerHTML="");
+ $("receiptDetails").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function refreshAll() {
-  refreshStats();
-  renderProducts();
-  renderSuppliers();
-  renderHistory();
-}
-
-function resetProductForm() {
-  $("productForm").reset();
-  $("openingStock").value = "0";
-  $("lowStock").value = "0";
-  $("purchasePrice").value = "0";
-  $("sellingPrice").value = "0";
-  editingProductId = null;
-  $("productSave").textContent = "Save Material";
-  $("productCancel").hidden = true;
-}
-
-$("productForm").addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  const name = $("productName").value.trim();
-  const enteredCode = $("productCode").value.trim();
-  const unit = $("productUnit").value.trim();
-
-  if(!name || !unit) {
-    message("productMessage","Enter the material name and unit.","error");
-    return;
-  }
-
-  const duplicate = db.products.some(p =>
-    p.id !== editingProductId &&
-    p.code.toLowerCase() === enteredCode.toLowerCase() &&
-    enteredCode
-  );
-
-  if(duplicate) {
-    message("productMessage","This material code already exists. Use another code.","error");
-    return;
-  }
-
-  if(editingProductId) {
-    const p = db.products.find(item => item.id === editingProductId);
-    if(!p) return;
-
-    p.name = name;
-    p.code = enteredCode || p.code;
-    p.category = $("productCategory").value.trim();
-    p.unit = unit;
-    p.lowStock = number($("lowStock").value);
-    p.purchasePrice = number($("purchasePrice").value);
-    p.sellingPrice = number($("sellingPrice").value);
-
-    if(!saveDB()) return;
-    resetProductForm();
-    message("productMessage","Material details updated.","success");
-  } else {
-    const code = enteredCode || generateProductCode();
-
-    if(db.products.some(p => p.code.toLowerCase() === code.toLowerCase())) {
-      message("productMessage","This material code already exists.","error");
-      return;
-    }
-
-    const opening = number($("openingStock").value);
-    if(opening < 0) {
-      message("productMessage","Opening stock cannot be negative.","error");
-      return;
-    }
-
-    const p = {
-      id:newId(),
-      name,
-      code,
-      category:$("productCategory").value.trim(),
-      unit,
-      lowStock:number($("lowStock").value),
-      purchasePrice:number($("purchasePrice").value),
-      sellingPrice:number($("sellingPrice").value),
-      createdAt:new Date().toISOString()
-    };
-
-    db.products.push(p);
-
-    if(opening > 0) {
-      db.ledger.push({
-        id:newId(),
-        productId:p.id,
-        type:"OPENING",
-        quantity:opening,
-        date:today(),
-        reference:"Opening balance",
-        createdAt:new Date().toISOString()
-      });
-    }
-
-    if(!saveDB()) {
-      db.products = db.products.filter(item => item.id !== p.id);
-      db.ledger = db.ledger.filter(item => item.productId !== p.id);
-      return;
-    }
-
-    resetProductForm();
-    message("productMessage","Material saved. Code: " + code,"success");
-  }
-
-  refreshAll();
+$("productForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("productName").value.trim(),unit=$("productUnit").value.trim(),entered=$("productCode").value.trim();
+ const low=num($("lowStock").value),purchase=num($("purchasePrice").value),selling=num($("sellingPrice").value);
+ if(!name||!unit){show("productMessage","Enter material name and unit.","error");return;}
+ if([low,purchase,selling,num($("openingStock").value)].some(x=>!Number.isFinite(x)||x<0)){show("productMessage","Numbers cannot be negative or invalid.","error");return;}
+ if(entered&&db.products.some(p=>p.id!==editingProductId&&String(p.code).toLowerCase()===entered.toLowerCase())){show("productMessage","This material code already exists. Use a unique code.","error");return;}
+ if(editingProductId){
+  const p=product(editingProductId);if(!p)return;
+  p.name=name;p.code=entered||p.code;p.category=$("productCategory").value.trim();p.unit=unit;p.lowStock=low;p.purchasePrice=purchase;p.sellingPrice=selling;
+  if(!saveDB())return;
+  resetProduct();show("productMessage","Material details updated. Existing stock records were preserved.","success");
+ }else{
+  const code=entered||nextCode();
+  if(db.products.some(p=>String(p.code).toLowerCase()===code.toLowerCase())){show("productMessage","Duplicate material code.","error");return;}
+  const opening=num($("openingStock").value);
+  const p={id:newId(),name,code,category:$("productCategory").value.trim(),unit,lowStock:low,purchasePrice:purchase,sellingPrice:selling,createdAt:new Date().toISOString()};
+  db.products.push(p);
+  if(opening>0)db.ledger.push({id:newId(),productId:p.id,type:"OPENING",quantity:opening,date:today(),reference:"Opening balance",createdAt:new Date().toISOString()});
+  if(!saveDB()){db.products.pop();db.ledger=db.ledger.filter(x=>x.productId!==p.id);return;}
+  resetProduct();show("productMessage","Material saved successfully. Code: "+code,"success");
+ }
+ refresh();
 });
-
-$("productCancel").addEventListener("click",resetProductForm);
-
-$("productRows").addEventListener("click",function(event) {
-  const button = event.target.closest("[data-edit-product]");
-  if(!button) return;
-
-  const p = db.products.find(item => item.id === button.dataset.editProduct);
-  if(!p) return;
-
-  editingProductId = p.id;
-  $("productName").value = p.name;
-  $("productCode").value = p.code;
-  $("productCategory").value = p.category || "";
-  $("productUnit").value = p.unit;
-  $("openingStock").value = "0";
-  $("openingStock").disabled = true;
-  $("lowStock").value = p.lowStock;
-  $("purchasePrice").value = p.purchasePrice;
-  $("sellingPrice").value = p.sellingPrice;
-  $("productSave").textContent = "Update Material";
-  $("productCancel").hidden = false;
-  message("productMessage","Editing material. Opening stock cannot be changed here.","success");
+$("productCancel").addEventListener("click",resetProduct);
+$("productRows").addEventListener("click",e=>{
+ const edit=e.target.closest("[data-edit]");
+ const hist=e.target.closest("[data-material-history]");
+ if(edit){
+  const p=product(edit.dataset.edit);if(!p)return;
+  editingProductId=p.id;$("productName").value=p.name;$("productCode").value=p.code;
+  $("productCategory").value=p.category||"";$("productUnit").value=p.unit;
+  $("openingStock").value="0";$("openingStock").disabled=true;
+  $("lowStock").value=p.lowStock;$("purchasePrice").value=p.purchasePrice;$("sellingPrice").value=p.sellingPrice;
+  $("productSave").textContent="Update Material";$("productCancel").hidden=false;
+  show("productMessage","Editing material. Opening stock cannot be changed here.","success");
   window.scrollTo({top:0,behavior:"smooth"});
+ }
+ if(hist)showMaterialHistory(hist.dataset.materialHistory);
+});
+$("supplierForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("supplierName").value.trim();if(!name)return;
+ const s={id:newId(),name,phone:$("supplierPhone").value.trim(),email:$("supplierEmail").value.trim(),gst:$("supplierGST").value.trim(),address:$("supplierAddress").value.trim(),createdAt:new Date().toISOString()};
+ db.suppliers.push(s);
+ if(!saveDB()){db.suppliers.pop();return;}
+ $("supplierForm").reset();show("supplierMessage","Supplier saved successfully.","success");refresh();
 });
 
-$("productCancel").addEventListener("click",function() {
-  $("openingStock").disabled = false;
-});
-
-$("supplierForm").addEventListener("submit",function(event) {
-  event.preventDefault();
-
-  const name = $("supplierName").value.trim();
-  if(!name) return;
-
-  const supplier = {
-    id:newId(),
-    name,
-    phone:$("supplierPhone").value.trim(),
-    email:$("supplierEmail").value.trim(),
-    gst:$("supplierGST").value.trim(),
-    address:$("supplierAddress").value.trim(),
-    createdAt:new Date().toISOString()
-  };
-
-  db.suppliers.push(supplier);
-  if(!saveDB()) {
-    db.suppliers.pop();
-    return;
-  }
-
-  $("supplierForm").reset();
-  message("supplierMessage","Supplier saved successfully.","success");
-  refreshAll();
-});
-
-let lineCounter = 0;
-
-function addGRNLine() {
-  if(!db.products.length) {
-    message("grnMessage","First register at least one material in Products.","error");
-    return;
-  }
-
-  lineCounter++;
-  const id = "line-" + lineCounter;
-
-  const div = document.createElement("div");
-  div.className = "line-card";
-  div.dataset.lineId = id;
-
-  div.innerHTML = `
-    <div class="grid">
-      <div class="field full">
-        <label>Material *</label>
-        <select class="line-product" required>
-          <option value="">Select material</option>
-          ${db.products.map(p =>
-            `<option value="${escapeHTML(p.id)}">${escapeHTML(p.code)} - ${escapeHTML(p.name)}</option>`
-          ).join("")}
-        </select>
-      </div>
-      <div class="field">
-        <label>Received Quantity *</label>
-        <input class="line-received" type="number" min="0.001" step="0.001" required>
-      </div>
-      <div class="field">
-        <label>Rejected Quantity</label>
-        <input class="line-rejected" type="number" min="0" step="0.001" value="0">
-      </div>
-      <div class="field">
-        <label>Purchase Rate (₹) *</label>
-        <input class="line-rate" type="number" min="0" step="0.01" value="0" required>
-      </div>
-      <div class="field">
-        <label>Line Remarks</label>
-        <input class="line-remarks" maxlength="200" placeholder="Optional">
-      </div>
-    </div>
-    <button type="button" class="btn danger small remove-line">Remove This Line</button>
-  `;
-
-  $("grnLines").appendChild(div);
+function addLine(){
+ if(!db.products.length){show("grnMessage","First register a material in Products.","error");return;}
+ lineCounter++;
+ const div=document.createElement("div");div.className="line-card";
+ div.innerHTML=`<div class="grid">
+ <div class="field full"><label>Material *</label><select class="line-product" required><option value="">Select material</option>${db.products.map(p=>`<option value="${esc(p.id)}">${esc(p.code)} — ${esc(p.name)}</option>`).join("")}</select></div>
+ <div class="field"><label>Received Quantity *</label><input class="line-received" type="number" min="0.001" step="0.001" required></div>
+ <div class="field"><label>Rejected Quantity</label><input class="line-rejected" type="number" min="0" step="0.001" value="0"></div>
+ <div class="field"><label>Purchase Rate (₹) *</label><input class="line-rate" type="number" min="0" step="0.01" value="0" required></div>
+ <div class="field"><label>Line Remarks</label><input class="line-remarks" maxlength="200" placeholder="Optional"></div>
+ </div><button type="button" class="btn danger small remove-line">Remove This Line</button>`;
+ $("grnLines").appendChild(div);
 }
-
-$("addLine").addEventListener("click",addGRNLine);
-
-$("grnLines").addEventListener("click",function(event) {
-  if(event.target.classList.contains("remove-line")) {
-    event.target.closest(".line-card").remove();
-  }
-});
-
-function resetGRNForm() {
-  $("grnForm").reset();
-  $("grnDate").value = today();
-  $("deliveryDate").value = today();
-  $("grnNumber").value = generateGRNNumber();
-  $("grnLines").innerHTML = "";
-  addGRNLine();
+$("addLine").addEventListener("click",addLine);
+$("grnLines").addEventListener("click",e=>{if(e.target.classList.contains("remove-line"))e.target.closest(".line-card").remove();});
+function resetGRN(){
+ $("grnForm").reset();$("grnDate").value=today();$("deliveryDate").value=today();
+ $("grnNumber").value=nextGRN();$("grnLines").innerHTML="";
+ if(db.products.length)addLine();
 }
+$("grnForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!db.products.length||!db.suppliers.length){show("grnMessage","Register at least one material and one supplier first.","error");return;}
+ const grn=$("grnNumber").value.trim(),delivery=$("deliveryNumber").value.trim(),sid=$("grnSupplier").value;
+ if(!grn||!delivery||!sid||!$("grnDate").value||!$("deliveryDate").value){show("grnMessage","Complete all required document fields.","error");return;}
+ if(db.receipts.some(r=>String(r.grnNumber).toLowerCase()===grn.toLowerCase())){show("grnMessage","This GRN number already exists.","error");return;}
+ if(db.receipts.some(r=>r.supplierId===sid&&String(r.deliveryNumber).toLowerCase()===delivery.toLowerCase())){show("grnMessage","This supplier delivery note number has already been recorded.","error");return;}
+ const cards=[...$("grnLines").querySelectorAll(".line-card")];
+ if(!cards.length){show("grnMessage","Add at least one material line.","error");return;}
+ const lines=[],used=new Set();
+ for(const c of cards){
+  const pid=c.querySelector(".line-product").value,received=num(c.querySelector(".line-received").value),rejected=num(c.querySelector(".line-rejected").value),rate=num(c.querySelector(".line-rate").value);
+  if(!product(pid)||!Number.isFinite(received)||received<=0||!Number.isFinite(rejected)||rejected<0||rejected>received||!Number.isFinite(rate)||rate<0){show("grnMessage","Check material, received quantity, rejected quantity and rate on every line.","error");return;}
+  if(used.has(pid)){show("grnMessage","A material is repeated. Combine it into one line.","error");return;}
+  used.add(pid);
+  lines.push({productId:pid,received,rejected,accepted:received-rejected,rate,remarks:c.querySelector(".line-remarks").value.trim()});
+ }
+ const s=supplier(sid);
+ const receipt={id:newId(),grnNumber:grn,grnDate:$("grnDate").value,supplierId:sid,
+ supplierSnapshot:s?{name:s.name,phone:s.phone,email:s.email,gst:s.gst,address:s.address}:null,
+ deliveryNumber:delivery,deliveryDate:$("deliveryDate").value,
+ invoiceNumber:$("invoiceNumber").value.trim(),invoiceDate:$("invoiceDate").value,
+ receivedBy:$("receivedBy").value.trim(),checkedBy:$("checkedBy").value.trim(),
+ remarks:$("grnRemarks").value.trim(),lines,createdAt:new Date().toISOString()};
+ db.receipts.push(receipt);
+ lines.forEach(l=>{if(l.accepted>0)db.ledger.push({id:newId(),productId:l.productId,type:"GRN",quantity:l.accepted,date:receipt.grnDate,reference:receipt.grnNumber,deliveryNumber:receipt.deliveryNumber,supplierId:sid,createdAt:new Date().toISOString()});});
+ if(!saveDB()){db.receipts.pop();db.ledger=db.ledger.filter(x=>x.reference!==grn);return;}
+ show("grnMessage","Goods receipt saved. Accepted quantities have been added to stock.","success");
+ resetGRN();refresh();
+});
+$("historyRows").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)showReceipt(b.dataset.view);});
 
-$("grnForm").addEventListener("submit",function(event) {
-  event.preventDefault();
-
-  if(!db.products.length || !db.suppliers.length) {
-    message("grnMessage","Register a product and supplier before recording a receipt.","error");
-    return;
-  }
-
-  const grnNumber = $("grnNumber").value.trim();
-  const deliveryNumber = $("deliveryNumber").value.trim();
-  const supplierId = $("grnSupplier").value;
-
-  if(db.receipts.some(r => r.grnNumber.toLowerCase() === grnNumber.toLowerCase())) {
-    message("grnMessage","This GRN number already exists.","error");
-    return;
-  }
-
-  if(db.receipts.some(r =>
-    r.supplierId === supplierId &&
-    r.deliveryNumber.toLowerCase() === deliveryNumber.toLowerCase()
-  )) {
-    message("grnMessage","This supplier delivery note number has already been recorded. Check the receipt history.","error");
-    return;
-  }
-
-  const lineCards = [...$("grnLines").querySelectorAll(".line-card")];
-
-  if(!lineCards.length) {
-    message("grnMessage","Add at least one material line.","error");
-    return;
-  }
-
-  const lines = [];
-  const usedProducts = new Set();
-
-  for(const card of lineCards) {
-    const productId = card.querySelector(".line-product").value;
-    const received = number(card.querySelector(".line-received").value);
-    const rejected = number(card.querySelector(".line-rejected").value);
-    const rate = number(card.querySelector(".line-rate").value);
-    const remarks = card.querySelector(".line-remarks").value.trim();
-
-    if(!productId || received <= 0 || rejected < 0 || rejected > received || rate < 0) {
-      message("grnMessage","Check each line: select a material, enter a positive received quantity and valid rejected quantity.","error");
-      return;
-    }
-
-    if(usedProducts.has(productId)) {
-      message("grnMessage","A material appears more than once. Combine its quantities into one line.","error");
-      return;
-    }
-
-    usedProducts.add(productId);
-
-    lines.push({
-      productId,
-      received,
-      rejected,
-      accepted:received-rejected,
-      rate,
-      remarks
-    });
-  }
-
-  const receipt = {
-    id:newId(),
-    grnNumber,
-    grnDate:$("grnDate").value,
-    supplierId,
-    deliveryNumber,
-    deliveryDate:$("deliveryDate").value,
-    invoiceNumber:$("invoiceNumber").value.trim(),
-    invoiceDate:$("invoiceDate").value,
-    receivedBy:$("receivedBy").value.trim(),
-    checkedBy:$("checkedBy").value.trim(),
-    remarks:$("grnRemarks").value.trim(),
-    lines,
-    createdAt:new Date().toISOString()
-  };
-
-  db.receipts.push(receipt);
-
-  lines.forEach(line => {
-    if(line.accepted > 0) {
-      db.ledger.push({
-        id:newId(),
-        productId:line.productId,
-        type:"GRN",
-        quantity:line.accepted,
-        date:receipt.grnDate,
-        reference:receipt.grnNumber,
-        deliveryNumber:receipt.deliveryNumber,
-        supplierId:receipt.supplierId,
-        createdAt:new Date().toISOString()
-      });
-    }
-  });
-
-  if(!saveDB()) {
-    db.receipts = db.receipts.filter(r => r.id !== receipt.id);
-    db.ledger = db.ledger.filter(e => e.reference !== receipt.grnNumber);
-    return;
-  }
-
-  message("grnMessage","Goods receipt saved successfully. Accepted quantities have been added to stock.","success");
-  resetGRNForm();
-  refreshAll();
+$("exportBackup").addEventListener("click",()=>{
+ try{
+  const data=JSON.stringify(db,null,2);
+  const blob=new Blob([data],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="moneytools-inventory-backup-"+today()+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  show("backupMessage","Backup download requested. Check your phone's Downloads folder.","success");
+ }catch(e){show("backupMessage","Backup could not be created: "+e.message,"error");}
+});
+$("importButton").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",e=>{
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const x=JSON.parse(reader.result);
+   if(x.version!==2||!Array.isArray(x.products)||!Array.isArray(x.suppliers)||!Array.isArray(x.receipts)||!Array.isArray(x.ledger))throw new Error("This is not a valid MoneyTools Inventory v2 backup.");
+   if(!x.products.every(p=>p.id&&p.code&&p.name)||!x.suppliers.every(s=>s.id&&s.name)||!x.ledger.every(l=>l.id&&l.productId))throw new Error("Some backup records are incomplete.");
+   if(!confirm("Restoring this file will replace the inventory currently saved in this browser. Have you downloaded a backup of the current records?"))return;
+   const old=db;db=x;db.nextProductCode=Number(db.nextProductCode)||1;
+   if(!saveDB()){db=old;return;}
+   resetProduct();resetGRN();$("receiptDetails").innerHTML="";$("materialDetails").innerHTML="";
+   refresh();show("backupMessage","Backup restored successfully.","success");
+  }catch(err){show("backupMessage","Restore failed: "+err.message,"error");}
+  finally{e.target.value="";}
+ };
+ reader.readAsText(file);
 });
 
-$("historyRows").addEventListener("click",function(event) {
-  const button = event.target.closest("[data-view-receipt]");
-  if(!button) return;
-
-  const r = db.receipts.find(item => item.id === button.dataset.viewReceipt);
-  if(!r) return;
-
-  const supplier = db.suppliers.find(s => s.id === r.supplierId);
-  const details = r.lines.map(line => {
-    const p = db.products.find(item => item.id === line.productId);
-    return `
-      <tr>
-        <td>${escapeHTML(p ? p.code : "-")}</td>
-        <td>${escapeHTML(p ? p.name : "Unknown material")}</td>
-        <td>${line.received}</td>
-        <td>${line.rejected}</td>
-        <td>${line.accepted}</td>
-        <td>${money(line.rate)}</td>
-        <td>${escapeHTML(line.remarks || "-")}</td>
-      </tr>`;
-  }).join("");
-
-  $("receiptDetails").innerHTML = `
-    <hr>
-    <h3>Receipt Details: ${escapeHTML(r.grnNumber)}</h3>
-    <p class="muted">
-      Supplier: ${escapeHTML(supplier ? supplier.name : "Unknown")}<br>
-      Goods received: ${escapeHTML(r.grnDate)}<br>
-      Delivery note: ${escapeHTML(r.deliveryNumber)}<br>
-      Delivery note date: ${escapeHTML(r.deliveryDate)}<br>
-      Supplier invoice: ${escapeHTML(r.invoiceNumber || "-")}<br>
-      Invoice date: ${escapeHTML(r.invoiceDate || "-")}<br>
-      Received by: ${escapeHTML(r.receivedBy || "-")}<br>
-      Checked by: ${escapeHTML(r.checkedBy || "-")}<br>
-      Remarks: ${escapeHTML(r.remarks || "-")}
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr>
-          <th>Code</th><th>Material</th><th>Received</th>
-          <th>Rejected</th><th>Accepted</th><th>Rate</th><th>Remarks</th>
-        </tr></thead>
-        <tbody>${details}</tbody>
-      </table>
-    </div>
-    <p class="muted">This receipt is retained as a record. This version does not provide editing or deletion of saved receipts.</p>
-  `;
-
-  $("receiptDetails").scrollIntoView({behavior:"smooth"});
-});
-
-$("exportBackup").addEventListener("click",function() {
-  const data = JSON.stringify(db,null,2);
-  const blob = new Blob([data],{type:"application/json"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "moneytools-inventory-backup-" + today() + ".json";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-  message("backupMessage","Backup download requested. Check your Downloads folder.","success");
-});
-
-$("importButton").addEventListener("click",() => $("importFile").click());
-
-$("importFile").addEventListener("change",function(event) {
-  const file = event.target.files[0];
-  if(!file) return;
-
-  const reader = new FileReader();
-
-  reader.onload = function() {
-    try {
-      const imported = JSON.parse(reader.result);
-
-      if(
-        imported.version !== 2 ||
-        !Array.isArray(imported.products) ||
-        !Array.isArray(imported.suppliers) ||
-        !Array.isArray(imported.receipts) ||
-        !Array.isArray(imported.ledger)
-      ) {
-        throw new Error("Invalid backup format.");
-      }
-
-      const valid = imported.products.every(p => p.id && p.code && p.name) &&
-        imported.suppliers.every(s => s.id && s.name) &&
-        imported.ledger.every(e => e.id && e.productId);
-
-      if(!valid) throw new Error("Backup contains invalid records.");
-
-      if(!confirm("Restore this backup? Current MoneyTools Inventory v2 data on this browser will be replaced.")) {
-        return;
-      }
-
-      const oldDB = db;
-      db = imported;
-      if(!saveDB()) {
-        db = oldDB;
-        return;
-      }
-
-      refreshAll();
-      resetGRNForm();
-      resetProductForm();
-      message("backupMessage","Backup restored successfully.","success");
-    } catch(error) {
-      message("backupMessage","Could not restore backup: " + error.message,"error");
-    } finally {
-      event.target.value = "";
-    }
-  };
-
-  reader.readAsText(file);
-});
-
-document.querySelectorAll(".tab").forEach(button => {
-  button.addEventListener("click",function() {
-    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    button.classList.add("active");
-    $(button.dataset.tab).classList.add("active");
-  });
-});
-
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");$(b.dataset.tab).classList.add("active");
+}));
 $("productSearch").addEventListener("input",renderProducts);
 $("supplierSearch").addEventListener("input",renderSuppliers);
 $("historySearch").addEventListener("input",renderHistory);
 
 loadDB();
-
-$("grnDate").value = today();
-$("deliveryDate").value = today();
-$("grnNumber").value = generateGRNNumber();
-
-refreshAll();
-addGRNLine();
-
+$("grnDate").value=today();$("deliveryDate").value=today();$("grnNumber").value=nextGRN();
+refresh();
+if(db.products.length)addLine();
 })();
 </script>
 </body>
