@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c69">
+
+<title>Industrial & Warehouse Tools | MoneyTools</title>
+<meta name="description" content="Practical industrial and warehouse tools for material receipts, issues, returns, surplus stock and stock audits.">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<style>
+:root {
+  --navy:#123c69;
+  --blue:#1769aa;
+  --gold:#d5a53b;
+  --bg:#f4f7fb;
+  --ink:#243247;
+  --muted:#64748b;
+  --line:#dce4ee;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+}
+
+header {
+  background:linear-gradient(120deg,#102b4c,#1769aa);
+  color:white;
+  text-align:center;
+  padding:24px 14px;
+}
+
+.logo {
+  width:min(100%,300px);
+  background:white;
+  border-radius:8px;
+}
+
+header p {
+  margin:8px 0 0;
+}
+
+main {
+  max-width:1050px;
+  margin:24px auto;
+  padding:0 14px;
+}
+
+.back {
+  display:inline-block;
+  color:var(--blue);
+  font-weight:bold;
+  margin-bottom:16px;
+  text-decoration:none;
+}
+
+.intro {
+  background:linear-gradient(135deg,#ffffff,#edf4fb);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:30px 20px;
+  text-align:center;
+}
+
+.intro h1 {
+  color:var(--navy);
+  font-size:28px;
+  margin:0 0 10px;
+}
+
+.intro p {
+  color:var(--muted);
+  margin:0 auto;
+  max-width:680px;
+}
+
+.section-title {
+  color:var(--navy);
+  margin:30px 0 14px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 4px 14px rgba(18,60,105,.04);
+}
+
+.card .symbol {
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.card h2 {
+  color:var(--navy);
+  font-size:19px;
+  margin:0 0 8px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:14px;
+  margin:0 0 16px;
+}
+
+.status {
+  display:inline-block;
+  background:#fff3d6;
+  color:#805b13;
+  padding:7px 12px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.info {
+  background:#eaf3fc;
+  border-left:4px solid var(--blue);
+  padding:16px;
+  border-radius:8px;
+  margin-top:26px;
+  font-size:14px;
+}
+
+.notice {
+  background:#fff8e7;
+  border-left:4px solid var(--gold);
+  padding:16px;
+  border-radius:8px;
+  margin-top:18px;
+  font-size:14px;
+}
+
+footer {
+  text-align:center;
+  padding:24px 12px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer a {
+  color:var(--blue);
+}
+
+@media(max-width:560px) {
+  .grid {grid-template-columns:1fr}
+  .intro h1 {font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img class="logo"
+       src="/moneytools-logo.svg"
+       alt="MoneyTools Smart Tools Simple Solutions">
+  <p>Smart Tools. Simple Solutions.</p>
+</header>
+
+<main>
+
+<a class="back" href="/business-tools.html">
+← Back to Business Tools
+</a>
+
+<section class="intro">
+  <h1>Industrial & Warehouse Tools</h1>
+  <p>
+    Practical tools for warehouses, factories and industrial
+    teams to organise materials, stock movements and records.
+  </p>
+</section>
+
+<h2 class="section-title">Industrial & Warehouse Management</h2>
+
+<section class="grid">
+
+<div class="card">
+  <div class="symbol">📥</div>
+  <h2>Material Receipt Register</h2>
+  <p>
+    Record incoming materials with supplier details, material code,
+    quantity, receipt date and supplier delivery note number and date.
+  </p>
+  <span class="status">Coming soon</span>
+</div>
+
+<div class="card">
+  <div class="symbol">📤</div>
+  <h2>Material Issue Register</h2>
+  <p>
+    Record materials issued to departments, projects or work
+    locations, including item codes, quantities and issue dates.
+  </p>
+  <span class="status">Coming soon</span>
+</div>
+
+<div class="card">
+  <div class="symbol">↩️</div>
+  <h2>Material Return Register</h2>
+  <p>
+    Record unused materials returned to the warehouse, with
+    original issue references, quantities and return dates.
+  </p>
+  <span class="status">Coming soon</span>
+</div>
+
+<div class="card">
+  <div class="symbol">📦</div>
+  <h2>Surplus Material Register</h2>
+  <p>
+    Identify and track surplus materials that may be available
+    for reuse or transfer to another department.
+  </p>
+  <span class="status">Coming soon</span>
+</div>
+
+<div class="card">
+  <div class="symbol">📊</div>
+  <h2>Stock Audit Report</h2>
+  <p>
+    Compare recorded stock with physical quantities and
+    identify differences for review.
+  </p>
+  <span class="status">Coming soon</span>
+</div>
+
+<div class="card">
+  <div class="symbol">🏢</div>
+  <h2>Department-wise Material Tracking</h2>
+  <p>
+    Organise material issues and returns by department,
+    project or work location.
+  </p>
+  <span class="status">Coming soon</span>
+</div>
+
+</section>
+
+<div class="info">
+  <strong>Material traceability:</strong>
+  The planned system will support unique material codes and
+  searchable material names. Records should also identify
+  relevant receipt, delivery note, issue and return references
+  wherever applicable.
+</div>
+
+<div class="notice">
+  <strong>Availability:</strong>
+  These industrial and warehouse tools are planned features.
+  They are not operational yet and will be marked Open tool
+  only when they are ready.
+</div>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> MoneyTools. Smart Tools. Simple Solutions.</p>
+  <p>
+    <a href="/">Home</a> ·
+    <a href="/business-tools.html">Business Tools</a>
+  </p>
+  <p>Practical tools for everyday business work.</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
