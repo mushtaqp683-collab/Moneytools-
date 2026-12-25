@@ -44,9 +44,7 @@ header {
   border-radius:8px;
 }
 
-header p {
-  margin:8px 0 0;
-}
+header p {margin:8px 0 0}
 
 main {
   max-width:1050px;
@@ -118,6 +116,19 @@ main {
   margin:0 0 16px;
 }
 
+.link {
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  text-decoration:none;
+  padding:10px 16px;
+  border-radius:7px;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.link:hover {background:var(--navy)}
+
 .status {
   display:inline-block;
   background:#fff3d6;
@@ -153,9 +164,7 @@ footer {
   font-size:13px;
 }
 
-footer a {
-  color:var(--blue);
-}
+footer a {color:var(--blue)}
 
 @media(max-width:560px) {
   .grid {grid-template-columns:1fr}
@@ -176,7 +185,7 @@ footer a {
 <main>
 
 <a class="back" href="/business-tools.html">
-← Back to Business Tools
+  ← Back to Business Tools
 </a>
 
 <section class="intro">
@@ -185,6 +194,32 @@ footer a {
     Practical tools for warehouses, factories and industrial
     teams to organise materials, stock movements and records.
   </p>
+</section>
+
+<h2 class="section-title">Available Tools</h2>
+
+<section class="grid">
+
+<div class="card">
+  <div class="symbol">🧾</div>
+  <h2>Invoice & Quotation Maker</h2>
+  <p>
+    Prepare professional invoices and quotations with
+    automatic calculations for industrial transactions.
+  </p>
+  <a class="link" href="/invoice-maker.html">Open tool</a>
+</div>
+
+<div class="card">
+  <div class="symbol">📦</div>
+  <h2>Inventory Management</h2>
+  <p>
+    Manage materials and products using unique item codes,
+    searchable names, stock quantities and inventory records.
+  </p>
+  <a class="link" href="/inventory-v2.html">Open tool</a>
+</div>
+
 </section>
 
 <h2 class="section-title">Industrial & Warehouse Management</h2>
@@ -263,9 +298,9 @@ footer a {
 
 <div class="notice">
   <strong>Availability:</strong>
-  These industrial and warehouse tools are planned features.
-  They are not operational yet and will be marked Open tool
-  only when they are ready.
+  Only tools displaying an Open tool button are currently
+  available. Features marked Coming soon are planned and
+  are not yet operational.
 </div>
 
 </main>
