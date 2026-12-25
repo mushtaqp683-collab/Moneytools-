@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MoneyTools – Free EMI, SIP, GST & Percentage Calculators</title>
-  <meta name="description" content="Free online EMI, SIP, GST and percentage calculators with simple financial guides for India.">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="manifest" href="/manifest.json">
+
+  <title>MoneyTools – Smart Tools. Simple Solutions.</title>
+  <meta name="description" content="Explore free EMI, SIP, GST and percentage calculators, invoice maker and practical business tools with MoneyTools.">
+  <meta name="theme-color" content="#123c69">
   <meta name="application-name" content="MoneyTools">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MoneyTools">
   <meta property="og:title" content="MoneyTools – Smart Tools. Simple Solutions.">
-  <meta property="og:description" content="Free online calculators and useful tools for everyday financial and business needs.">
+  <meta property="og:description" content="Free calculators and useful tools for everyday financial and business needs.">
   <meta property="og:url" content="https://moneytools-five.vercel.app/">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="MoneyTools – Smart Tools. Simple Solutions.">
-  <meta name="twitter:description" content="Free online calculators and useful tools for everyday needs.">
+  <meta name="twitter:description" content="Free online calculators and business tools.">
+
+  <meta name="google-site-verification" content="ttd0fvmkrFUPDSqxzktc3LyX3szdIuLKNcXvHzj7RtM">
 
   <script type="application/ld+json">
   {
@@ -28,20 +33,32 @@
     "url": "https://moneytools-five.vercel.app/"
   }
   </script>
-  <meta name="google-site-verification" content="ttd0fvmkrFUPDSqxzktc3LyX3szdIuLKNcXvHzj7RtM">
-  <meta name="theme-color" content="#123c69">
+
   <style>
     :root {
+      --navy: #102e50;
       --primary: #123c69;
-      --secondary: #1769aa;
-      --background: #f4f7fb;
+      --blue: #1769aa;
+      --gold: #e6b84c;
+      --teal: #159e9a;
+      --purple: #7560bd;
+      --orange: #e58b38;
+      --background: #f3f6fb;
       --text: #243247;
-      --muted: #65758b;
+      --muted: #66778d;
       --border: #dce4ee;
+      --white: #ffffff;
       --danger: #b42318;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
@@ -49,19 +66,12 @@
       color: var(--text);
       line-height: 1.6;
     }
-    header {
-      background: var(--primary);
-      color: #fff;
-      text-align: center;
-      padding: 25px 16px;
+
+    a {
+      color: var(--blue);
+      overflow-wrap: anywhere;
     }
-        .site-logo {
-      display: block;
-      width: min(100%, 450px);
-      height: auto;
-      margin: 0 auto;
-      border-radius: 8px;
-    }
+
     .visually-hidden {
       position: absolute;
       width: 1px;
@@ -69,139 +79,486 @@
       padding: 0;
       margin: -1px;
       overflow: hidden;
-      clip: rect(0, 0, 0, 0);
+      clip: rect(0,0,0,0);
       white-space: nowrap;
       border: 0;
     }
-    header p {
-      margin: 10px 0 0;
-      color: #e1edfa;
+
+    /* BRAND HEADER */
+
+    header {
+      padding: 24px 16px 27px;
+      text-align: center;
+      color: white;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(230,184,76,.18), transparent 30%),
+        linear-gradient(135deg, #092541, #123c69 65%, #1769aa);
     }
+
+    .site-logo {
+      display: block;
+      width: min(100%, 450px);
+      height: auto;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+
+    header p {
+      margin: 9px 0 0;
+      color: #e4edf7;
+      font-size: 15px;
+      letter-spacing: .5px;
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 24px auto 20px;
+      padding: 38px 30px;
+      border-radius: 20px;
+      color: white;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(21,158,154,.35), transparent 32%),
+        radial-gradient(circle at 10% 100%, rgba(230,184,76,.16), transparent 35%),
+        linear-gradient(125deg, #092541, #123c69 60%, #1769aa);
+      box-shadow: 0 12px 30px rgba(10,37,68,.16);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      margin-bottom: 13px;
+      padding: 6px 13px;
+      border: 1px solid rgba(239,244,250,.65);
+      border-radius: 30px;
+      color: #f1f4f8;
+      background: rgba(255,255,255,.10);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      text-shadow: 0 1px 10px rgba(255,255,255,.35);
+    }
+
+    .hero h2 {
+      max-width: 650px;
+      margin: 0 0 13px;
+      color: #fff;
+      font-size: clamp(29px, 5vw, 43px);
+      line-height: 1.17;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0;
+      color: #e3edf8;
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 49px;
+      padding: 12px 21px;
+      border: 1px solid #bfc9d6;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ffffff, #cbd3de 48%, #f5f7fa);
+      color: #102b4b;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 5px 14px rgba(0,0,0,.16);
+      transition: transform .2s ease;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-btn.secondary {
+      border-color: rgba(255,255,255,.55);
+      background: rgba(255,255,255,.10);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    /* NAVIGATION */
+
     nav {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 7px;
       padding: 10px;
-      background: #fff;
+      background: rgba(255,255,255,.97);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(20,45,75,.06);
     }
-    nav button {
-      min-height: 44px;
-      padding: 10px 13px;
+
+    nav button,
+    nav .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 43px;
+      padding: 9px 13px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       background: #edf3fa;
       color: var(--primary);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
+      text-decoration: none;
       cursor: pointer;
     }
-    nav button.active, nav button:hover {
+
+    nav button.active,
+    nav button:hover,
+    nav .nav-link:hover {
       background: var(--primary);
-      color: #fff;
+      color: white;
     }
+
+    /* PAGE LAYOUT */
+
     main {
       width: 100%;
-      max-width: 850px;
+      max-width: 1050px;
       margin: 22px auto;
-      padding: 0 14px;
+      padding: 0 16px;
     }
-    section.page { display: none; }
-    section.page.active { display: block; }
+
+    section.page {
+      display: none;
+    }
+
+    section.page.active {
+      display: block;
+    }
+
+    .section-heading {
+      margin: 28px 0 13px;
+      color: var(--primary);
+      font-size: 23px;
+    }
+
+    .section-description {
+      margin-top: -7px;
+      color: var(--muted);
+    }
+
+    /* QUICK ACCESS CARDS */
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 14px;
+      margin: 15px 0 26px;
+    }
+
+    .quick-card {
+      display: block;
+      min-height: 132px;
+      padding: 17px 12px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: white;
+      color: var(--primary);
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 5px 16px rgba(20,45,75,.055);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(20,45,75,.11);
+    }
+
+    .quick-icon {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 29px;
+    }
+
+    .quick-card strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .quick-card small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .quick-card.blue {
+      border-top: 4px solid var(--blue);
+    }
+
+    .quick-card.teal {
+      border-top: 4px solid var(--teal);
+    }
+
+    .quick-card.gold {
+      border-top: 4px solid var(--gold);
+    }
+
+    .quick-card.purple {
+      border-top: 4px solid var(--purple);
+    }
+
+    /* BUSINESS TOOLS STRIP */
+
+    .business-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 24px 0;
+      padding: 22px;
+      border: 1px solid #c9e4e4;
+      border-radius: 15px;
+      background: linear-gradient(110deg, #e9f8f6, #f5fbff);
+    }
+
+    .business-strip h3 {
+      margin: 0 0 5px;
+      color: #126d70;
+    }
+
+    .business-strip p {
+      margin: 0;
+      color: #526b7d;
+      font-size: 14px;
+    }
+
+    .business-strip a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 17px;
+      border-radius: 9px;
+      background: #137f80;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* GENERAL CARDS */
+
     .card {
       margin-bottom: 18px;
-      padding: 22px;
+      padding: 23px;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      background: #fff;
-      box-shadow: 0 3px 12px rgba(20,45,75,.04);
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 6px 19px rgba(20,45,75,.05);
     }
-    h2 { margin-top: 0; color: var(--primary); }
-    h3 { color: var(--secondary); }
+
+    .card h2 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    h3 {
+      color: var(--blue);
+    }
+
     label {
       display: block;
       margin: 14px 0 5px;
       font-weight: 700;
     }
-    input, select {
+
+    input,
+    select {
       display: block;
       width: 100%;
-      min-height: 46px;
+      min-height: 47px;
       padding: 11px 12px;
       border: 1px solid #bdcbd9;
-      border-radius: 8px;
-      background: #fff;
+      border-radius: 9px;
+      background: white;
       color: var(--text);
       font-size: 16px;
     }
-    input:focus, select:focus {
+
+    input:focus,
+    select:focus {
       outline: 2px solid #83b8eb;
-      border-color: var(--secondary);
+      border-color: var(--blue);
     }
+
     .calculate {
       width: 100%;
-      min-height: 48px;
-      margin-top: 18px;
+      min-height: 49px;
+      margin-top: 19px;
       padding: 13px;
       border: 0;
-      border-radius: 8px;
-      background: var(--secondary);
-      color: #fff;
+      border-radius: 9px;
+      background: linear-gradient(120deg, #1769aa, #123c69);
+      color: white;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
     }
-    .calculate:hover { background: var(--primary); }
+
+    .calculate:hover {
+      background: #092541;
+    }
+
     .result {
       display: none;
       margin-top: 18px;
-      padding: 15px;
-      border-left: 4px solid var(--secondary);
-      border-radius: 8px;
-      background: #edf7ff;
+      padding: 16px;
+      border-left: 4px solid var(--teal);
+      border-radius: 9px;
+      background: #eaf8f6;
       overflow-wrap: anywhere;
     }
-    .result p { margin: 6px 0; }
-    .error { color: var(--danger); font-weight: 700; }
-    .small { color: var(--muted); font-size: 13px; }
+
+    .result p {
+      margin: 6px 0;
+    }
+
+    .error {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     .notice {
       margin: 15px 0;
-      padding: 13px;
-      border-left: 4px solid #d69b22;
-      border-radius: 7px;
+      padding: 14px;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
       background: #fff8e7;
     }
-    a { color: var(--secondary); overflow-wrap: anywhere; }
+
+    /* FOOTER */
+
     footer {
-      margin-top: 35px;
-      padding: 25px 15px;
-      background: var(--primary);
-      color: #fff;
+      margin-top: 38px;
+      padding: 30px 16px;
+      background: linear-gradient(135deg, #092541, #123c69);
+      color: white;
       text-align: center;
     }
+
     footer a {
       display: inline-block;
       margin: 5px 9px;
-      color: #dceeff;
+      color: #e1edfa;
     }
-    footer p { color: #e1edfa; font-size: 13px; }
-    ul { padding-left: 22px; }
-    @media (max-width: 480px) {
-      header { padding: 20px 12px; }
-      nav { gap: 5px; padding: 8px 5px; }
-      nav button { flex: 1 1 28%; padding: 9px 5px; font-size: 13px; }
-      main { margin-top: 14px; padding: 0 10px; }
-      .card { padding: 16px; border-radius: 11px; }
-      h2 { font-size: 21px; }
+
+    footer p {
+      color: #e1edfa;
+      font-size: 13px;
+    }
+
+    ul {
+      padding-left: 22px;
+    }
+
+    /* MOBILE RESPONSIVE */
+
+    @media (max-width: 650px) {
+      header {
+        padding: 19px 12px 22px;
+      }
+
+      .hero {
+        margin: 14px auto 18px;
+        padding: 25px 18px;
+        border-radius: 16px;
+      }
+
+      .hero h2 {
+        font-size: 29px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-btn {
+        width: 100%;
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 10px;
+      }
+
+      .quick-card {
+        min-height: 112px;
+        padding: 13px 8px;
+      }
+
+      nav {
+        gap: 5px;
+        padding: 8px 5px;
+      }
+
+      nav button,
+      nav .nav-link {
+        flex: 1 1 28%;
+        padding: 9px 5px;
+        font-size: 12px;
+      }
+
+      main {
+        margin-top: 14px;
+        padding: 0 10px;
+      }
+
+      .card {
+        padding: 17px;
+        border-radius: 12px;
+      }
+
+      .business-strip {
+        padding: 17px;
+      }
+
+      .business-strip a {
+        width: 100%;
+      }
+
+      .section-heading {
+        font-size: 21px;
+      }
     }
   </style>
 </head>
+
 <body>
-    <header>
+
+  <!-- BRAND HEADER -->
+
+  <header>
     <img
       src="/moneytools-logo.svg"
       alt="MoneyTools — Smart Tools. Simple Solutions."
@@ -209,198 +566,506 @@
     >
     <h1 class="visually-hidden">MoneyTools</h1>
     <p>Smart Tools. Simple Solutions.</p>
-    </header>
-
-  <nav aria-label="Main navigation">
-    <button class="active" data-page="emi" type="button">EMI</button>
-    <button data-page="sip" type="button">SIP</button>
-    <button data-page="gst" type="button">GST</button>
-    <button data-page="percentage" type="button">Percentage</button>
-    <button data-page="guides" type="button">Guides</button>
-    <button data-page="about" type="button">About</button>
-    <button data-page="contact" type="button">Contact</button>
-    <button data-page="privacy" type="button">Privacy</button>
-    <a href="/invoice-maker.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 13px;border:1px solid var(--border);border-radius:8px;background:#edf3fa;color:var(--primary);font-size:14px;font-weight:700;text-decoration:none;">Invoice Maker</a>
-  <a href="/business-tools.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 13px;border:1px solid var(--border);border-radius:8px;background:#edf3fa;color:var(--primary);font-size:14px;font-weight:700;text-decoration:none;">Business Tools</a>
-  </nav>
+  </header>
 
   <main>
+
+    <!-- HOMEPAGE INTRODUCTION -->
+
+    <section class="hero">
+      <span class="hero-kicker">Smart tools for everyday progress</span>
+
+      <h2>Make everyday money decisions simpler.</h2>
+
+      <p>
+        Explore easy-to-use calculators and practical business tools,
+        designed to make everyday financial and business tasks easier.
+      </p>
+
+      <div class="hero-actions">
+        <a class="hero-btn" href="#emi" data-goto="emi">
+          Explore Calculators
+        </a>
+
+        <a class="hero-btn secondary" href="/business-tools.html">
+          Explore Business Tools
+        </a>
+      </div>
+    </section>
+
+    <!-- QUICK ACCESS -->
+
+    <h2 class="section-heading">Explore Our Popular Tools</h2>
+    <p class="section-description">
+      Choose a tool and get started in seconds.
+    </p>
+
+    <div class="quick-grid">
+
+      <a class="quick-card blue" href="#emi" data-goto="emi">
+        <span class="quick-icon">🧮</span>
+        <strong>EMI Calculator</strong>
+        <small>Plan loan payments</small>
+      </a>
+
+      <a class="quick-card teal" href="#sip" data-goto="sip">
+        <span class="quick-icon">📈</span>
+        <strong>SIP Calculator</strong>
+        <small>Estimate investments</small>
+      </a>
+
+      <a class="quick-card gold" href="#gst" data-goto="gst">
+        <span class="quick-icon">％</span>
+        <strong>GST Calculator</strong>
+        <small>Calculate tax amounts</small>
+      </a>
+
+      <a class="quick-card purple" href="#percentage" data-goto="percentage">
+        <span class="quick-icon">％</span>
+        <strong>Percentage</strong>
+        <small>Calculate percentage changes</small>
+      </a>
+
+    </div>
+
+    <!-- BUSINESS TOOLS -->
+
+    <div class="business-strip">
+      <div>
+        <h3>Tools for your business</h3>
+        <p>
+          Explore invoice creation and practical business management tools.
+        </p>
+      </div>
+
+      <a href="/business-tools.html">Explore Business Tools →</a>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+
+    <nav aria-label="Main navigation">
+      <button class="active" data-page="emi" type="button">EMI</button>
+      <button data-page="sip" type="button">SIP</button>
+      <button data-page="gst" type="button">GST</button>
+      <button data-page="percentage" type="button">Percentage</button>
+      <button data-page="guides" type="button">Guides</button>
+      <button data-page="about" type="button">About</button>
+      <button data-page="contact" type="button">Contact</button>
+      <button data-page="privacy" type="button">Privacy</button>
+      <a class="nav-link" href="/invoice-maker.html">Invoice Maker</a>
+      <a class="nav-link" href="/business-tools.html">Business Tools</a>
+    </nav>
+
+    <!-- EMI CALCULATOR -->
+
     <section id="emi" class="page active">
       <div class="card">
         <h2>EMI Calculator</h2>
         <p>Calculate your estimated monthly loan payment.</p>
+
         <label for="emiP">Loan amount (₹)</label>
         <input id="emiP" type="number" min="0.01" step="any" value="500000">
+
         <label for="emiR">Annual interest rate (%)</label>
         <input id="emiR" type="number" min="0" step="any" value="9.5">
+
         <label for="emiT">Loan tenure (years)</label>
         <input id="emiT" type="number" min="0.01" step="any" value="5">
-        <button class="calculate" id="emiBtn" type="button">Calculate EMI</button>
+
+        <button class="calculate" id="emiBtn" type="button">
+          Calculate EMI
+        </button>
+
         <div class="result" id="emiResult" aria-live="polite"></div>
       </div>
     </section>
+
+    <!-- SIP CALCULATOR -->
 
     <section id="sip" class="page">
       <div class="card">
         <h2>SIP Calculator</h2>
         <p>Estimate the possible future value of monthly investments.</p>
+
         <label for="sipM">Monthly investment (₹)</label>
         <input id="sipM" type="number" min="0.01" step="any" value="2000">
+
         <label for="sipR">Expected annual return (%)</label>
         <input id="sipR" type="number" min="0" step="any" value="12">
+
         <label for="sipY">Investment period (years)</label>
         <input id="sipY" type="number" min="0.01" step="any" value="10">
-        <button class="calculate" id="sipBtn" type="button">Calculate SIP</button>
+
+        <button class="calculate" id="sipBtn" type="button">
+          Calculate SIP
+        </button>
+
         <div class="result" id="sipResult" aria-live="polite"></div>
-        <p class="small">Calculation assumes monthly investments are made at the beginning of each month. Actual investment returns are not fixed.</p>
-        <div class="notice"><strong>Important:</strong> SIP calculator results are estimates, not guaranteed returns. Mutual fund investments are subject to market risks. Actual returns may be higher or lower, and you may lose money.</div>
+
+        <p class="small">
+          Calculation assumes monthly investments are made at the beginning
+          of each month. Actual investment returns are not fixed.
+        </p>
+
+        <div class="notice">
+          <strong>Important:</strong> SIP calculator results are estimates,
+          not guaranteed returns. Mutual fund investments are subject to
+          market risks. Actual returns may be higher or lower, and you may
+          lose money.
+        </div>
       </div>
     </section>
+
+    <!-- GST CALCULATOR -->
 
     <section id="gst" class="page">
       <div class="card">
         <h2>GST Calculator</h2>
         <p>Calculate GST addition or removal from an amount.</p>
+
         <label for="gstA">Amount (₹)</label>
         <input id="gstA" type="number" min="0" step="any" value="1000">
+
         <label for="gstR">GST rate (%)</label>
         <input id="gstR" type="number" min="0" step="any" value="18">
+
         <label for="gstMode">Calculation type</label>
         <select id="gstMode">
           <option value="add">Add GST</option>
           <option value="remove">Remove GST</option>
         </select>
-        <button class="calculate" id="gstBtn" type="button">Calculate GST</button>
+
+        <button class="calculate" id="gstBtn" type="button">
+          Calculate GST
+        </button>
+
         <div class="result" id="gstResult" aria-live="polite"></div>
       </div>
+
       <div class="card">
         <h2>GST Information in India</h2>
-        <p>GST is an indirect tax applied to the supply of goods and services in India. Applicable rates depend on the product or service and the relevant government notifications.</p>
-        <div class="notice">GST rates, exemptions and rules can change. Do not rely on an old rate list when preparing an invoice or filing a tax return. Always verify the current applicable rate through official government information.</div>
+
+        <p>
+          GST is an indirect tax applied to the supply of goods and services
+          in India. Applicable rates depend on the product or service and
+          the relevant government notifications.
+        </p>
+
+        <div class="notice">
+          GST rates, exemptions and rules can change. Always verify the
+          current applicable rate through official government information.
+        </div>
+
         <h3>Official GST information</h3>
+
         <ul>
-          <li><a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">Official GST Portal</a></li>
-          <li><a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">Central Board of Indirect Taxes and Customs (CBIC)</a></li>
-          <li><a href="https://gstcouncil.gov.in/" target="_blank" rel="noopener noreferrer">GST Council</a></li>
+          <li>
+            <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">
+              Official GST Portal
+            </a>
+          </li>
+          <li>
+            <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">
+              Central Board of Indirect Taxes and Customs (CBIC)
+            </a>
+          </li>
+          <li>
+            <a href="https://gstcouncil.gov.in/" target="_blank" rel="noopener noreferrer">
+              GST Council
+            </a>
+          </li>
         </ul>
-        <p class="small">MoneyTools does not automatically receive government tax updates. Please check official notifications for the latest rules.</p>
+
+        <p class="small">
+          MoneyTools does not automatically receive government tax updates.
+          Please check official notifications for the latest rules.
+        </p>
       </div>
     </section>
+
+    <!-- PERCENTAGE CALCULATOR -->
 
     <section id="percentage" class="page">
       <div class="card">
         <h2>Percentage Calculator</h2>
+
         <label for="percentMode">Calculation type</label>
         <select id="percentMode">
           <option value="of">What is X% of Y?</option>
           <option value="change">Percentage increase or decrease</option>
         </select>
+
         <div id="percentOfFields">
           <label for="pX">Percentage (%)</label>
           <input id="pX" type="number" step="any" value="10">
+
           <label for="pY">Amount (₹ or number)</label>
           <input id="pY" type="number" step="any" value="1000">
         </div>
+
         <div id="percentChangeFields" style="display:none">
           <label for="oldValue">Old value</label>
           <input id="oldValue" type="number" min="0.000001" step="any" value="100">
+
           <label for="newValue">New value</label>
           <input id="newValue" type="number" min="0" step="any" value="120">
         </div>
-        <button class="calculate" id="percentBtn" type="button">Calculate Percentage</button>
+
+        <button class="calculate" id="percentBtn" type="button">
+          Calculate Percentage
+        </button>
+
         <div class="result" id="percentResult" aria-live="polite"></div>
       </div>
     </section>
 
+    <!-- GUIDES -->
+
     <section id="guides" class="page">
+
       <div class="card">
         <h2>Simple Financial Guides</h2>
+
         <h3>1. How is EMI calculated?</h3>
-        <p>EMI means Equated Monthly Instalment. It is the amount paid every month towards a loan. The EMI depends on the principal amount, interest rate and loan duration.</p>
-        <p>For a loan of ₹5,00,000 at an annual interest rate of 9.5% for 5 years, the monthly EMI is approximately ₹10,501. The actual lender amount may differ because of fees, rounding or loan terms.</p>
+        <p>
+          EMI means Equated Monthly Instalment. It is the amount paid every
+          month towards a loan. The EMI depends on the principal amount,
+          interest rate and loan duration.
+        </p>
+
+        <p>
+          For a loan of ₹5,00,000 at an annual interest rate of 9.5% for
+          5 years, the monthly EMI is approximately ₹10,501. The actual
+          lender amount may differ because of fees, rounding or loan terms.
+        </p>
+
         <h3>2. SIP vs Lump Sum</h3>
-        <p>SIP means Systematic Investment Plan. It allows an investor to invest a fixed amount regularly, such as every month. A lump sum investment means investing a larger amount at one time. Both approaches carry investment risk.</p>
+        <p>
+          SIP means Systematic Investment Plan. It allows an investor to
+          invest a fixed amount regularly, such as every month. A lump sum
+          investment means investing a larger amount at one time. Both
+          approaches carry investment risk.
+        </p>
+
         <p>SIP does not guarantee profits or protect against market losses.</p>
+
         <h3>3. Understanding GST</h3>
-        <p>GST is a tax on the supply of goods and services. The applicable rate depends on the classification and current government rules. Rates and exemptions may change through official notifications. Always check the GST Portal, CBIC or GST Council before using a rate for business or tax purposes.</p>
+        <p>
+          GST is a tax on the supply of goods and services. The applicable
+          rate depends on the classification and current government rules.
+          Rates and exemptions may change through official notifications.
+          Always check official sources before using a rate for business
+          or tax purposes.
+        </p>
+
         <h3>4. Percentage increase or decrease</h3>
-        <p>Percentage change = ((New Value − Old Value) ÷ Old Value) × 100.</p>
-        <p>If a price increases from ₹100 to ₹120, the increase is 20%. If it decreases from ₹100 to ₹80, the decrease is 20%.</p>
+        <p>
+          Percentage change = ((New Value − Old Value) ÷ Old Value) × 100.
+        </p>
+        <p>
+          If a price increases from ₹100 to ₹120, the increase is 20%.
+          If it decreases from ₹100 to ₹80, the decrease is 20%.
+        </p>
       </div>
+
       <div class="card">
         <h2>Financial Disclaimer</h2>
-        <p>MoneyTools calculators provide estimates for educational and informational purposes only.</p>
-        <p>Loan EMI calculations may not include processing fees, insurance, penalties or other lender charges.</p>
-        <p>SIP returns are not guaranteed. Mutual fund returns depend on market performance and can be negative.</p>
-        <p>Nothing on this website should be treated as personal financial, investment, legal or tax advice. Consult a qualified professional before making important decisions.</p>
+        <p>
+          MoneyTools calculators provide estimates for educational and
+          informational purposes only.
+        </p>
+        <p>
+          Loan EMI calculations may not include processing fees, insurance,
+          penalties or other lender charges.
+        </p>
+        <p>
+          SIP returns are not guaranteed. Mutual fund returns depend on
+          market performance and can be negative.
+        </p>
+        <p>
+          Nothing on this website should be treated as personal financial,
+          investment, legal or tax advice. Consult a qualified professional
+          before making important decisions.
+        </p>
       </div>
+
     </section>
+
+    <!-- ABOUT -->
 
     <section id="about" class="page">
       <div class="card">
         <h2>About MoneyTools</h2>
-        <p>MoneyTools is a simple online calculator website designed to help people understand common financial calculations.</p>
-        <p>Our website provides free EMI, SIP, GST and percentage calculators, along with easy-to-understand educational guides.</p>
-        <p>Our aim is to make everyday calculations easier and more accessible, especially on mobile phones.</p>
-        <p>MoneyTools is an independent informational website. It is not a bank, financial institution, mutual fund company or government website.</p>
+
+        <p>
+          MoneyTools is a simple online platform designed to make everyday
+          financial calculations and business tasks easier.
+        </p>
+
+        <p>
+          Our website provides free EMI, SIP, GST and percentage calculators,
+          along with easy-to-understand educational guides.
+        </p>
+
+        <p>
+          We are also building practical tools for business needs, including
+          invoice creation and business management features.
+        </p>
+
+        <p>
+          Our aim is to make useful tools accessible, simple and convenient,
+          especially on mobile phones.
+        </p>
+
+        <p>
+          MoneyTools is an independent informational website. It is not a
+          bank, financial institution, mutual fund company or government
+          website.
+        </p>
       </div>
     </section>
+
+    <!-- CONTACT -->
 
     <section id="contact" class="page">
       <div class="card">
         <h2>Contact MoneyTools</h2>
-        <p>Have a suggestion, found a calculation issue, or want to report a problem? You can contact us through our GitHub repository.</p>
-        <p><a href="https://github.com/mushtaqp683-collab/Moneytools-/issues" target="_blank" rel="noopener noreferrer">Contact MoneyTools / Report an Issue</a></p>
-        <p class="small">Please do not share passwords, bank details, personal financial information or other sensitive data in public issue reports.</p>
+
+        <p>
+          Have a suggestion, found a calculation issue, or want to report
+          a problem? You can contact us through our GitHub repository.
+        </p>
+
+        <p>
+          <a href="https://github.com/mushtaqp683-collab/Moneytools-/issues"
+             target="_blank" rel="noopener noreferrer">
+            Contact MoneyTools / Report an Issue
+          </a>
+        </p>
+
+        <p class="small">
+          Please do not share passwords, bank details, personal financial
+          information or other sensitive data in public issue reports.
+        </p>
       </div>
     </section>
+
+    <!-- PRIVACY -->
 
     <section id="privacy" class="page">
       <div class="card">
         <h2>Privacy Policy</h2>
+
         <p><strong>Last updated: 20 December 2026</strong></p>
+
         <h3>1. Calculator information</h3>
-        <p>The values entered into MoneyTools calculators are processed in your browser to calculate the displayed results. MoneyTools does not intentionally send calculator input values to its own server or save them in a personal account.</p>
-        <p>Information entered into the Invoice &amp; Quotation Maker, including business and customer details, is processed in your browser to calculate and prepare the document. MoneyTools does not intentionally upload these details to its own servers or save them in a MoneyTools account. The information remains in the open page until you clear the form or close the tab. Printing or saving as PDF is handled by your browser. If you use a shared device, clear the form and close the tab after use.</p>
+        <p>
+          The values entered into MoneyTools calculators are processed in
+          your browser to calculate the displayed results. MoneyTools does
+          not intentionally send calculator input values to its own server
+          or save them in a personal account.
+        </p>
+
+        <p>
+          Information entered into the Invoice &amp; Quotation Maker,
+          including business and customer details, is processed in your
+          browser to calculate and prepare the document. MoneyTools does
+          not intentionally upload these details to its own servers or
+          save them in a MoneyTools account. The information remains in
+          the open page until you clear the form or close the tab. Printing
+          or saving as PDF is handled by your browser. If you use a shared
+          device, clear the form and close the tab after use.
+        </p>
+
         <h3>2. Analytics</h3>
-        <p>This website uses Vercel Web Analytics to understand general website usage and improve the website. Analytics may process technical information and usage data according to Vercel's privacy practices.</p>
-        <p>For more information, visit <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel's Privacy Policy</a>.</p>
+        <p>
+          This website uses Vercel Web Analytics to understand general
+          website usage and improve the website. Analytics may process
+          technical information and usage data according to Vercel's
+          privacy practices.
+        </p>
+
+        <p>
+          For more information, visit
+          <a href="https://vercel.com/legal/privacy-policy"
+             target="_blank" rel="noopener noreferrer">
+            Vercel's Privacy Policy
+          </a>.
+        </p>
+
         <h3>3. Cookies and third-party services</h3>
-        <p>MoneyTools does not require users to create an account. Third-party services used to host or measure website usage may use their own technologies and policies.</p>
+        <p>
+          MoneyTools does not require users to create an account.
+          Third-party services used to host or measure website usage
+          may use their own technologies and policies.
+        </p>
+
         <h3>4. External links</h3>
-        <p>This website may link to government websites and other external resources. We do not control their content or privacy practices.</p>
+        <p>
+          This website may link to government websites and other external
+          resources. We do not control their content or privacy practices.
+        </p>
+
         <h3>5. Children's privacy</h3>
-        <p>MoneyTools is a general informational website and does not knowingly request personal information from children.</p>
+        <p>
+          MoneyTools is a general informational website and does not
+          knowingly request personal information from children.
+        </p>
+
         <h3>6. Policy updates</h3>
-        <p>This policy may be updated when website features or services change. Please review this page periodically.</p>
+        <p>
+          This policy may be updated when website features or services
+          change. Please review this page periodically.
+        </p>
+
         <h3>7. Contact</h3>
-        <p>For privacy questions, please use our <a href="https://github.com/mushtaqp683-collab/Moneytools-/issues" target="_blank" rel="noopener noreferrer">GitHub contact page</a>.</p>
+        <p>
+          For privacy questions, please use our
+          <a href="https://github.com/mushtaqp683-collab/Moneytools-/issues"
+             target="_blank" rel="noopener noreferrer">
+            GitHub contact page
+          </a>.
+        </p>
       </div>
     </section>
+
   </main>
+
+  <!-- FOOTER -->
 
   <footer>
     <p>© <span id="year"></span> MoneyTools. All rights reserved.</p>
-    <p>Free calculators and educational guides.</p>
+    <p>Smart Tools. Simple Solutions.</p>
+
     <p>
       <a href="#" data-goto="about">About Us</a>
       <a href="#" data-goto="contact">Contact</a>
       <a href="#" data-goto="privacy">Privacy Policy</a>
       <a href="#" data-goto="guides">Financial Disclaimer</a>
     </p>
-    <p>Calculations are estimates only. SIP returns are not guaranteed. Verify GST rates with official government sources.</p>
+
+    <p>
+      Calculations are estimates only. SIP returns are not guaranteed.
+      Verify GST rates with official government sources.
+    </p>
   </footer>
+
+  <!-- CALCULATOR AND NAVIGATION JAVASCRIPT -->
 
   <script>
     "use strict";
 
     const $ = id => document.getElementById(id);
-    const number = value => value.trim() === "" ? NaN : Number(value);
-    const money = value => new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 2
-    }).format(value);
+
+    const number = value =>
+      value.trim() === "" ? NaN : Number(value);
+
+    const money = value =>
+      new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 2
+      }).format(value);
 
     function showResult(id, html) {
       const element = $(id);
@@ -420,18 +1085,30 @@
       return Number.isFinite(value) && value > 0;
     }
 
+    /* PAGE NAVIGATION */
+
     function showPage(pageId) {
       document.querySelectorAll("section.page").forEach(section => {
         section.classList.toggle("active", section.id === pageId);
       });
+
       document.querySelectorAll("nav button").forEach(button => {
-        button.classList.toggle("active", button.dataset.page === pageId);
+        button.classList.toggle(
+          "active",
+          button.dataset.page === pageId
+        );
       });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
     }
 
     document.querySelectorAll("nav button").forEach(button => {
-      button.addEventListener("click", () => showPage(button.dataset.page));
+      button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+      });
     });
 
     document.querySelectorAll("[data-goto]").forEach(link => {
@@ -443,19 +1120,32 @@
 
     $("year").textContent = new Date().getFullYear();
 
+    /* EMI CALCULATOR */
+
     function calculateEMI() {
       const principal = number($("emiP").value);
       const annualRate = number($("emiR").value);
       const years = number($("emiT").value);
 
-      if (!validPositive(principal) || !validNonNegative(annualRate) || !validPositive(years)) {
-        errorResult("emiResult", "Enter a positive loan amount and tenure, and a non-negative interest rate.");
+      if (
+        !validPositive(principal) ||
+        !validNonNegative(annualRate) ||
+        !validPositive(years)
+      ) {
+        errorResult(
+          "emiResult",
+          "Enter a positive loan amount and tenure, and a non-negative interest rate."
+        );
         return;
       }
 
       const months = years * 12;
+
       if (!Number.isFinite(months) || months > 12000) {
-        errorResult("emiResult", "Please enter a valid loan tenure (up to 1,000 years).");
+        errorResult(
+          "emiResult",
+          "Please enter a valid loan tenure (up to 1,000 years)."
+        );
         return;
       }
 
@@ -473,30 +1163,48 @@
       const totalInterest = totalPayment - principal;
 
       if (![emi, totalPayment, totalInterest].every(Number.isFinite)) {
-        errorResult("emiResult", "These values are too large to calculate. Please enter smaller values.");
+        errorResult(
+          "emiResult",
+          "These values are too large to calculate. Please enter smaller values."
+        );
         return;
       }
 
-      showResult("emiResult",
+      showResult(
+        "emiResult",
         "<p><strong>Monthly EMI:</strong> " + money(emi) + "</p>" +
         "<p><strong>Total interest:</strong> " + money(totalInterest) + "</p>" +
         "<p><strong>Total payment:</strong> " + money(totalPayment) + "</p>" +
-        '<p class="small">Estimate only. Your lender may use different rounding or include additional charges.</p>');
+        '<p class="small">Estimate only. Your lender may use different rounding or include additional charges.</p>'
+      );
     }
+
+    /* SIP CALCULATOR */
 
     function calculateSIP() {
       const monthly = number($("sipM").value);
       const annualRate = number($("sipR").value);
       const years = number($("sipY").value);
 
-      if (!validPositive(monthly) || !validNonNegative(annualRate) || !validPositive(years)) {
-        errorResult("sipResult", "Enter a positive monthly investment and period, and a non-negative expected return.");
+      if (
+        !validPositive(monthly) ||
+        !validNonNegative(annualRate) ||
+        !validPositive(years)
+      ) {
+        errorResult(
+          "sipResult",
+          "Enter a positive monthly investment and period, and a non-negative expected return."
+        );
         return;
       }
 
       const months = years * 12;
+
       if (!Number.isFinite(months) || months > 12000) {
-        errorResult("sipResult", "Please enter a valid investment period (up to 1,000 years).");
+        errorResult(
+          "sipResult",
+          "Please enter a valid investment period (up to 1,000 years)."
+        );
         return;
       }
 
@@ -508,34 +1216,56 @@
         futureValue = invested;
       } else {
         const growth = Math.pow(1 + monthlyRate, months);
-        // Annuity-due: each monthly contribution is assumed at the beginning of the month.
-        futureValue = monthly * ((growth - 1) / monthlyRate) * (1 + monthlyRate);
+
+        // Contributions assumed at the beginning of each month.
+        futureValue =
+          monthly * ((growth - 1) / monthlyRate) * (1 + monthlyRate);
       }
 
       const estimatedGain = futureValue - invested;
-      if (![invested, futureValue, estimatedGain].every(Number.isFinite)) {
-        errorResult("sipResult", "These values are too large to calculate. Please enter smaller values.");
+
+      if (
+        ![invested, futureValue, estimatedGain].every(Number.isFinite)
+      ) {
+        errorResult(
+          "sipResult",
+          "These values are too large to calculate. Please enter smaller values."
+        );
         return;
       }
 
-      showResult("sipResult",
+      showResult(
+        "sipResult",
         "<p><strong>Invested amount:</strong> " + money(invested) + "</p>" +
         "<p><strong>Estimated value:</strong> " + money(futureValue) + "</p>" +
         "<p><strong>Estimated gain:</strong> " + money(estimatedGain) + "</p>" +
-        '<p class="small">Illustration only; actual market returns can be different or negative.</p>');
+        '<p class="small">Illustration only; actual market returns can be different or negative.</p>'
+      );
     }
+
+    /* GST CALCULATOR */
 
     function calculateGST() {
       const amount = number($("gstA").value);
       const rate = number($("gstR").value);
       const mode = $("gstMode").value;
 
-      if (!validNonNegative(amount) || !validNonNegative(rate) || rate > 1000) {
-        errorResult("gstResult", "Enter a valid non-negative amount and GST rate (up to 1,000%).");
+      if (
+        !validNonNegative(amount) ||
+        !validNonNegative(rate) ||
+        rate > 1000
+      ) {
+        errorResult(
+          "gstResult",
+          "Enter a valid non-negative amount and GST rate (up to 1,000%)."
+        );
         return;
       }
 
-      let base, gst, total;
+      let base;
+      let gst;
+      let total;
+
       if (mode === "add") {
         base = amount;
         gst = base * rate / 100;
@@ -546,12 +1276,16 @@
         gst = total - base;
       }
 
-      showResult("gstResult",
+      showResult(
+        "gstResult",
         "<p><strong>Amount before GST:</strong> " + money(base) + "</p>" +
         "<p><strong>GST amount:</strong> " + money(gst) + "</p>" +
         "<p><strong>Total amount:</strong> " + money(total) + "</p>" +
-        '<p class="small">Calculation only. Confirm the correct tax rate and treatment with official guidance.</p>');
+        '<p class="small">Calculation only. Confirm the correct tax rate and treatment with official guidance.</p>'
+      );
     }
+
+    /* PERCENTAGE CALCULATOR */
 
     function calculatePercentage() {
       const mode = $("percentMode").value;
@@ -560,59 +1294,108 @@
         const percentage = number($("pX").value);
         const amount = number($("pY").value);
 
-        if (!Number.isFinite(percentage) || !Number.isFinite(amount)) {
-          errorResult("percentResult", "Enter valid numbers in both fields.");
+        if (
+          !Number.isFinite(percentage) ||
+          !Number.isFinite(amount)
+        ) {
+          errorResult(
+            "percentResult",
+            "Enter valid numbers in both fields."
+          );
           return;
         }
 
         const result = percentage / 100 * amount;
-        showResult("percentResult",
-          "<p><strong>Result:</strong> " + result.toLocaleString("en-IN", { maximumFractionDigits: 4 }) + "</p>" +
-          '<p class="small">' + percentage + "% of " + amount + ".</p>");
+
+        showResult(
+          "percentResult",
+          "<p><strong>Result:</strong> " +
+          result.toLocaleString("en-IN", {
+            maximumFractionDigits: 4
+          }) +
+          "</p>" +
+          '<p class="small">' + percentage + "% of " + amount + ".</p>"
+        );
+
         return;
       }
 
       const oldValue = number($("oldValue").value);
       const newValue = number($("newValue").value);
 
-      if (!validPositive(oldValue) || !validNonNegative(newValue)) {
-        errorResult("percentResult", "Enter an old value greater than zero and a valid new value.");
+      if (
+        !validPositive(oldValue) ||
+        !validNonNegative(newValue)
+      ) {
+        errorResult(
+          "percentResult",
+          "Enter an old value greater than zero and a valid new value."
+        );
         return;
       }
 
       const change = ((newValue - oldValue) / oldValue) * 100;
-      const description = change > 0 ? "Increase" : change < 0 ? "Decrease" : "No change";
 
-      showResult("percentResult",
+      const description =
+        change > 0 ? "Increase" :
+        change < 0 ? "Decrease" :
+        "No change";
+
+      showResult(
+        "percentResult",
         "<p><strong>" + description + ":</strong> " +
-        Math.abs(change).toLocaleString("en-IN", { maximumFractionDigits: 4 }) + "%</p>" +
-        '<p class="small">Change from ' + oldValue + " to " + newValue + ".</p>");
+        Math.abs(change).toLocaleString("en-IN", {
+          maximumFractionDigits: 4
+        }) +
+        "%</p>" +
+        '<p class="small">Change from ' +
+        oldValue + " to " + newValue + ".</p>"
+      );
     }
+
+    /* PERCENTAGE MODE SWITCH */
 
     $("percentMode").addEventListener("change", () => {
       const isOf = $("percentMode").value === "of";
-      $("percentOfFields").style.display = isOf ? "block" : "none";
-      $("percentChangeFields").style.display = isOf ? "none" : "block";
+
+      $("percentOfFields").style.display =
+        isOf ? "block" : "none";
+
+      $("percentChangeFields").style.display =
+        isOf ? "none" : "block";
+
       $("percentResult").style.display = "none";
     });
+
+    /* BUTTON EVENTS */
 
     $("emiBtn").addEventListener("click", calculateEMI);
     $("sipBtn").addEventListener("click", calculateSIP);
     $("gstBtn").addEventListener("click", calculateGST);
     $("percentBtn").addEventListener("click", calculatePercentage);
 
-    // Show default calculations when the page first opens.
+    /* INITIAL CALCULATIONS */
+
     calculateEMI();
     calculateSIP();
     calculateGST();
     calculatePercentage();
+
   </script>
 
-  <!-- Vercel Web Analytics -->
+  <!-- VERCEL WEB ANALYTICS -->
+
   <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va = window.va || function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
   </script>
+
   <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- PWA INSTALLATION -->
+
   <script src="/pwa-install.js" defer></script>
+
 </body>
 </html>
