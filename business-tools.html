@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123c69">
+
 <title>Business Tools | MoneyTools</title>
-<meta name="description" content="Free practical business tools for retailers, medical shops, supermarkets, wholesalers, industries and service businesses.">
+<meta name="description" content="Explore practical business tools for retail shops, pharmacies, wholesalers, industries, warehouses, service providers and small businesses.">
+
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
 <style>
@@ -18,311 +20,304 @@
   --muted:#64748b;
   --line:#dce4ee;
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
+
+* {
+  box-sizing:border-box;
+}
+
 body {
   margin:0;
   font-family:Arial,sans-serif;
   background:var(--bg);
   color:var(--ink);
-  line-height:1.5;
+  line-height:1.6;
 }
+
 header {
   background:linear-gradient(120deg,#102b4c,#1769aa);
   color:white;
   text-align:center;
-  padding:22px 14px;
+  padding:25px 14px;
 }
+
 .logo {
   width:min(100%,300px);
   background:white;
   border-radius:8px;
 }
-header p {margin:8px 0 0}
+
+header p {
+  margin:8px 0 0;
+  font-size:15px;
+}
+
 main {
   max-width:1050px;
-  margin:22px auto;
-  padding:0 14px;
+  margin:25px auto;
+  padding:0 15px;
 }
-.intro {
-  background:white;
-  border-radius:14px;
-  padding:24px 18px;
-  text-align:center;
-  border:1px solid var(--line);
-}
-h1,h2 {color:var(--navy)}
-.intro h1 {font-size:27px;margin:0 0 10px}
-.intro p {color:var(--muted);margin:0}
-.section-title {
-  margin:28px 0 14px;
-  scroll-margin-top:18px;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-}
-.card {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:18px;
-}
-.card .symbol {
-  font-size:29px;
-  margin-bottom:7px;
-}
-.card h3 {color:var(--navy);margin:0 0 7px}
-.card p {font-size:14px;color:var(--muted);margin:0 0 14px}
-.category-card {
-  display:block;
-  color:inherit;
-  text-decoration:none;
-  cursor:pointer;
-  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
-}
-.category-card:hover {
-  border-color:var(--blue);
-  transform:translateY(-3px);
-  box-shadow:0 7px 18px rgba(18,60,105,.10);
-}
-.category-card:focus-visible {
-  outline:3px solid var(--gold);
-  outline-offset:3px;
-}
-.explore-label {
-  display:inline-block;
-  background:var(--blue);
-  color:white;
-  padding:10px 15px;
-  border-radius:7px;
-  font-size:14px;
-  font-weight:bold;
-}
-.link {
-  display:inline-block;
-  background:var(--blue);
-  color:white;
-  text-decoration:none;
-  padding:10px 15px;
-  border-radius:7px;
-  font-size:14px;
-  font-weight:bold;
-}
-.link.disabled {
-  background:#e9eef5;
-  color:#64748b;
-  cursor:default;
-}
-.notice {
-  background:#fff8e7;
-  border-left:4px solid var(--gold);
-  padding:13px;
-  border-radius:5px;
-  margin-top:24px;
-  font-size:14px;
-}
+
 .back {
   display:inline-block;
   color:var(--blue);
   font-weight:bold;
-  margin-bottom:15px;
+  margin-bottom:18px;
   text-decoration:none;
 }
+
+.intro {
+  background:linear-gradient(135deg,#ffffff,#edf4fb);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:30px 20px;
+  text-align:center;
+  box-shadow:0 5px 18px rgba(18,60,105,.06);
+}
+
+.intro h1 {
+  color:var(--navy);
+  font-size:29px;
+  margin:0 0 10px;
+}
+
+.intro p {
+  color:var(--muted);
+  margin:0;
+  max-width:680px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.section-title {
+  color:var(--navy);
+  margin:30px 0 8px;
+  font-size:23px;
+}
+
+.section-description {
+  color:var(--muted);
+  margin:0 0 18px;
+  font-size:14px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+
+.card {
+  display:block;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:21px;
+  color:inherit;
+  text-decoration:none;
+}
+
+.category-card {
+  transition:transform .2s ease,
+             box-shadow .2s ease,
+             border-color .2s ease;
+}
+
+.category-card:hover {
+  border-color:var(--blue);
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(18,60,105,.10);
+}
+
+.category-card:focus-visible {
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+
+.symbol {
+  font-size:34px;
+  margin-bottom:8px;
+}
+
+.card h3 {
+  color:var(--navy);
+  margin:0 0 8px;
+  font-size:19px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:14px;
+  margin:0 0 16px;
+}
+
+.explore-label {
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  padding:9px 15px;
+  border-radius:7px;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.notice {
+  background:#fff8e7;
+  border-left:4px solid var(--gold);
+  padding:16px;
+  border-radius:7px;
+  margin-top:28px;
+  font-size:14px;
+}
+
 footer {
   text-align:center;
-  padding:22px 12px;
+  padding:25px 12px;
   color:var(--muted);
   font-size:13px;
 }
-footer a {color:var(--blue)}
+
+footer a {
+  color:var(--blue);
+  text-decoration:none;
+}
+
 @media(max-width:520px) {
-  .grid {grid-template-columns:1fr}
-  .intro h1 {font-size:23px}
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .intro {
+    padding:24px 16px;
+  }
+
+  .intro h1 {
+    font-size:24px;
+  }
+
+  .section-title {
+    font-size:21px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <img class="logo" src="/moneytools-logo.svg"
+  <img class="logo"
+       src="/moneytools-logo.svg"
        alt="MoneyTools Smart Tools Simple Solutions">
   <p>Smart Tools. Simple Solutions.</p>
 </header>
 
 <main>
+
 <a class="back" href="/">← Back to MoneyTools</a>
 
 <section class="intro">
   <h1>Business Tools</h1>
-  <p>Simple and practical tools to make everyday business work easier.</p>
+  <p>
+    Simple and practical digital tools to help businesses
+    manage everyday work, documents, stock and operations.
+    Choose your business category to explore available tools.
+  </p>
 </section>
 
-<h2 class="section-title">Choose your business</h2>
+<h2 class="section-title">Explore Business Categories</h2>
+<p class="section-description">
+  Find tools designed for different types of businesses.
+</p>
 
 <section class="grid">
 
 <a class="card category-card" href="/retail-tools.html">
   <div class="symbol">🛒</div>
   <h3>Retail & General Stores</h3>
-  <p>For grocery shops, supermarkets and everyday retail businesses.</p>
+  <p>
+    Tools for grocery shops, supermarkets,
+    general stores and everyday retail businesses.
+  </p>
   <span class="explore-label">Explore tools →</span>
 </a>
 
 <a class="card category-card" href="/medical-tools.html">
   <div class="symbol">💊</div>
   <h3>Medical & Pharmacy</h3>
-  <p>For medical shops and pharmacies managing stock and sales.</p>
+  <p>
+    Tools for medical shops and pharmacies
+    managing products, stock and business records.
+  </p>
   <span class="explore-label">Explore tools →</span>
 </a>
 
 <a class="card category-card" href="/wholesale-tools.html">
   <div class="symbol">🚚</div>
   <h3>Wholesale & Distribution</h3>
-  <p>For distributors, suppliers and wholesale businesses.</p>
+  <p>
+    Tools for wholesalers, distributors,
+    suppliers and goods delivery businesses.
+  </p>
   <span class="explore-label">Explore tools →</span>
 </a>
 
 <a class="card category-card" href="/industrial-tools.html">
   <div class="symbol">🏭</div>
   <h3>Industrial & Warehouse</h3>
-  <p>For warehouses, factories and material management teams.</p>
+  <p>
+    Tools for factories, warehouses,
+    material handling and stock management.
+  </p>
   <span class="explore-label">Explore tools →</span>
 </a>
 
 <a class="card category-card" href="/service-tools.html">
   <div class="symbol">🔧</div>
   <h3>Service Businesses</h3>
-  <p>For repair shops, maintenance teams and service providers.</p>
+  <p>
+    Tools for repair shops, maintenance teams,
+    technicians and service providers.
+  </p>
   <span class="explore-label">Explore tools →</span>
 </a>
 
 <a class="card category-card" href="/other-business-tools.html">
   <div class="symbol">🏢</div>
   <h3>Other Small Businesses</h3>
-  <p>Useful documents and business utilities for other business types.</p>
+  <p>
+    Useful business documents and practical
+    utilities for other small business types.
+  </p>
   <span class="explore-label">Explore tools →</span>
 </a>
 
 </section>
 
-<h2 class="section-title" id="retail">Retail & General Stores</h2>
-<section class="grid">
-<div class="card">
-<h3>Invoice & Quotation Maker</h3>
-<p>Create invoices and quotations with automatic calculations.</p>
-<a class="link" href="/invoice-maker.html">Open tool</a>
-</div>
-<div class="card">
-<h3>Inventory Management</h3>
-<p>Organise products, quantities and stock movements.</p>
-<a class="link" href="/inventory-v2.html">Open tool</a>
-</div>
-<div class="card">
-<h3>Sales & Purchase Register</h3>
-<p>Keep a simple record of daily sales and purchases.</p>
-<span class="link disabled">Coming soon</span>
-</div>
-</section>
-
-<h2 class="section-title" id="medical">Medical & Pharmacy</h2>
-<section class="grid">
-<div class="card">
-<h3>Medicine Stock Register</h3>
-<p>Track product batches, expiry dates and available quantities.</p>
-<span class="link disabled">Coming soon</span>
-</div>
-<div class="card">
-<h3>Expiry & Low Stock Alerts</h3>
-<p>Identify products that need attention or replenishment.</p>
-<span class="link disabled">Coming soon</span>
-</div>
-</section>
-
-<h2 class="section-title" id="wholesale">Wholesale & Distribution</h2>
-<section class="grid">
-<div class="card">
-<h3>Purchase & Supplier Register</h3>
-<p>Organise supplier details and purchase records.</p>
-<span class="link disabled">Coming soon</span>
-</div>
-<div class="card">
-<h3>Delivery Note Maker</h3>
-<p>Prepare documents for goods dispatched to customers.</p>
-<span class="link disabled">Coming soon</span>
-</div>
-</section>
-
-<h2 class="section-title" id="industrial">Industrial & Warehouse</h2>
-<section class="grid">
-<div class="card">
-<h3>Material Issue Register</h3>
-<p>Record materials issued to departments or work locations.</p>
-<span class="link disabled">Coming soon</span>
-</div>
-<div class="card">
-<h3>Material Return Register</h3>
-<p>Record unused materials returned to the warehouse.</p>
-<span class="link disabled">Coming soon</span>
-</div>
-<div class="card">
-<h3>Surplus Material Register</h3>
-<p>Track surplus materials and available reusable stock.</p>
-<span class="link disabled">Coming soon</span>
-</div>
-<div class="card">
-<h3>Stock Audit Report</h3>
-<p>Compare physical stock with recorded inventory.</p>
-<span class="link disabled">Coming soon</span>
-</div>
-</section>
-
-<h2 class="section-title" id="service">Service Businesses</h2>
-<section class="grid">
-<div class="card">
-<h3>Service Quotation</h3>
-<p>Prepare estimates for repair and maintenance work.</p>
-<a class="link" href="/invoice-maker.html">Open tool</a>
-</div>
-<div class="card">
-<h3>Job Work Register</h3>
-<p>Keep track of service jobs and their status.</p>
-<span class="link disabled">Coming soon</span>
-</div>
-</section>
-
-<h2 class="section-title" id="other">Other Small Businesses</h2>
-<section class="grid">
-<div class="card">
-<h3>Invoice & Quotation Maker</h3>
-<p>Create simple business documents.</p>
-<a class="link" href="/invoice-maker.html">Open tool</a>
-</div>
-<div class="card">
-<h3>Expense Register</h3>
-<p>Organise everyday business expenses.</p>
-<span class="link disabled">Coming soon</span>
-</div>
-</section>
-
 <div class="notice">
-<strong>Our promise:</strong> MoneyTools aims to provide practical,
-easy-to-use business utilities with a focus on privacy,
-speed and affordability. Features marked Coming soon are not yet available.
+  <strong>Our promise:</strong>
+  MoneyTools aims to provide practical,
+  easy-to-use business utilities with a focus
+  on privacy, simplicity and affordability.
+  Features marked Coming soon are not yet available.
 </div>
 
 </main>
 
 <footer>
-<p>© <span id="year"></span> MoneyTools. Smart Tools. Simple Solutions.</p>
-<p><a href="/">Home</a> · <a href="/invoice-maker.html">Invoice Maker</a></p>
-<p>Free tools for individuals and businesses.</p>
+  <p>
+    © <span id="year"></span>
+    MoneyTools. Smart Tools. Simple Solutions.
+  </p>
+  <p>
+    <a href="/">Home</a> ·
+    <a href="/invoice-maker.html">Invoice Maker</a>
+  </p>
+  <p>Practical digital tools for individuals and businesses.</p>
 </footer>
 
 <script>
 document.getElementById("year").textContent =
   new Date().getFullYear();
 </script>
+
 </body>
 </html>
