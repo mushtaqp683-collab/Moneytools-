@@ -21,7 +21,9 @@
   --line:#dce4ee;
 }
 
-* {box-sizing:border-box}
+* {
+  box-sizing:border-box;
+}
 
 body {
   margin:0;
@@ -139,6 +141,10 @@ main {
   font-weight:bold;
 }
 
+.link:hover {
+  background:var(--navy);
+}
+
 .info {
   background:#eaf3fc;
   border-left:4px solid var(--blue);
@@ -169,8 +175,13 @@ footer a {
 }
 
 @media(max-width:560px) {
-  .grid {grid-template-columns:1fr}
-  .intro h1 {font-size:24px}
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .intro h1 {
+    font-size:24px;
+  }
 }
 </style>
 </head>
@@ -187,7 +198,7 @@ footer a {
 <main>
 
 <a class="back" href="/business-tools.html">
-← Back to Business Tools
+  ← Back to Business Tools
 </a>
 
 <section class="intro">
@@ -198,18 +209,6 @@ footer a {
   </p>
 </section>
 
-<h2 class="section-title">Available Tool</h2>
-
-<section class="grid">
-
-<div class="card">
-  <div class="symbol">🧾</div>
-  <h2>Invoice & Quotation Maker</h2>
-  <p>
-    Prepare invoices and quotations with automatic calculations
-    for your business transactions.
-  </p>
-  <a class="link" href="/invoice-maker.html">Open tool</a>
 <h2 class="section-title">Available Tools</h2>
 
 <section class="grid">
