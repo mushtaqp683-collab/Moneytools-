@@ -350,7 +350,6 @@
     }
 
     section.page { display: none; }
-
     section.page.active { display: block; }
 
     .card {
@@ -419,7 +418,6 @@
     }
 
     .result p { margin: 6px 0; }
-
     .error { color: var(--danger); font-weight: 700; }
 
     .small {
@@ -466,11 +464,8 @@
       }
 
       .hero h2 { font-size: 30px; }
-
       .hero p { font-size: 14px; }
-
       .hero-actions { flex-direction: column; }
-
       .hero-btn { width: 100%; }
 
       .quick-grid {
@@ -506,9 +501,7 @@
       }
 
       .business-strip { padding: 18px; }
-
       .business-strip a { width: 100%; }
-
       .section-heading { font-size: 22px; }
     }
   </style>
@@ -536,7 +529,7 @@
         designed to make everyday financial and business tasks easier.
       </p>
       <div class="hero-actions">
-        <a class="hero-btn" href="#emi" data-goto="emi">Explore Calculators</a>
+        <a class="hero-btn" href="/emi-calculator.html">Explore Calculators</a>
         <a class="hero-btn secondary" href="/business-tools.html">Explore Business Tools</a>
       </div>
     </section>
@@ -545,25 +538,25 @@
     <p class="section-description">Choose a tool and get started in seconds.</p>
 
     <div class="quick-grid">
-      <a class="quick-card blue" href="#emi" data-goto="emi">
+      <a class="quick-card blue" href="/emi-calculator.html">
         <span class="quick-icon">🧮</span>
         <strong>EMI Calculator</strong>
         <small>Plan loan payments</small>
       </a>
 
-      <a class="quick-card teal" href="#sip" data-goto="sip">
+      <a class="quick-card teal" href="/sip-calculator.html">
         <span class="quick-icon">📈</span>
         <strong>SIP Calculator</strong>
         <small>Estimate investments</small>
       </a>
 
-      <a class="quick-card gold" href="#gst" data-goto="gst">
+      <a class="quick-card gold" href="/gst-calculator.html">
         <span class="quick-icon">％</span>
         <strong>GST Calculator</strong>
         <small>Calculate tax amounts</small>
       </a>
 
-      <a class="quick-card purple" href="#percentage" data-goto="percentage">
+      <a class="quick-card purple" href="/percentage-calculator.html">
         <span class="quick-icon">％</span>
         <strong>Percentage Calculator</strong>
         <small>Calculate percentage changes</small>
@@ -597,10 +590,10 @@
     </div>
 
     <nav aria-label="Main navigation">
-      <button class="active" data-page="emi" type="button">EMI</button>
-      <button data-page="sip" type="button">SIP</button>
-      <button data-page="gst" type="button">GST</button>
-      <button data-page="percentage" type="button">Percentage</button>
+      <a class="nav-link" href="/emi-calculator.html">EMI</a>
+      <a class="nav-link" href="/sip-calculator.html">SIP</a>
+      <a class="nav-link" href="/gst-calculator.html">GST</a>
+      <a class="nav-link" href="/percentage-calculator.html">Percentage</a>
       <button data-page="guides" type="button">Guides</button>
       <button data-page="about" type="button">About</button>
       <button data-page="contact" type="button">Contact</button>
