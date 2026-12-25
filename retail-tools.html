@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c69">
+<title>Retail & General Store Tools | MoneyTools</title>
+<meta name="description" content="Practical tools for grocery shops, supermarkets and retail businesses.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#123c69;--blue:#1769aa;--gold:#d5a53b;--bg:#f4f7fb;--ink:#243247;--muted:#64748b;--line:#dce4ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#102b4c,#1769aa);color:white;text-align:center;padding:22px 14px}
+.logo{width:min(100%,300px);background:white;border-radius:8px}
+header p{margin:8px 0 0}
+main{max-width:1000px;margin:24px auto;padding:0 14px}
+.back{display:inline-block;color:var(--blue);font-weight:bold;text-decoration:none;margin-bottom:16px}
+.hero{background:white;border:1px solid var(--line);border-radius:16px;padding:28px 20px;text-align:center}
+.hero .symbol{font-size:42px}
+h1,h2,h3{color:var(--navy)}
+h1{margin:6px 0;font-size:28px}
+.hero p{color:var(--muted);margin:0}
+.section-title{margin:28px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 8px}
+.card p{color:var(--muted);font-size:14px;margin:0 0 16px}
+.link{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:11px 17px;border-radius:8px;font-weight:bold;font-size:14px}
+.link:hover{background:var(--navy)}
+.status{display:inline-block;background:#fff3d7;color:#805b12;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:bold}
+.note{margin-top:22px;background:#fff8e7;border-left:4px solid var(--gold);padding:14px;border-radius:6px;font-size:14px}
+footer{text-align:center;padding:24px 12px;color:var(--muted);font-size:13px}
+footer a{color:var(--blue)}
+@media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+<img class="logo" src="/moneytools-logo.svg" alt="MoneyTools Smart Tools Simple Solutions">
+<p>Smart Tools. Simple Solutions.</p>
+</header>
+<main>
+<a class="back" href="/business-tools.html">← Back to Business Tools</a>
+<section class="hero">
+<div class="symbol">🛒</div>
+<h1>Retail & General Store Tools</h1>
+<p>Simple tools for grocery shops, supermarkets and everyday retail businesses.</p>
+</section>
+
+<h2 class="section-title">Available tools</h2>
+<section class="grid">
+<article class="card">
+<h3>Invoice & Quotation Maker</h3>
+<p>Create professional invoices and quotations with automatic calculations.</p>
+<a class="link" href="/invoice-maker.html">Open tool</a>
+</article>
+<article class="card">
+<h3>Inventory Management</h3>
+<p>Manage products, material codes, suppliers, stock receipts and inventory value.</p>
+<a class="link" href="/inventory-v2.html">Open tool</a>
+</article>
+</section>
+
+<h2 class="section-title">More retail tools</h2>
+<section class="grid">
+<article class="card">
+<h3>Sales & Purchase Register</h3>
+<p>Keep a simple record of daily sales and purchases.</p>
+<span class="status">Coming soon</span>
+</article>
+</section>
+
+<div class="note">
+<strong>Privacy note:</strong> Inventory records are stored in your browser on this device. Download backups regularly. Tools marked Coming soon are not yet available.
+</div>
+</main>
+<footer>
+<p>© <span id="year"></span> MoneyTools. Smart Tools. Simple Solutions.</p>
+<p><a href="/">Home</a> · <a href="/business-tools.html">Business Tools</a></p>
+</footer>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
