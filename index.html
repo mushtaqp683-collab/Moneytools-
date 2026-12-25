@@ -6,7 +6,7 @@
 
   <title>MoneyTools – Smart Tools. Simple Solutions.</title>
   <meta name="description" content="Explore free EMI, SIP, GST and percentage calculators, invoice maker and practical business tools with MoneyTools.">
-  <meta name="theme-color" content="#123c69">
+  <meta name="theme-color" content="#102e50">
   <meta name="application-name" content="MoneyTools">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -37,13 +37,13 @@
   <style>
     :root {
       --navy: #102e50;
-      --primary: #123c69;
+      --deep: #092541;
       --blue: #1769aa;
       --gold: #e6b84c;
       --teal: #159e9a;
       --purple: #7560bd;
       --orange: #e58b38;
-      --background: #f3f6fb;
+      --bg: #f3f6fb;
       --text: #243247;
       --muted: #66778d;
       --border: #dce4ee;
@@ -51,26 +51,19 @@
       --danger: #b42318;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      background: var(--background);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
 
-    a {
-      color: var(--blue);
-      overflow-wrap: anywhere;
-    }
+    a { color: var(--blue); overflow-wrap: anywhere; }
 
     .visually-hidden {
       position: absolute;
@@ -84,15 +77,13 @@
       border: 0;
     }
 
-    /* BRAND HEADER */
-
     header {
-      padding: 24px 16px 27px;
+      padding: 23px 16px 25px;
       text-align: center;
       color: white;
       background:
-        radial-gradient(circle at 85% 15%, rgba(230,184,76,.18), transparent 30%),
-        linear-gradient(135deg, #092541, #123c69 65%, #1769aa);
+        radial-gradient(circle at 85% 10%, rgba(230,184,76,.22), transparent 30%),
+        linear-gradient(125deg, #071d34, #102e50 60%, #1769aa);
     }
 
     .site-logo {
@@ -104,62 +95,68 @@
     }
 
     header p {
-      margin: 9px 0 0;
-      color: #e4edf7;
+      margin: 8px 0 0;
+      color: #e5edf7;
       font-size: 15px;
-      letter-spacing: .5px;
+      letter-spacing: .6px;
     }
 
-    /* HERO SECTION */
+    main {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
 
     .hero {
       position: relative;
       overflow: hidden;
-      margin: 24px auto 20px;
-      padding: 38px 30px;
-      border-radius: 20px;
+      margin: 24px auto;
+      padding: 45px 35px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
       color: white;
       background:
-        radial-gradient(circle at 90% 15%, rgba(21,158,154,.35), transparent 32%),
-        radial-gradient(circle at 10% 100%, rgba(230,184,76,.16), transparent 35%),
-        linear-gradient(125deg, #092541, #123c69 60%, #1769aa);
-      box-shadow: 0 12px 30px rgba(10,37,68,.16);
+        radial-gradient(circle at 90% 10%, rgba(21,158,154,.35), transparent 32%),
+        radial-gradient(circle at 10% 100%, rgba(230,184,76,.19), transparent 36%),
+        linear-gradient(125deg, #092541, #123c69 65%, #1769aa);
+      box-shadow: 0 14px 35px rgba(10,37,68,.17);
     }
 
     .hero-kicker {
       display: inline-block;
-      margin-bottom: 13px;
-      padding: 6px 13px;
-      border: 1px solid rgba(239,244,250,.65);
+      margin-bottom: 14px;
+      padding: 7px 14px;
+      border: 1px solid rgba(230,184,76,.65);
       border-radius: 30px;
-      color: #f1f4f8;
-      background: rgba(255,255,255,.10);
+      color: #ffdf91;
+      background: rgba(255,255,255,.08);
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: .7px;
-      text-shadow: 0 1px 10px rgba(255,255,255,.35);
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
     .hero h2 {
-      max-width: 650px;
-      margin: 0 0 13px;
-      color: #fff;
-      font-size: clamp(29px, 5vw, 43px);
-      line-height: 1.17;
+      max-width: 690px;
+      margin: 0 0 14px;
+      color: white;
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.15;
     }
 
     .hero p {
-      max-width: 620px;
+      max-width: 650px;
       margin: 0;
-      color: #e3edf8;
+      color: #e4edf8;
       font-size: 16px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
+      gap: 13px;
+      margin-top: 27px;
     }
 
     .hero-btn {
@@ -167,176 +164,104 @@
       align-items: center;
       justify-content: center;
       min-height: 49px;
-      padding: 12px 21px;
-      border: 1px solid #bfc9d6;
+      padding: 12px 22px;
+      border: 1px solid #f4d17b;
       border-radius: 10px;
-      background: linear-gradient(135deg, #ffffff, #cbd3de 48%, #f5f7fa);
-      color: #102b4b;
+      background: linear-gradient(135deg, #f8d982, #e6b84c);
+      color: #102e50;
       font-weight: 800;
       text-decoration: none;
-      box-shadow: 0 5px 14px rgba(0,0,0,.16);
+      box-shadow: 0 5px 14px rgba(0,0,0,.15);
       transition: transform .2s ease;
     }
 
-    .hero-btn:hover {
-      transform: translateY(-2px);
-    }
+    .hero-btn:hover { transform: translateY(-2px); }
 
     .hero-btn.secondary {
       border-color: rgba(255,255,255,.55);
       background: rgba(255,255,255,.10);
-      color: #fff;
+      color: white;
       box-shadow: none;
     }
 
-    /* NAVIGATION */
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px;
-      background: rgba(255,255,255,.97);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 14px rgba(20,45,75,.06);
-    }
-
-    nav button,
-    nav .nav-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 43px;
-      padding: 9px 13px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: #edf3fa;
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    nav button.active,
-    nav button:hover,
-    nav .nav-link:hover {
-      background: var(--primary);
-      color: white;
-    }
-
-    /* PAGE LAYOUT */
-
-    main {
-      width: 100%;
-      max-width: 1050px;
-      margin: 22px auto;
-      padding: 0 16px;
-    }
-
-    section.page {
-      display: none;
-    }
-
-    section.page.active {
-      display: block;
-    }
-
     .section-heading {
-      margin: 28px 0 13px;
-      color: var(--primary);
-      font-size: 23px;
+      margin: 32px 0 7px;
+      color: var(--navy);
+      font-size: 25px;
     }
 
     .section-description {
-      margin-top: -7px;
+      margin: 0 0 17px;
       color: var(--muted);
     }
-
-    /* QUICK ACCESS CARDS */
 
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0,1fr));
-      gap: 14px;
-      margin: 15px 0 26px;
+      gap: 15px;
+      margin: 18px 0 27px;
     }
 
     .quick-card {
       display: block;
-      min-height: 132px;
-      padding: 17px 12px;
+      min-height: 150px;
+      padding: 20px 13px;
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: 16px;
       background: white;
-      color: var(--primary);
+      color: var(--navy);
       text-align: center;
       text-decoration: none;
-      box-shadow: 0 5px 16px rgba(20,45,75,.055);
+      box-shadow: 0 6px 18px rgba(20,45,75,.06);
       transition: transform .2s ease, box-shadow .2s ease;
     }
 
     .quick-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(20,45,75,.11);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(20,45,75,.13);
     }
 
     .quick-icon {
       display: block;
-      margin-bottom: 7px;
-      font-size: 29px;
+      margin-bottom: 9px;
+      font-size: 34px;
     }
 
     .quick-card strong {
       display: block;
-      font-size: 14px;
+      font-size: 15px;
     }
 
     .quick-card small {
       display: block;
-      margin-top: 3px;
+      margin-top: 4px;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 12px;
     }
 
-    .quick-card.blue {
-      border-top: 4px solid var(--blue);
-    }
-
-    .quick-card.teal {
-      border-top: 4px solid var(--teal);
-    }
-
-    .quick-card.gold {
-      border-top: 4px solid var(--gold);
-    }
-
-    .quick-card.purple {
-      border-top: 4px solid var(--purple);
-    }
-
-    /* BUSINESS TOOLS STRIP */
+    .quick-card.blue { border-top: 5px solid var(--blue); }
+    .quick-card.teal { border-top: 5px solid var(--teal); }
+    .quick-card.gold { border-top: 5px solid var(--gold); }
+    .quick-card.purple { border-top: 5px solid var(--purple); }
 
     .business-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 15px;
-      margin: 24px 0;
-      padding: 22px;
+      gap: 16px;
+      margin: 26px 0;
+      padding: 25px;
       border: 1px solid #c9e4e4;
-      border-radius: 15px;
-      background: linear-gradient(110deg, #e9f8f6, #f5fbff);
+      border-radius: 17px;
+      background: linear-gradient(110deg, #e6f7f4, #edf4ff);
+      box-shadow: 0 5px 16px rgba(20,45,75,.04);
     }
 
     .business-strip h3 {
       margin: 0 0 5px;
       color: #126d70;
+      font-size: 21px;
     }
 
     .business-strip p {
@@ -349,34 +274,100 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 10px 17px;
+      min-height: 46px;
+      padding: 11px 19px;
       border-radius: 9px;
       background: #137f80;
       color: white;
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: none;
     }
 
-    /* GENERAL CARDS */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 13px;
+      margin: 17px 0 28px;
+    }
+
+    .why-card {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: white;
+    }
+
+    .why-card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+
+    .why-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: rgba(255,255,255,.97);
+      box-shadow: 0 5px 16px rgba(20,45,75,.07);
+    }
+
+    nav button,
+    nav .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #edf3fa;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    nav button.active,
+    nav button:hover,
+    nav .nav-link:hover {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: white;
+    }
+
+    section.page { display: none; }
+
+    section.page.active { display: block; }
 
     .card {
-      margin-bottom: 18px;
-      padding: 23px;
+      margin: 19px 0;
+      padding: 24px;
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: 16px;
       background: white;
-      box-shadow: 0 6px 19px rgba(20,45,75,.05);
+      box-shadow: 0 6px 20px rgba(20,45,75,.055);
     }
 
     .card h2 {
       margin-top: 0;
-      color: var(--primary);
+      color: var(--navy);
     }
 
-    h3 {
-      color: var(--blue);
-    }
+    h3 { color: var(--blue); }
 
     label {
       display: block;
@@ -384,8 +375,7 @@
       font-weight: 700;
     }
 
-    input,
-    select {
+    input, select {
       display: block;
       width: 100%;
       min-height: 47px;
@@ -397,8 +387,7 @@
       font-size: 16px;
     }
 
-    input:focus,
-    select:focus {
+    input:focus, select:focus {
       outline: 2px solid #83b8eb;
       border-color: var(--blue);
     }
@@ -417,9 +406,7 @@
       cursor: pointer;
     }
 
-    .calculate:hover {
-      background: #092541;
-    }
+    .calculate:hover { background: #092541; }
 
     .result {
       display: none;
@@ -431,14 +418,9 @@
       overflow-wrap: anywhere;
     }
 
-    .result p {
-      margin: 6px 0;
-    }
+    .result p { margin: 6px 0; }
 
-    .error {
-      color: var(--danger);
-      font-weight: 700;
-    }
+    .error { color: var(--danger); font-weight: 700; }
 
     .small {
       color: var(--muted);
@@ -453,12 +435,12 @@
       background: #fff8e7;
     }
 
-    /* FOOTER */
+    ul { padding-left: 22px; }
 
     footer {
-      margin-top: 38px;
-      padding: 30px 16px;
-      background: linear-gradient(135deg, #092541, #123c69);
+      margin-top: 40px;
+      padding: 32px 16px;
+      background: linear-gradient(125deg, #071d34, #102e50 65%, #1769aa);
       color: white;
       text-align: center;
     }
@@ -466,7 +448,7 @@
     footer a {
       display: inline-block;
       margin: 5px 9px;
-      color: #e1edfa;
+      color: #f3d98f;
     }
 
     footer p {
@@ -474,38 +456,22 @@
       font-size: 13px;
     }
 
-    ul {
-      padding-left: 22px;
-    }
-
-    /* MOBILE RESPONSIVE */
-
-    @media (max-width: 650px) {
-      header {
-        padding: 19px 12px 22px;
-      }
+    @media (max-width: 700px) {
+      header { padding: 19px 12px 22px; }
 
       .hero {
-        margin: 14px auto 18px;
-        padding: 25px 18px;
+        margin: 15px auto 20px;
+        padding: 27px 19px;
         border-radius: 16px;
       }
 
-      .hero h2 {
-        font-size: 29px;
-      }
+      .hero h2 { font-size: 30px; }
 
-      .hero p {
-        font-size: 14px;
-      }
+      .hero p { font-size: 14px; }
 
-      .hero-actions {
-        flex-direction: column;
-      }
+      .hero-actions { flex-direction: column; }
 
-      .hero-btn {
-        width: 100%;
-      }
+      .hero-btn { width: 100%; }
 
       .quick-grid {
         grid-template-columns: repeat(2, minmax(0,1fr));
@@ -513,13 +479,16 @@
       }
 
       .quick-card {
-        min-height: 112px;
-        padding: 13px 8px;
+        min-height: 125px;
+        padding: 15px 8px;
       }
+
+      .why-grid { grid-template-columns: 1fr; }
 
       nav {
         gap: 5px;
         padding: 8px 5px;
+        border-radius: 10px;
       }
 
       nav button,
@@ -529,34 +498,23 @@
         font-size: 12px;
       }
 
-      main {
-        margin-top: 14px;
-        padding: 0 10px;
-      }
+      main { padding: 0 11px; }
 
       .card {
         padding: 17px;
         border-radius: 12px;
       }
 
-      .business-strip {
-        padding: 17px;
-      }
+      .business-strip { padding: 18px; }
 
-      .business-strip a {
-        width: 100%;
-      }
+      .business-strip a { width: 100%; }
 
-      .section-heading {
-        font-size: 21px;
-      }
+      .section-heading { font-size: 22px; }
     }
   </style>
 </head>
 
 <body>
-
-  <!-- BRAND HEADER -->
 
   <header>
     <img
@@ -570,38 +528,23 @@
 
   <main>
 
-    <!-- HOMEPAGE INTRODUCTION -->
-
     <section class="hero">
       <span class="hero-kicker">Smart tools for everyday progress</span>
-
       <h2>Make everyday money decisions simpler.</h2>
-
       <p>
         Explore easy-to-use calculators and practical business tools,
         designed to make everyday financial and business tasks easier.
       </p>
-
       <div class="hero-actions">
-        <a class="hero-btn" href="#emi" data-goto="emi">
-          Explore Calculators
-        </a>
-
-        <a class="hero-btn secondary" href="/business-tools.html">
-          Explore Business Tools
-        </a>
+        <a class="hero-btn" href="#emi" data-goto="emi">Explore Calculators</a>
+        <a class="hero-btn secondary" href="/business-tools.html">Explore Business Tools</a>
       </div>
     </section>
 
-    <!-- QUICK ACCESS -->
-
     <h2 class="section-heading">Explore Our Popular Tools</h2>
-    <p class="section-description">
-      Choose a tool and get started in seconds.
-    </p>
+    <p class="section-description">Choose a tool and get started in seconds.</p>
 
     <div class="quick-grid">
-
       <a class="quick-card blue" href="#emi" data-goto="emi">
         <span class="quick-icon">🧮</span>
         <strong>EMI Calculator</strong>
@@ -622,26 +565,36 @@
 
       <a class="quick-card purple" href="#percentage" data-goto="percentage">
         <span class="quick-icon">％</span>
-        <strong>Percentage</strong>
+        <strong>Percentage Calculator</strong>
         <small>Calculate percentage changes</small>
       </a>
-
     </div>
-
-    <!-- BUSINESS TOOLS -->
 
     <div class="business-strip">
       <div>
         <h3>Tools for your business</h3>
-        <p>
-          Explore invoice creation and practical business management tools.
-        </p>
+        <p>Explore invoice creation and practical business management tools.</p>
       </div>
-
       <a href="/business-tools.html">Explore Business Tools →</a>
     </div>
 
-    <!-- MAIN NAVIGATION -->
+    <h2 class="section-heading">Why Choose MoneyTools?</h2>
+    <p class="section-description">Simple, practical and designed for everyday use.</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <strong>📱 Mobile Friendly</strong>
+        <p>Use practical tools conveniently on your phone or computer.</p>
+      </div>
+      <div class="why-card">
+        <strong>⚡ Simple to Use</strong>
+        <p>Clear layouts and straightforward calculations without unnecessary complexity.</p>
+      </div>
+      <div class="why-card">
+        <strong>💡 Useful for Everyone</strong>
+        <p>Financial calculators and business tools in one convenient place.</p>
+      </div>
+    </div>
 
     <nav aria-label="Main navigation">
       <button class="active" data-page="emi" type="button">EMI</button>
@@ -655,8 +608,6 @@
       <a class="nav-link" href="/invoice-maker.html">Invoice Maker</a>
       <a class="nav-link" href="/business-tools.html">Business Tools</a>
     </nav>
-
-    <!-- EMI CALCULATOR -->
 
     <section id="emi" class="page active">
       <div class="card">
@@ -672,15 +623,10 @@
         <label for="emiT">Loan tenure (years)</label>
         <input id="emiT" type="number" min="0.01" step="any" value="5">
 
-        <button class="calculate" id="emiBtn" type="button">
-          Calculate EMI
-        </button>
-
+        <button class="calculate" id="emiBtn" type="button">Calculate EMI</button>
         <div class="result" id="emiResult" aria-live="polite"></div>
       </div>
     </section>
-
-    <!-- SIP CALCULATOR -->
 
     <section id="sip" class="page">
       <div class="card">
@@ -696,10 +642,7 @@
         <label for="sipY">Investment period (years)</label>
         <input id="sipY" type="number" min="0.01" step="any" value="10">
 
-        <button class="calculate" id="sipBtn" type="button">
-          Calculate SIP
-        </button>
-
+        <button class="calculate" id="sipBtn" type="button">Calculate SIP</button>
         <div class="result" id="sipResult" aria-live="polite"></div>
 
         <p class="small">
@@ -715,8 +658,6 @@
         </div>
       </div>
     </section>
-
-    <!-- GST CALCULATOR -->
 
     <section id="gst" class="page">
       <div class="card">
@@ -735,16 +676,12 @@
           <option value="remove">Remove GST</option>
         </select>
 
-        <button class="calculate" id="gstBtn" type="button">
-          Calculate GST
-        </button>
-
+        <button class="calculate" id="gstBtn" type="button">Calculate GST</button>
         <div class="result" id="gstResult" aria-live="polite"></div>
       </div>
 
       <div class="card">
         <h2>GST Information in India</h2>
-
         <p>
           GST is an indirect tax applied to the supply of goods and services
           in India. Applicable rates depend on the product or service and
@@ -757,23 +694,10 @@
         </div>
 
         <h3>Official GST information</h3>
-
         <ul>
-          <li>
-            <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">
-              Official GST Portal
-            </a>
-          </li>
-          <li>
-            <a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">
-              Central Board of Indirect Taxes and Customs (CBIC)
-            </a>
-          </li>
-          <li>
-            <a href="https://gstcouncil.gov.in/" target="_blank" rel="noopener noreferrer">
-              GST Council
-            </a>
-          </li>
+          <li><a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">Official GST Portal</a></li>
+          <li><a href="https://cbic-gst.gov.in/" target="_blank" rel="noopener noreferrer">Central Board of Indirect Taxes and Customs (CBIC)</a></li>
+          <li><a href="https://gstcouncil.gov.in/" target="_blank" rel="noopener noreferrer">GST Council</a></li>
         </ul>
 
         <p class="small">
@@ -782,8 +706,6 @@
         </p>
       </div>
     </section>
-
-    <!-- PERCENTAGE CALCULATOR -->
 
     <section id="percentage" class="page">
       <div class="card">
@@ -811,18 +733,12 @@
           <input id="newValue" type="number" min="0" step="any" value="120">
         </div>
 
-        <button class="calculate" id="percentBtn" type="button">
-          Calculate Percentage
-        </button>
-
+        <button class="calculate" id="percentBtn" type="button">Calculate Percentage</button>
         <div class="result" id="percentResult" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- GUIDES -->
-
     <section id="guides" class="page">
-
       <div class="card">
         <h2>Simple Financial Guides</h2>
 
@@ -832,7 +748,6 @@
           month towards a loan. The EMI depends on the principal amount,
           interest rate and loan duration.
         </p>
-
         <p>
           For a loan of ₹5,00,000 at an annual interest rate of 9.5% for
           5 years, the monthly EMI is approximately ₹10,501. The actual
@@ -846,7 +761,6 @@
           investment means investing a larger amount at one time. Both
           approaches carry investment risk.
         </p>
-
         <p>SIP does not guarantee profits or protect against market losses.</p>
 
         <h3>3. Understanding GST</h3>
@@ -859,9 +773,7 @@
         </p>
 
         <h3>4. Percentage increase or decrease</h3>
-        <p>
-          Percentage change = ((New Value − Old Value) ÷ Old Value) × 100.
-        </p>
+        <p>Percentage change = ((New Value − Old Value) ÷ Old Value) × 100.</p>
         <p>
           If a price increases from ₹100 to ₹120, the increase is 20%.
           If it decreases from ₹100 to ₹80, the decrease is 20%.
@@ -870,79 +782,56 @@
 
       <div class="card">
         <h2>Financial Disclaimer</h2>
-        <p>
-          MoneyTools calculators provide estimates for educational and
-          informational purposes only.
-        </p>
-        <p>
-          Loan EMI calculations may not include processing fees, insurance,
-          penalties or other lender charges.
-        </p>
-        <p>
-          SIP returns are not guaranteed. Mutual fund returns depend on
-          market performance and can be negative.
-        </p>
+        <p>MoneyTools calculators provide estimates for educational and informational purposes only.</p>
+        <p>Loan EMI calculations may not include processing fees, insurance, penalties or other lender charges.</p>
+        <p>SIP returns are not guaranteed. Mutual fund returns depend on market performance and can be negative.</p>
         <p>
           Nothing on this website should be treated as personal financial,
           investment, legal or tax advice. Consult a qualified professional
           before making important decisions.
         </p>
       </div>
-
     </section>
-
-    <!-- ABOUT -->
 
     <section id="about" class="page">
       <div class="card">
         <h2>About MoneyTools</h2>
-
         <p>
           MoneyTools is a simple online platform designed to make everyday
           financial calculations and business tasks easier.
         </p>
-
         <p>
           Our website provides free EMI, SIP, GST and percentage calculators,
           along with easy-to-understand educational guides.
         </p>
-
         <p>
           We are also building practical tools for business needs, including
           invoice creation and business management features.
         </p>
-
         <p>
           Our aim is to make useful tools accessible, simple and convenient,
           especially on mobile phones.
         </p>
-
         <p>
           MoneyTools is an independent informational website. It is not a
-          bank, financial institution, mutual fund company or government
-          website.
+          bank, financial institution, mutual fund company or government website.
         </p>
       </div>
     </section>
 
-    <!-- CONTACT -->
-
     <section id="contact" class="page">
       <div class="card">
         <h2>Contact MoneyTools</h2>
-
         <p>
           Have a suggestion, found a calculation issue, or want to report
           a problem? You can contact us through our GitHub repository.
         </p>
-
         <p>
           <a href="https://github.com/mushtaqp683-collab/Moneytools-/issues"
              target="_blank" rel="noopener noreferrer">
             Contact MoneyTools / Report an Issue
           </a>
         </p>
-
         <p class="small">
           Please do not share passwords, bank details, personal financial
           information or other sensitive data in public issue reports.
@@ -950,12 +839,9 @@
       </div>
     </section>
 
-    <!-- PRIVACY -->
-
     <section id="privacy" class="page">
       <div class="card">
         <h2>Privacy Policy</h2>
-
         <p><strong>Last updated: 20 December 2026</strong></p>
 
         <h3>1. Calculator information</h3>
@@ -965,7 +851,6 @@
           not intentionally send calculator input values to its own server
           or save them in a personal account.
         </p>
-
         <p>
           Information entered into the Invoice &amp; Quotation Maker,
           including business and customer details, is processed in your
@@ -984,13 +869,10 @@
           technical information and usage data according to Vercel's
           privacy practices.
         </p>
-
         <p>
           For more information, visit
           <a href="https://vercel.com/legal/privacy-policy"
-             target="_blank" rel="noopener noreferrer">
-            Vercel's Privacy Policy
-          </a>.
+             target="_blank" rel="noopener noreferrer">Vercel's Privacy Policy</a>.
         </p>
 
         <h3>3. Cookies and third-party services</h3>
@@ -1022,35 +904,27 @@
         <p>
           For privacy questions, please use our
           <a href="https://github.com/mushtaqp683-collab/Moneytools-/issues"
-             target="_blank" rel="noopener noreferrer">
-            GitHub contact page
-          </a>.
+             target="_blank" rel="noopener noreferrer">GitHub contact page</a>.
         </p>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-
   <footer>
     <p>© <span id="year"></span> MoneyTools. All rights reserved.</p>
     <p>Smart Tools. Simple Solutions.</p>
-
     <p>
       <a href="#" data-goto="about">About Us</a>
       <a href="#" data-goto="contact">Contact</a>
       <a href="#" data-goto="privacy">Privacy Policy</a>
       <a href="#" data-goto="guides">Financial Disclaimer</a>
     </p>
-
     <p>
       Calculations are estimates only. SIP returns are not guaranteed.
       Verify GST rates with official government sources.
     </p>
   </footer>
-
-  <!-- CALCULATOR AND NAVIGATION JAVASCRIPT -->
 
   <script>
     "use strict";
@@ -1085,8 +959,6 @@
       return Number.isFinite(value) && value > 0;
     }
 
-    /* PAGE NAVIGATION */
-
     function showPage(pageId) {
       document.querySelectorAll("section.page").forEach(section => {
         section.classList.toggle("active", section.id === pageId);
@@ -1099,10 +971,7 @@
         );
       });
 
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     document.querySelectorAll("nav button").forEach(button => {
@@ -1120,8 +989,6 @@
 
     $("year").textContent = new Date().getFullYear();
 
-    /* EMI CALCULATOR */
-
     function calculateEMI() {
       const principal = number($("emiP").value);
       const annualRate = number($("emiR").value);
@@ -1132,20 +999,14 @@
         !validNonNegative(annualRate) ||
         !validPositive(years)
       ) {
-        errorResult(
-          "emiResult",
-          "Enter a positive loan amount and tenure, and a non-negative interest rate."
-        );
+        errorResult("emiResult", "Enter a positive loan amount and tenure, and a non-negative interest rate.");
         return;
       }
 
       const months = years * 12;
 
       if (!Number.isFinite(months) || months > 12000) {
-        errorResult(
-          "emiResult",
-          "Please enter a valid loan tenure (up to 1,000 years)."
-        );
+        errorResult("emiResult", "Please enter a valid loan tenure (up to 1,000 years).");
         return;
       }
 
@@ -1163,10 +1024,7 @@
       const totalInterest = totalPayment - principal;
 
       if (![emi, totalPayment, totalInterest].every(Number.isFinite)) {
-        errorResult(
-          "emiResult",
-          "These values are too large to calculate. Please enter smaller values."
-        );
+        errorResult("emiResult", "These values are too large to calculate. Please enter smaller values.");
         return;
       }
 
@@ -1179,8 +1037,6 @@
       );
     }
 
-    /* SIP CALCULATOR */
-
     function calculateSIP() {
       const monthly = number($("sipM").value);
       const annualRate = number($("sipR").value);
@@ -1191,20 +1047,14 @@
         !validNonNegative(annualRate) ||
         !validPositive(years)
       ) {
-        errorResult(
-          "sipResult",
-          "Enter a positive monthly investment and period, and a non-negative expected return."
-        );
+        errorResult("sipResult", "Enter a positive monthly investment and period, and a non-negative expected return.");
         return;
       }
 
       const months = years * 12;
 
       if (!Number.isFinite(months) || months > 12000) {
-        errorResult(
-          "sipResult",
-          "Please enter a valid investment period (up to 1,000 years)."
-        );
+        errorResult("sipResult", "Please enter a valid investment period (up to 1,000 years).");
         return;
       }
 
@@ -1216,21 +1066,14 @@
         futureValue = invested;
       } else {
         const growth = Math.pow(1 + monthlyRate, months);
-
-        // Contributions assumed at the beginning of each month.
         futureValue =
           monthly * ((growth - 1) / monthlyRate) * (1 + monthlyRate);
       }
 
       const estimatedGain = futureValue - invested;
 
-      if (
-        ![invested, futureValue, estimatedGain].every(Number.isFinite)
-      ) {
-        errorResult(
-          "sipResult",
-          "These values are too large to calculate. Please enter smaller values."
-        );
+      if (![invested, futureValue, estimatedGain].every(Number.isFinite)) {
+        errorResult("sipResult", "These values are too large to calculate. Please enter smaller values.");
         return;
       }
 
@@ -1243,8 +1086,6 @@
       );
     }
 
-    /* GST CALCULATOR */
-
     function calculateGST() {
       const amount = number($("gstA").value);
       const rate = number($("gstR").value);
@@ -1255,10 +1096,7 @@
         !validNonNegative(rate) ||
         rate > 1000
       ) {
-        errorResult(
-          "gstResult",
-          "Enter a valid non-negative amount and GST rate (up to 1,000%)."
-        );
+        errorResult("gstResult", "Enter a valid non-negative amount and GST rate (up to 1,000%).");
         return;
       }
 
@@ -1285,8 +1123,6 @@
       );
     }
 
-    /* PERCENTAGE CALCULATOR */
-
     function calculatePercentage() {
       const mode = $("percentMode").value;
 
@@ -1294,14 +1130,8 @@
         const percentage = number($("pX").value);
         const amount = number($("pY").value);
 
-        if (
-          !Number.isFinite(percentage) ||
-          !Number.isFinite(amount)
-        ) {
-          errorResult(
-            "percentResult",
-            "Enter valid numbers in both fields."
-          );
+        if (!Number.isFinite(percentage) || !Number.isFinite(amount)) {
+          errorResult("percentResult", "Enter valid numbers in both fields.");
           return;
         }
 
@@ -1310,9 +1140,7 @@
         showResult(
           "percentResult",
           "<p><strong>Result:</strong> " +
-          result.toLocaleString("en-IN", {
-            maximumFractionDigits: 4
-          }) +
+          result.toLocaleString("en-IN", { maximumFractionDigits: 4 }) +
           "</p>" +
           '<p class="small">' + percentage + "% of " + amount + ".</p>"
         );
@@ -1323,14 +1151,8 @@
       const oldValue = number($("oldValue").value);
       const newValue = number($("newValue").value);
 
-      if (
-        !validPositive(oldValue) ||
-        !validNonNegative(newValue)
-      ) {
-        errorResult(
-          "percentResult",
-          "Enter an old value greater than zero and a valid new value."
-        );
+      if (!validPositive(oldValue) || !validNonNegative(newValue)) {
+        errorResult("percentResult", "Enter an old value greater than zero and a valid new value.");
         return;
       }
 
@@ -1344,46 +1166,29 @@
       showResult(
         "percentResult",
         "<p><strong>" + description + ":</strong> " +
-        Math.abs(change).toLocaleString("en-IN", {
-          maximumFractionDigits: 4
-        }) +
+        Math.abs(change).toLocaleString("en-IN", { maximumFractionDigits: 4 }) +
         "%</p>" +
-        '<p class="small">Change from ' +
-        oldValue + " to " + newValue + ".</p>"
+        '<p class="small">Change from ' + oldValue + " to " + newValue + ".</p>"
       );
     }
 
-    /* PERCENTAGE MODE SWITCH */
-
     $("percentMode").addEventListener("change", () => {
       const isOf = $("percentMode").value === "of";
-
-      $("percentOfFields").style.display =
-        isOf ? "block" : "none";
-
-      $("percentChangeFields").style.display =
-        isOf ? "none" : "block";
-
+      $("percentOfFields").style.display = isOf ? "block" : "none";
+      $("percentChangeFields").style.display = isOf ? "none" : "block";
       $("percentResult").style.display = "none";
     });
-
-    /* BUTTON EVENTS */
 
     $("emiBtn").addEventListener("click", calculateEMI);
     $("sipBtn").addEventListener("click", calculateSIP);
     $("gstBtn").addEventListener("click", calculateGST);
     $("percentBtn").addEventListener("click", calculatePercentage);
 
-    /* INITIAL CALCULATIONS */
-
     calculateEMI();
     calculateSIP();
     calculateGST();
     calculatePercentage();
-
   </script>
-
-  <!-- VERCEL WEB ANALYTICS -->
 
   <script>
     window.va = window.va || function () {
@@ -1392,9 +1197,6 @@
   </script>
 
   <script defer src="/_vercel/insights/script.js"></script>
-
-  <!-- PWA INSTALLATION -->
-
   <script src="/pwa-install.js" defer></script>
 
 </body>
