@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>EMI Calculator India – Calculate Monthly Loan EMI Online | MoneyTools</title>
-
 <meta name="description" content="Calculate your monthly loan EMI in India for home, car and personal loans. Estimate monthly payments, total interest and repayment with our free EMI calculator.">
-
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#102e50">
 <meta name="application-name" content="MoneyTools">
@@ -81,9 +79,10 @@ header {
   border-bottom: 4px solid var(--gold);
 }
 
-header h1 {
+header .brand-name {
   margin: 0;
   font-size: 30px;
+  font-weight: bold;
 }
 
 header p {
@@ -107,13 +106,17 @@ main {
   box-shadow: 0 5px 17px rgba(20,45,75,.05);
 }
 
-h2, h3 {
+h2, h3, .page-title {
   color: var(--navy);
   line-height: 1.35;
 }
 
-h2 {
+h2, .page-title {
   margin-top: 0;
+}
+
+.page-title {
+  font-size: 26px;
 }
 
 h3 {
@@ -243,8 +246,12 @@ footer a {
     padding: 17px;
   }
 
-  header h1 {
+  header .brand-name {
     font-size: 26px;
+  }
+
+  .page-title {
+    font-size: 23px;
   }
 }
 </style>
@@ -253,14 +260,14 @@ footer a {
 <body>
 
 <header>
-  <h1>MoneyTools</h1>
+  <div class="brand-name">MoneyTools</div>
   <p>Smart Tools. Simple Solutions.</p>
 </header>
 
 <main>
 
 <section class="card">
-  <h2>Free EMI Calculator for India</h2>
+  <h1 class="page-title">Free EMI Calculator for India</h1>
 
   <p>
     Calculate the estimated monthly EMI for your home loan,
