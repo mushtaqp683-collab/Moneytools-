@@ -1,4 +1,6 @@
-const CACHE_NAME = "moneytools-pwa-v1";
+"use strict";
+
+const CACHE_NAME = "moneytools-pwa-v2";
 
 const APP_FILES = [
   "/",
@@ -8,45 +10,52 @@ const APP_FILES = [
   "/moneytools-logo.svg"
 ];
 
-// Install and cache essential app files.
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(APP_FILES);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES))
   );
-
   self.skipWaiting();
 });
 
-// Remove older MoneyTools caches.
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames
+    caches.keys().then((names) =>
+      Promise.all(
+        names
           .filter((name) =>
             name.startsWith("moneytools-pwa-") &&
             name !== CACHE_NAME
           )
           .map((name) => caches.delete(name))
-      );
-    })
+      )
+    )
   );
-
   self.clients.claim();
 });
 
-// Load pages from the network first.
-// Use cached pages when the internet is unavailable.
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  if (
-    request.method !== "GET" ||
-    url.origin !== self.location.origin
-  ) {
+  if (request.method !== "GET" || url.origin !== self.location.origin) {
+    return;
+  }
+
+  // Always check the latest install script from the network.
+  if (url.pathname === "/pwa-install.js") {
+    event.respondWith(
+      fetch(request, { cache: "no-store" })
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) =>
+              cache.put(request, copy)
+            );
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
     return;
   }
 
@@ -56,22 +65,17 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
-
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(request, copy);
-            });
+            caches.open(CACHE_NAME).then((cache) =>
+              cache.put(request, copy)
+            );
           }
-
           return response;
         })
-        .catch(async () => {
-          return (
-            await caches.match(request) ||
-            await caches.match("/index.html")
-          );
-        })
+        .catch(async () =>
+          (await caches.match(request)) ||
+          (await caches.match("/index.html"))
+        )
     );
-
     return;
   }
 
@@ -82,12 +86,10 @@ self.addEventListener("fetch", (event) => {
       return fetch(request).then((response) => {
         if (response.ok) {
           const copy = response.clone();
-
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(request, copy);
-          });
+          caches.open(CACHE_NAME).then((cache) =>
+            cache.put(request, copy)
+          );
         }
-
         return response;
       });
     })
