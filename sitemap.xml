@@ -1,13 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://moneytools-five.vercel.app/</loc></url>
-  <url><loc>https://moneytools-five.vercel.app/emi-calculator.html</loc></url>
-  <url><loc>https://moneytools-five.vercel.app/sip-calculator.html</loc></url>
-  <url><loc>https://moneytools-five.vercel.app/gst-calculator.html</loc></url>
-  <url><loc>https://moneytools-five.vercel.app/percentage-calculator.html</loc></url>
-  <url><loc>https://moneytools-five.vercel.app/emi-calculation-guide.html</loc></url>
-  <url><loc>https://moneytools-five.vercel.app/sip-investment-guide.html</loc></url>
-  <url><loc>https://moneytools-five.vercel.app/gst-guide-india.html</loc></url>
-  <url><loc>https://moneytools-five.vercel.app/percentage-guide.html</loc></url>
-    <url><loc>https://moneytools-five.vercel.app/invoice-maker.html</loc></url>
+
+  <!-- Main website -->
+  <url>
+    <loc>https://moneytools-five.vercel.app/</loc>
+  </url>
+
+  <!-- Financial calculators -->
+  <url>
+    <loc>https://moneytools-five.vercel.app/emi-calculator.html</loc>
+  </url>
+  <url>
+    <loc>https://moneytools-five.vercel.app/sip-calculator.html</loc>
+  </url>
+  <url>
+    <loc>https://moneytools-five.vercel.app/gst-calculator.html</loc>
+  </url>
+  <url>
+    <loc>https://moneytools-five.vercel.app/percentage-calculator.html</loc>
+  </url>
+
+  <!-- Educational guides -->
+  <url>
+    <loc>https://moneytools-five.vercel.app/emi-calculation-guide.html</loc>
+  </url>
+  <url>
+    <loc>https://moneytools-five.vercel.app/sip-investment-guide.html</loc>
+  </url>
+  <url>
+    <loc>https://moneytools-five.vercel.app/gst-guide-india.html</loc>
+  </url>
+  <url>
+    <loc>https://moneytools-five.vercel.app/percentage-guide.html</loc>
+  </url>
+
+  <!-- Business tools -->
+  <url>
+    <loc>https://moneytools-five.vercel.app/business-tools.html</loc>
+  </url>
+  <url>
+    <loc>https://moneytools-five.vercel.app/invoice-maker.html</loc>
+  </url>
+
+  <!-- Business categories -->
+  <url>
+    <loc>https://moneytools-five.vercel.app/retail-tools.html</loc>
+  </url>
+  <url>
+    <loc>https://moneytools-five.vercel.app/medical-tools.html</loc>
+  </url>
+  <url>
+    <loc>https://moneytools-five.vercel.app/wholesale-tools.html</loc>
+  </url>
+  <url>
+    <loc>https://moneytools-five.vercel.app/industrial-tools.html</loc>
+  </url>
+  <url>
+    <loc>https://moneytools-five.vercel.app/service-tools.html</loc>
+  </url>
+  <url>
+    <loc>https://moneytools-five.vercel.app/other-business-tools.html</loc>
+  </url>
+
 </urlset>
