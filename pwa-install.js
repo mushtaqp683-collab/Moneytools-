@@ -3,10 +3,11 @@
 let deferredPrompt = null;
 
 const header = document.querySelector("header");
-const tagline = header?.querySelector("p");
+const logo = header?.querySelector(".site-logo");
 
-if (header && tagline) {
+if (header && logo && !document.getElementById("moneytools-install")) {
   const installButton = document.createElement("button");
+  installButton.id = "moneytools-install";
   installButton.type = "button";
   installButton.textContent = "↓ Download MoneyTools App";
 
@@ -29,11 +30,10 @@ if (header && tagline) {
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
   status.style.fontSize = "13px";
-  status.style.color = "#e1edfa";
   status.style.marginTop = "8px";
   status.hidden = true;
 
-  tagline.insertAdjacentElement("afterend", installButton);
+  logo.insertAdjacentElement("afterend", installButton);
   installButton.insertAdjacentElement("afterend", status);
 
   function showMessage(message) {
@@ -82,12 +82,11 @@ if (header && tagline) {
     }
 
     showMessage(
-      "To install: open your browser menu and choose Install app or Add to Home screen."
+      "To install MoneyTools, open your browser menu and choose Install app or Add to Home screen."
     );
   });
 }
 
-// Register the MoneyTools service worker.
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker
