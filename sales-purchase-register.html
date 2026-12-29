@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b50">
+<title>MoneyTools Sales & Purchase Register</title>
+<style>
+:root{--navy:#102b50;--gold:#d6a947;--bg:#f4f6fa;--text:#1d2939;--muted:#667085;--border:#dce2ea;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:#fff;padding:20px 16px}.header-inner,main{max-width:1150px;margin:auto}
+.brand{font-size:23px;font-weight:bold}.brand span{color:var(--gold)}header p{margin:7px 0 0;color:#dce5f1;font-size:13px}
+main{padding:18px 12px 35px}.notice{background:#fff8e8;border:1px solid #efd99d;padding:12px;border-radius:9px;font-size:13px;line-height:1.5;margin-bottom:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:15px}.stat{background:#fff;padding:13px;border:1px solid var(--border);border-radius:9px;min-width:0}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:19px;margin-top:7px;color:var(--navy);overflow-wrap:anywhere}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:8px}.tab{border:1px solid var(--border);background:#fff;color:var(--navy);padding:11px 13px;border-radius:8px;white-space:nowrap;font-weight:bold;cursor:pointer}.tab.active{background:var(--navy);color:#fff}
+.panel{display:none;background:#fff;border:1px solid var(--border);border-radius:11px;padding:15px}.panel.active{display:block}h2{font-size:19px;margin:0 0 12px;color:var(--navy)}h3{font-size:15px;color:var(--navy);margin:18px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{min-width:0;margin-bottom:10px}.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd3df;border-radius:7px;font-size:14px;background:#fff;color:var(--text)}textarea{min-height:65px;resize:vertical}
+.btn{border:0;background:var(--navy);color:#fff;padding:10px 14px;border-radius:7px;font-weight:bold;cursor:pointer}.btn.gold{background:var(--gold);color:#17253a}.btn.light{background:#edf1f6;color:var(--navy)}.btn.small{padding:7px 9px;font-size:12px;margin:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.search{margin:10px 0 13px}.table-wrap{overflow-x:auto;width:100%;border:1px solid var(--border);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}th,td{padding:10px 9px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}th{background:#f0f3f8;color:var(--navy)}tr:last-child td{border-bottom:0}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}.empty{padding:20px;color:var(--muted);text-align:center}.card{border:1px solid var(--border);background:#fafbfd;padding:12px;border-radius:8px;margin:10px 0}
+.line-card{border:1px solid var(--border);background:#fafbfd;padding:12px;border-radius:8px;margin-bottom:10px}.line-card .field{margin-bottom:5px}.status{margin-top:10px;font-size:13px;font-weight:bold;line-height:1.5}.success{color:var(--green)}.error{color:var(--red)}
+.total{font-size:18px;font-weight:bold;color:var(--navy);margin:12px 0}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#edf1f6;color:var(--navy);font-size:11px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:12px}.stat strong{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="brand">Money<span>Tools</span></div><p>Sales & Purchase Register · Connected Inventory · Smart Tools. Simple Solutions.</p></div></header>
+<main>
+<div class="notice"><strong>Connected inventory:</strong> Purchases recorded here add accepted quantities to the existing MoneyTools inventory. Sales reduce stock automatically. Records stay in this browser on this device and are not uploaded. Download inventory backups regularly.</div>
+<section class="stats">
+<div class="stat"><small>Total Sales</small><strong id="statSales">₹0.00</strong></div>
+<div class="stat"><small>Total Purchases</small><strong id="statPurchases">₹0.00</strong></div>
+<div class="stat"><small>Customer Due</small><strong id="statCustomerDue">₹0.00</strong></div>
+<div class="stat"><small>Supplier Due</small><strong id="statSupplierDue">₹0.00</strong></div>
+</section>
+<nav class="tabs">
+<button class="tab active" data-tab="salePanel">New Sale</button>
+<button class="tab" data-tab="purchasePanel">New Purchase</button>
+<button class="tab" data-tab="salesHistory">Sales History</button>
+<button class="tab" data-tab="purchaseHistory">Purchase History</button>
+<button class="tab" data-tab="reports">Reports</button>
+</nav>
+
+<section class="panel active" id="salePanel">
+<h2>Record a Sale</h2>
+<p class="muted">A saved sale deducts the sold quantity from inventory immediately. Stock cannot go below zero.</p>
+<form id="saleForm">
+<div class="grid">
+<div class="field"><label>Sale Date *</label><input id="saleDate" type="date" required></div>
+<div class="field"><label>Invoice / Sale Number *</label><input id="saleNumber" maxlength="50" required></div>
+<div class="field"><label>Customer Name</label><input id="customerName" maxlength="100" placeholder="Cash customer or customer name"></div>
+<div class="field"><label>Customer Phone</label><input id="customerPhone" maxlength="25" inputmode="tel"></div>
+<div class="field"><label>Payment Status *</label><select id="salePaymentStatus"><option value="PAID">Paid in full</option><option value="PARTIAL">Partially paid</option><option value="UNPAID">Unpaid</option></select></div>
+<div class="field"><label>Amount Received (₹) *</label><input id="salePaid" type="number" min="0" step="0.01" value="0" required></div>
+<div class="field full"><label>Remarks</label><textarea id="saleRemarks" maxlength="400"></textarea></div>
+</div>
+<h3>Items Sold</h3><div id="saleLines"></div>
+<button class="btn light" type="button" id="addSaleLine">+ Add Item</button>
+<div class="total" id="saleTotal">Sale total: ₹0.00</div>
+<div class="actions"><button class="btn gold" type="submit">Save Sale & Update Stock</button><button class="btn light" type="button" id="resetSale">Clear Form</button></div>
+<div class="status" id="saleMessage"></div>
+</form>
+</section>
+
+<section class="panel" id="purchasePanel">
+<h2>Record a Purchase</h2>
+<p class="muted">A saved purchase creates a Goods Receipt record in Inventory Management and adds accepted quantities to stock. Supplier and delivery-note references are checked to prevent duplicate receipts.</p>
+<form id="purchaseForm">
+<div class="grid">
+<div class="field"><label>Purchase Date *</label><input id="purchaseDate" type="date" required></div>
+<div class="field"><label>Our GRN Number *</label><input id="purchaseGRN" maxlength="40" required></div>
+<div class="field"><label>Supplier *</label><select id="purchaseSupplier" required><option value="">Select supplier</option></select></div>
+<div class="field"><label>Supplier Delivery Note Number *</label><input id="purchaseDelivery" maxlength="50" required></div>
+<div class="field"><label>Delivery Note Date *</label><input id="purchaseDeliveryDate" type="date" required></div>
+<div class="field"><label>Supplier Invoice Number</label><input id="purchaseInvoice" maxlength="50"></div>
+<div class="field"><label>Invoice Date</label><input id="purchaseInvoiceDate" type="date"></div>
+<div class="field"><label>Payment Status *</label><select id="purchasePaymentStatus"><option value="PAID">Paid in full</option><option value="PARTIAL">Partially paid</option><option value="UNPAID">Unpaid</option></select></div>
+<div class="field"><label>Amount Paid (₹) *</label><input id="purchasePaid" type="number" min="0" step="0.01" value="0" required></div>
+<div class="field"><label>Received By</label><input id="purchaseReceivedBy" maxlength="80"></div>
+<div class="field full"><label>Remarks</label><textarea id="purchaseRemarks" maxlength="400"></textarea></div>
+</div>
+<h3>Materials Purchased</h3><div id="purchaseLines"></div>
+<button class="btn light" type="button" id="addPurchaseLine">+ Add Material</button>
+<div class="total" id="purchaseTotal">Purchase total: ₹0.00</div>
+<div class="actions"><button class="btn gold" type="submit">Save Purchase & Add Stock</button><button class="btn light" type="button" id="resetPurchase">Clear Form</button></div>
+<div class="status" id="purchaseMessage"></div>
+</form>
+</section>
+
+<section class="panel" id="salesHistory">
+<h2>Sales History</h2><input class="search" id="salesSearch" placeholder="Search invoice, customer, phone or date">
+<div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Total</th><th>Received</th><th>Balance</th><th>Items</th></tr></thead><tbody id="salesRows"></tbody></table></div>
+<div id="saleDetails"></div>
+</section>
+<section class="panel" id="purchaseHistory">
+<h2>Purchase History</h2><p class="muted">This list includes purchases recorded here and Goods Receipts already present in Inventory Management.</p>
+<input class="search" id="purchasesSearch" placeholder="Search GRN, supplier, invoice or delivery note">
+<div class="table-wrap"><table><thead><tr><th>GRN</th><th>Date</th><th>Supplier</th><th>Invoice</th><th>Purchase Total</th><th>Paid</th><th>Balance</th><th>Items</th></tr></thead><tbody id="purchasesRows"></tbody></table></div>
+<div id="purchaseDetails"></div>
+</section>
+<section class="panel" id="reports">
+<h2>Sales & Purchase Summary</h2>
+<div class="grid">
+<div class="field"><label>From Date</label><input type="date" id="reportFrom"></div>
+<div class="field"><label>To Date</label><input type="date" id="reportTo"></div>
+</div>
+<div class="actions"><button class="btn" id="runReport" type="button">Generate Report</button><button class="btn light" id="exportCSV" type="button">Export Transactions CSV</button></div>
+<div id="reportOutput" class="card"></div>
+<p class="muted">This report summarizes recorded sales and purchases. It is not a profit report: expenses, taxes, discounts, returns and cost-of-goods accounting are not included.</p>
+</section>
+</main>
+<footer>MoneyTools · Sales & Purchase Register · Connected local inventory</footer>
+<script>
+(function(){
+"use strict";
+const KEY="moneytools_inventory_v2", $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const id=()=>"ID-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);
+const n=v=>Number(v||0), money=v=>"₹"+n(v).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=v=>n(v).toLocaleString("en-IN",{maximumFractionDigits:3});
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let db={version:2,products:[],suppliers:[],receipts:[],ledger:[],nextProductCode:1,sales:[]};
+function msg(el,t,kind){$(el).textContent=t;$(el).className="status "+(kind||"")}
+function load(){
+ try{const raw=localStorage.getItem(KEY);if(!raw)throw Error("No inventory database was found in this browser.");
+ const x=JSON.parse(raw);
+ if(!x||!Array.isArray(x.products)||!Array.isArray(x.suppliers)||!Array.isArray(x.receipts)||!Array.isArray(x.ledger))throw Error("The saved inventory data is not a supported MoneyTools inventory database.");
+ db=x;db.sales=Array.isArray(x.sales)?x.sales:[];db.nextProductCode=Number(x.nextProductCode)||1;
+ }catch(e){msg("saleMessage",e.message+" Open Inventory Management on this same browser/device and check that your inventory is available.","error");}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){alert("Could not save. Browser storage may be full. Download your inventory backup and free some space.");return false}}
+function prod(pid){return db.products.find(p=>p.id===pid)}
+function supp(sid){return db.suppliers.find(s=>s.id===sid)}
+function stock(pid){return db.ledger.filter(x=>x.productId===pid).reduce((a,x)=>a+n(x.quantity),0)}
+function nextGRN(){let k=db.receipts.length+1,c;do{c="GRN-"+String(k++).padStart(5,"0")}while(db.receipts.some(r=>String(r.grnNumber).toLowerCase()===c.toLowerCase()));return c}
+function nextSale(){let k=db.sales.length+1,c;do{c="SALE-"+String(k++).padStart(5,"0")}while(db.sales.some(s=>String(s.number).toLowerCase()===c.toLowerCase()));return c}
+function linesHTML(kind){
+ const list=db.products;
+ if(!list.length)return '<div class="card">No materials found. Register materials first in Inventory Management.</div>';
+ const wrap=$(kind==="sale"?"saleLines":"purchaseLines");
+ const div=document.createElement("div");div.className="line-card";
+ div.innerHTML=`<div class="grid">
+ <div class="field full"><label>Material *</label><select class="item-product" required><option value="">Select material</option>${list.map(p=>`<option value="${esc(p.id)}">${esc(p.code)} — ${esc(p.name)} (Stock: ${fmt(stock(p.id))} ${esc(p.unit)})</option>`).join("")}</select></div>
+ <div class="field"><label>Quantity *</label><input class="item-qty" type="number" min="0.001" step="0.001" required></div>
+ <div class="field"><label>${kind==="sale"?"Selling":"Purchase"} Rate (₹) *</label><input class="item-rate" type="number" min="0" step="0.01" value="0" required></div>
+ </div><button type="button" class="btn light small remove-line">Remove item</button>`;
+ wrap.appendChild(div);div.querySelectorAll("input,select").forEach(x=>x.addEventListener("input",()=>updateTotal(kind)));
+}
+function readLines(kind){
+ const wrap=$(kind==="sale"?"saleLines":"purchaseLines"),cards=[...wrap.querySelectorAll(".line-card")],out=[],seen=new Set();
+ if(!cards.length)throw Error("Add at least one material line.");
+ for(const c of cards){const pid=c.querySelector(".item-product").value,qty=n(c.querySelector(".item-qty").value),rate=n(c.querySelector(".item-rate").value);
+ if(!prod(pid)||!Number.isFinite(qty)||qty<=0||!Number.isFinite(rate)||rate<0)throw Error("Check material, quantity and rate on every line.");
+ if(seen.has(pid))throw Error("A material is repeated. Combine it into one line.");seen.add(pid);
+ out.push({productId:pid,quantity:qty,rate,amount:qty*rate});
+ }return out;
+}
+function total(lines){return lines.reduce((a,l)=>a+l.amount,0)}
+function updateTotal(kind){try{const l=readLines(kind),v=total(l);$(kind==="sale"?"saleTotal":"purchaseTotal").textContent=(kind==="sale"?"Sale":"Purchase")+" total: "+money(v)}catch(e){$(kind==="sale"?"saleTotal":"purchaseTotal").textContent=(kind==="sale"?"Sale":"Purchase")+" total: ₹0.00"}}
+function renderSupplierSelect(){const s=$("purchaseSupplier"),old=s.value;s.innerHTML='<option value="">Select supplier</option>'+db.suppliers.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");if(db.suppliers.some(x=>x.id===old))s.value=old}
+function dateInRange(d,from,to){return(!from||d>=from)&&(!to||d<=to)}
+function purchaseAmount(r){return n(r.totalAmount!==undefined?r.totalAmount:(r.lines||[]).reduce((a,l)=>a+n(l.accepted)*n(l.rate),0))}
+function purchasePaid(r){return n(r.amountPaid)}
+function allPurchaseRows(){return [...db.receipts].sort((a,b)=>String(b.grnDate).localeCompare(String(a.grnDate)))}
+function render(){
+ const sales=db.sales, purchases=db.receipts;
+ const st=sales.reduce((a,s)=>a+n(s.total),0),pt=purchases.reduce((a,r)=>a+purchaseAmount(r),0);
+ const cd=sales.reduce((a,s)=>a+Math.max(0,n(s.total)-n(s.paid)),0),sd=purchases.reduce((a,r)=>a+Math.max(0,purchaseAmount(r)-purchasePaid(r)),0);
+ $("statSales").textContent=money(st);$("statPurchases").textContent=money(pt);$("statCustomerDue").textContent=money(cd);$("statSupplierDue").textContent=money(sd);
+ renderSales();renderPurchases();renderSupplierSelect();
+}
+function renderSales(){
+ const q=$("salesSearch").value.toLowerCase().trim(),a=[...db.sales].reverse().filter(s=>[s.number,s.date,s.customer,s.phone].join(" ").toLowerCase().includes(q));
+ $("salesRows").innerHTML=a.length?a.map(s=>`<tr><td><strong>${esc(s.number)}</strong></td><td>${esc(s.date)}</td><td>${esc(s.customer||"Cash customer")}</td><td>${money(s.total)}</td><td>${money(s.paid)}</td><td>${money(Math.max(0,s.total-s.paid))}</td><td><button class="btn small light" data-sale-view="${esc(s.id)}">View</button></td></tr>`).join(""):'<tr><td colspan="7" class="empty">No sales recorded.</td></tr>';
+}
+function renderPurchases(){
+ const q=$("purchasesSearch").value.toLowerCase().trim(),a=allPurchaseRows().filter(r=>{const s=supp(r.supplierId)||r.supplierSnapshot||{};return[r.grnNumber,r.grnDate,r.deliveryNumber,r.invoiceNumber,s.name].join(" ").toLowerCase().includes(q)});
+ $("purchasesRows").innerHTML=a.length?a.map(r=>{const s=supp(r.supplierId)||r.supplierSnapshot||{},t=purchaseAmount(r),paid=purchasePaid(r);return `<tr><td><strong>${esc(r.grnNumber)}</strong></td><td>${esc(r.grnDate)}</td><td>${esc(s.name||"Unknown")}</td><td>${esc(r.invoiceNumber||"-")}</td><td>${money(t)}</td><td>${money(paid)}</td><td>${money(Math.max(0,t-paid))}</td><td><button class="btn small light" data-purchase-view="${esc(r.id)}">View</button></td></tr>`}).join(""):'<tr><td colspan="8" class="empty">No purchases recorded.</td></tr>';
+}
+function resetSale(){ $("saleForm").reset();$("saleDate").value=today();$("saleNumber").value=nextSale();$("salePaid").value="0";$("saleLines").innerHTML="";linesHTML("sale");updateTotal("sale");}
+function resetPurchase(){ $("purchaseForm").reset();$("purchaseDate").value=today();$("purchaseDeliveryDate").value=today();$("purchaseGRN").value=nextGRN();$("purchasePaid").value="0";$("purchaseLines").innerHTML="";linesHTML("purchase");updateTotal("purchase");}
+$("saleForm").addEventListener("submit",e=>{
+ e.preventDefault();try{
+ const ls=readLines("sale"),t=total(ls),paid=n($("salePaid").value),number=$("saleNumber").value.trim();
+ if(db.sales.some(s=>s.number.toLowerCase()===number.toLowerCase()))throw Error("This sale/invoice number already exists.");
+ if(!Number.isFinite(paid)||paid<0||paid>t)throw Error("Amount received must be between zero and the sale total.");
+ if(ls.some(l=>stock(l.productId)+1e-9<l.quantity)){const bad=ls.find(l=>stock(l.productId)+1e-9<l.quantity),p=prod(bad.productId);throw Error("Insufficient stock for "+p.name+". Available: "+fmt(stock(p.id))+" "+p.unit+".")}
+ const sale={id:id(),number,date:$("saleDate").value,customer:$("customerName").value.trim(),phone:$("customerPhone").value.trim(),paid,total:t,remarks:$("saleRemarks").value.trim(),lines:ls.map(l=>({...l})),createdAt:new Date().toISOString()};
+ db.sales.push(sale);ls.forEach(l=>db.ledger.push({id:id(),productId:l.productId,type:"SALE",quantity:-l.quantity,unitCost:l.rate,costSource:"sale_record",date:sale.date,reference:number,createdAt:new Date().toISOString()}));
+ if(!save()){db.sales.pop();db.ledger=db.ledger.filter(x=>x.reference!==number||x.type!=="SALE");return}
+ msg("saleMessage","Sale saved. Stock has been reduced for all items.","success");resetSale();render();
+ }catch(err){msg("saleMessage",err.message,"error")}
+});
+$("purchaseForm").addEventListener("submit",e=>{
+ e.preventDefault();try{
+ if(!db.products.length||!db.suppliers.length)throw Error("Register at least one material and one supplier in Inventory Management first.");
+ const ls=readLines("purchase"),t=total(ls),paid=n($("purchasePaid").value),grn=$("purchaseGRN").value.trim(),delivery=$("purchaseDelivery").value.trim(),sid=$("purchaseSupplier").value;
+ if(!sid)throw Error("Select a supplier.");
+ if(db.receipts.some(r=>String(r.grnNumber).toLowerCase()===grn.toLowerCase()))throw Error("This GRN number already exists.");
+ if(db.receipts.some(r=>r.supplierId===sid&&String(r.deliveryNumber).toLowerCase()===delivery.toLowerCase()))throw Error("This supplier delivery note has already been recorded.");
+ if(!Number.isFinite(paid)||paid<0||paid>t)throw Error("Amount paid must be between zero and the purchase total.");
+ const s=supp(sid),date=$("purchaseDate").value;
+ const receipt={id:id(),grnNumber:grn,grnDate:date,supplierId:sid,supplierSnapshot:{name:s.name,phone:s.phone,email:s.email,gst:s.gst,address:s.address},deliveryNumber:delivery,deliveryDate:$("purchaseDeliveryDate").value,invoiceNumber:$("purchaseInvoice").value.trim(),invoiceDate:$("purchaseInvoiceDate").value,receivedBy:$("purchaseReceivedBy").value.trim(),checkedBy:"",remarks:$("purchaseRemarks").value.trim(),lines:ls.map(l=>({productId:l.productId,received:l.quantity,rejected:0,accepted:l.quantity,rate:l.rate,remarks:""})),totalAmount:t,amountPaid:paid,paymentStatus:paid>=t?"PAID":paid>0?"PARTIAL":"UNPAID",createdAt:new Date().toISOString()};
+ db.receipts.push(receipt);ls.forEach(l=>db.ledger.push({id:id(),productId:l.productId,type:"GRN",quantity:l.quantity,unitCost:l.rate,costSource:"saved_grn_line",date,reference:grn,deliveryNumber:delivery,supplierId:sid,createdAt:new Date().toISOString()}));
+ if(!save()){db.receipts.pop();db.ledger=db.ledger.filter(x=>x.reference!==grn||x.type!=="GRN");return}
+ msg("purchaseMessage","Purchase saved as "+grn+". Stock has been increased and the GRN is available in Inventory Management.","success");resetPurchase();render();
+ }catch(err){msg("purchaseMessage",err.message,"error")}
+});
+$("saleLines").addEventListener("click",e=>{if(e.target.classList.contains("remove-line")){e.target.closest(".line-card").remove();updateTotal("sale")}});
+$("purchaseLines").addEventListener("click",e=>{if(e.target.classList.contains("remove-line")){e.target.closest(".line-card").remove();updateTotal("purchase")}});
+$("addSaleLine").addEventListener("click",()=>linesHTML("sale"));$("addPurchaseLine").addEventListener("click",()=>linesHTML("purchase"));
+$("resetSale").addEventListener("click",resetSale);$("resetPurchase").addEventListener("click",resetPurchase);
+$("saleLines").addEventListener("input",()=>updateTotal("sale"));$("purchaseLines").addEventListener("input",()=>updateTotal("purchase"));
+$("salesSearch").addEventListener("input",renderSales);$("purchasesSearch").addEventListener("input",renderPurchases);
+$("salesRows").addEventListener("click",e=>{const b=e.target.closest("[data-sale-view]");if(!b)return;const s=db.sales.find(x=>x.id===b.dataset.saleView);if(!s)return;
+ $("saleDetails").innerHTML=`<hr><h3>Sale ${esc(s.number)}</h3><p class="muted">Date: ${esc(s.date)} · Customer: ${esc(s.customer||"Cash customer")} · Phone: ${esc(s.phone||"-")}</p><div class="table-wrap"><table><thead><tr><th>Material</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${s.lines.map(l=>`<tr><td>${esc(prod(l.productId)?.name||"Unknown material")}</td><td>${fmt(l.quantity)}</td><td>${money(l.rate)}</td><td>${money(l.amount)}</td></tr>`).join("")}</tbody></table></div><p><strong>Total ${money(s.total)} · Received ${money(s.paid)} · Due ${money(s.total-s.paid)}</strong></p><button class="btn light" id="closeSaleDetails">Close</button>`;
+ $("closeSaleDetails").onclick=()=>$("saleDetails").innerHTML="";
+});
+$("purchasesRows").addEventListener("click",e=>{const b=e.target.closest("[data-purchase-view]");if(!b)return;const r=db.receipts.find(x=>x.id===b.dataset.purchaseView);if(!r)return;const s=supp(r.supplierId)||r.supplierSnapshot||{};
+ $("purchaseDetails").innerHTML=`<hr><h3>Purchase ${esc(r.grnNumber)}</h3><p class="muted">Date: ${esc(r.grnDate)} · Supplier: ${esc(s.name||"Unknown")} · Delivery note: ${esc(r.deliveryNumber||"-")} · Invoice: ${esc(r.invoiceNumber||"-")}</p><div class="table-wrap"><table><thead><tr><th>Material</th><th>Qty accepted</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${(r.lines||[]).map(l=>`<tr><td>${esc(prod(l.productId)?.name||"Unknown material")}</td><td>${fmt(l.accepted)}</td><td>${money(l.rate)}</td><td>${money(l.accepted*l.rate)}</td></tr>`).join("")}</tbody></table></div><p><strong>Total ${money(purchaseAmount(r))} · Paid ${money(purchasePaid(r))} · Due ${money(Math.max(0,purchaseAmount(r)-purchasePaid(r)))}</strong></p><button class="btn light" id="closePurchaseDetails">Close</button>`;
+ $("closePurchaseDetails").onclick=()=>$("purchaseDetails").innerHTML="";
+});
+function report(){
+ const from=$("reportFrom").value,to=$("reportTo").value;
+ if(from&&to&&from>to){$("reportOutput").textContent="From date must be earlier than or equal to To date.";return}
+ const ss=db.sales.filter(s=>dateInRange(s.date,from,to)),pp=db.receipts.filter(r=>dateInRange(r.grnDate,from,to));
+ const st=ss.reduce((a,s)=>a+n(s.total),0),sp=ss.reduce((a,s)=>a+n(s.paid),0),pt=pp.reduce((a,r)=>a+purchaseAmount(r),0),pa=pp.reduce((a,r)=>a+purchasePaid(r),0);
+ $("reportOutput").innerHTML=`<strong>Period: ${esc(from||"All dates")} to ${esc(to||"All dates")}</strong><hr>Sales transactions: ${ss.length}<br>Sales total: <strong>${money(st)}</strong><br>Customer payments received: ${money(sp)}<br>Customer outstanding: <strong>${money(st-sp)}</strong><hr>Purchase transactions: ${pp.length}<br>Purchase total: <strong>${money(pt)}</strong><br>Supplier payments made: ${money(pa)}<br>Supplier outstanding: <strong>${money(pt-pa)}</strong>`;
+}
+$("runReport").addEventListener("click",report);
+$("exportCSV").addEventListener("click",()=>{
+ const rows=[["Type","Reference","Date","Party","Total","Paid","Balance"]];
+ db.sales.forEach(s=>rows.push(["SALE",s.number,s.date,s.customer||"Cash customer",s.total,s.paid,s.total-s.paid]));
+ db.receipts.forEach(r=>rows.push(["PURCHASE",r.grnNumber,r.grnDate,(supp(r.supplierId)||r.supplierSnapshot||{}).name||"Unknown",purchaseAmount(r),purchasePaid(r),Math.max(0,purchaseAmount(r)-purchasePaid(r))]));
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="moneytools-sales-purchase-report-"+today()+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")}));
+load();
+$("saleDate").value=today();$("purchaseDate").value=today();$("purchaseDeliveryDate").value=today();$("saleNumber").value=nextSale();$("purchaseGRN").value=nextGRN();
+if(db.products.length){linesHTML("sale");linesHTML("purchase")}
+render();report();
+})();
+</script>
+</body>
+</html>
