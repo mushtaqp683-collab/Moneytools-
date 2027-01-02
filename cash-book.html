@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102e50">
+<title>Cash Book | MoneyTools</title>
+<meta name="description" content="Track business cash and bank receipts, payments and balances with MoneyTools Cash Book.">
+<style>
+:root{--navy:#102e50;--gold:#e6b84c;--teal:#159e9a;--bg:#f3f6fa;--text:#253449;--muted:#68778b;--border:#dce4ed;--green:#16834b;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:white;padding:19px 15px;border-bottom:4px solid var(--gold)}
+.header-inner,main{max-width:1150px;margin:auto}
+.brand{font-size:25px;font-weight:800}.brand span{color:var(--gold)}
+.tagline{font-size:13px;color:#d9e5f1;margin-top:5px}
+main{padding:18px 12px 35px}
+.notice{background:#fff8e6;border:1px solid #f0d58d;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.55;margin-bottom:15px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:15px}
+.card{background:white;border:1px solid var(--border);border-radius:10px;padding:14px;min-width:0}
+.card small{display:block;color:var(--muted);font-size:12px}
+.card strong{display:block;font-size:20px;color:var(--navy);margin-top:7px;overflow-wrap:anywhere}
+.card.cash strong{color:var(--green)}.card.bank strong{color:var(--teal)}
+.panel{background:white;border:1px solid var(--border);border-radius:11px;padding:15px;margin-bottom:14px}
+h2{font-size:19px;color:var(--navy);margin:0 0 12px}
+h3{font-size:15px;color:var(--navy);margin:17px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{min-width:0;margin-bottom:9px}.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd3df;border-radius:7px;font-size:14px;background:white;color:var(--text)}
+textarea{min-height:65px}
+.btn{border:0;background:var(--navy);color:white;padding:10px 14px;border-radius:7px;font-weight:bold;cursor:pointer}
+.btn.gold{background:var(--gold);color:#17253a}.btn.light{background:#edf1f6;color:var(--navy)}
+.btn.small{padding:8px 10px;font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.muted{font-size:12px;color:var(--muted);line-height:1.55}
+.table-wrap{overflow-x:auto;width:100%;border:1px solid var(--border);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:850px;font-size:12px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:#f0f3f8;color:var(--navy)}
+tr:last-child td{border-bottom:0}
+.status{font-size:13px;margin-top:10px;line-height:1.5}
+.good{color:var(--green)}.bad{color:var(--red)}
+.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#edf1f6;font-size:11px;color:var(--navy)}
+.in{color:var(--green);font-weight:bold}.out{color:var(--red);font-weight:bold}
+.empty{text-align:center;color:var(--muted);padding:20px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:750px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:12px}.card strong{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="header-inner">
+  <div class="brand">Money<span>Tools</span></div>
+  <div class="tagline">Cash Book · Connected Business Records · Smart Tools. Simple Solutions.</div>
+ </div>
+</header>
+
+<main>
+ <div class="notice">
+  <strong>Connected Cash Book:</strong> Reads your existing sales, purchase and expense records from the MoneyTools local database. Manual Cash Book entries are saved in that same database. Your records remain in this browser and are not uploaded.
+  <br><strong>Important:</strong> Set your opening date and opening balances carefully before relying on the calculated balances. Do not enter the same transaction again manually if it is already recorded in another MoneyTools register.
+ </div>
+
+ <section class="cards">
+  <div class="card cash"><small>Cash Balance</small><strong id="cashBalance">₹0.00</strong></div>
+  <div class="card bank"><small>Bank Balance</small><strong id="bankBalance">₹0.00</strong></div>
+  <div class="card"><small>Unallocated Receipts</small><strong id="unallocatedIn">₹0.00</strong></div>
+  <div class="card"><small>Unallocated Payments</small><strong id="unallocatedOut">₹0.00</strong></div>
+ </section>
+
+ <section class="panel">
+  <h2>Opening Balances</h2>
+  <p class="muted">Enter the actual cash and bank balances as they stood at the beginning of your chosen opening date. Transactions before that date are not added again to these balances.</p>
+  <div class="grid">
+   <div class="field"><label>Opening Date *</label><input type="date" id="openingDate"></div>
+   <div class="field"><label>Opening Cash Balance (₹)</label><input type="number" id="openingCash" min="0" step="0.01"></div>
+   <div class="field"><label>Opening Bank Balance (₹)</label><input type="number" id="openingBank" min="0" step="0.01"></div>
+  </div>
+  <button class="btn" id="saveOpening" type="button">Save Opening Balances</button>
+  <div id="openingMessage" class="status"></div>
+ </section>
+
+ <section class="panel">
+  <h2>Record Manual Cash / Bank Transaction</h2>
+  <p class="muted">Use this for transactions not already recorded in Sales, Purchases or Expenses. Examples: owner capital introduced, cash withdrawal, other income or other business payments. Do not use this form to duplicate an existing register entry.</p>
+  <form id="entryForm">
+   <div class="grid">
+    <div class="field"><label>Transaction Date *</label><input type="date" id="entryDate" required></div>
+    <div class="field"><label>Transaction Type *</label>
+     <select id="entryType" required>
+      <option value="IN">Money In</option>
+      <option value="OUT">Money Out</option>
+     </select>
+    </div>
+    <div class="field"><label>Account *</label>
+     <select id="entryAccount" required>
+      <option value="CASH">Cash</option>
+      <option value="BANK">Bank</option>
+     </select>
+    </div>
+    <div class="field"><label>Amount (₹) *</label><input type="number" id="entryAmount" min="0.01" step="0.01" required></div>
+    <div class="field"><label>Category *</label>
+     <select id="entryCategory" required>
+      <option value="Other Income">Other Income</option>
+      <option value="Owner Capital">Owner Capital</option>
+      <option value="Cash Deposit">Cash Deposit</option>
+      <option value="Cash Withdrawal">Cash Withdrawal</option>
+      <option value="Other Payment">Other Payment</option>
+      <option value="Other Receipt">Other Receipt</option>
+     </select>
+    </div>
+    <div class="field"><label>Reference Number</label><input id="entryReference" maxlength="80" placeholder="Optional reference"></div>
+    <div class="field full"><label>Description *</label><textarea id="entryDescription" maxlength="300" required placeholder="Enter transaction details"></textarea></div>
+   </div>
+   <div class="actions">
+    <button class="btn gold" type="submit">Save Transaction</button>
+    <button class="btn light" type="reset">Clear Form</button>
+   </div>
+   <div id="entryMessage" class="status"></div>
+  </form>
+ </section>
+
+ <section class="panel">
+  <h2>Cash Book Transactions</h2>
+  <p class="muted">Imported transactions are read from your existing registers. Unallocated items are shown for reconciliation but are not included in cash or bank balances.</p>
+  <div class="grid">
+   <div class="field"><label>From Date</label><input type="date" id="filterFrom"></div>
+   <div class="field"><label>To Date</label><input type="date" id="filterTo"></div>
+   <div class="field"><label>Account</label>
+    <select id="filterAccount">
+     <option value="ALL">All Accounts</option>
+     <option value="CASH">Cash</option>
+     <option value="BANK">Bank</option>
+     <option value="UNALLOCATED">Unallocated</option>
+    </select>
+   </div>
+   <div class="field"><label>Search</label><input id="searchText" placeholder="Search reference, description or category"></div>
+  </div>
+  <div class="actions">
+   <button class="btn" id="exportCSV" type="button">Download CSV</button>
+   <button class="btn light" id="printBook" type="button">Print Cash Book</button>
+  </div>
+  <div class="table-wrap" style="margin-top:12px">
+   <table>
+    <thead><tr>
+     <th>Date</th><th>Type</th><th>Account</th><th>Category / Source</th><th>Description</th><th>Reference</th><th>Money In</th><th>Money Out</th>
+    </tr></thead>
+    <tbody id="transactionRows"></tbody>
+   </table>
+  </div>
+  <div id="transactionCount" class="muted" style="margin-top:9px"></div>
+ </section>
+
+ <section class="panel">
+  <h2>Reconciliation Information</h2>
+  <div id="reconciliation" class="muted">Loading...</div>
+ </section>
+</main>
+
+<footer>MoneyTools · Cash Book · Local browser database</footer>
+
+<script>
+(function(){
+"use strict";
+
+const KEY="moneytools_inventory_v2";
+const $=id=>document.getElementById(id);
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const money=v=>"₹"+num(v).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>{
+ const d=new Date();
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+};
+const makeId=()=>"CB-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||""));
+let db=null;
+let imported=[];
+let manual=[];
+
+function message(id,text,ok){
+ $(id).textContent=text;
+ $(id).className="status "+(ok?"good":"bad");
+}
+
+function loadDB(){
+ const raw=localStorage.getItem(KEY);
+ if(!raw)throw new Error("MoneyTools inventory database was not found in this browser. Open Inventory Management first and check your records.");
+ const x=JSON.parse(raw);
+ if(!x||x.version!==2||!Array.isArray(x.products)||!Array.isArray(x.suppliers)||!Array.isArray(x.receipts)||!Array.isArray(x.ledger)){
+  throw new Error("The saved MoneyTools database could not be validated. No data has been changed.");
+ }
+ db=x;
+ if(!Array.isArray(db.sales))db.sales=[];
+ if(!Array.isArray(db.expenses))db.expenses=[];
+ if(!Array.isArray(db.cashBookEntries))db.cashBookEntries=[];
+ if(!db.cashBookSettings||typeof db.cashBookSettings!=="object")db.cashBookSettings={};
+ manual=db.cashBookEntries;
+}
+
+function saveCashBook(){
+ // Re-read the latest database and update only Cash Book properties.
+ // All other MoneyTools data is retained.
+ const raw=localStorage.getItem(KEY);
+ if(!raw)throw new Error("MoneyTools database is missing. Nothing was saved.");
+ const latest=JSON.parse(raw);
+ if(!latest||latest.version!==2||!Array.isArray(latest.products)||!Array.isArray(latest.suppliers)||!Array.isArray(latest.receipts)||!Array.isArray(latest.ledger)){
+  throw new Error("Database validation failed. Nothing was saved.");
+ }
+ latest.cashBookSettings={
+  openingDate:$("openingDate").value,
+  openingCash:num($("openingCash").value),
+  openingBank:num($("openingBank").value)
+ };
+ latest.cashBookEntries=manual;
+ localStorage.setItem(KEY,JSON.stringify(latest));
+ db=latest;
+}
+
+function accountFromMethod(method){
+ const m=String(method||"").toLowerCase();
+ if(m.includes("cash"))return "CASH";
+ if(m.includes("bank")||m.includes("upi")||m.includes("cheque")||m.includes("card"))return "BANK";
+ return "UNALLOCATED";
+}
+
+function accountFromPaidFrom(value){
+ const s=String(value||"").toLowerCase();
+ if(!s.trim())return "UNALLOCATED";
+ if(s.includes("cash"))return "CASH";
+ if(s.includes("bank")||s.includes("upi")||s.includes("account"))return "BANK";
+ return "UNALLOCATED";
+}
+
+function addImported(list,item){
+ if(num(item.amount)<=0)return;
+ list.push({
+  id:item.id,
+  date:validDate(item.date)?item.date:"",
+  type:item.type,
+  account:item.account||"UNALLOCATED",
+  category:item.category||"Imported",
+  description:item.description||"",
+  reference:item.reference||"",
+  amount:num(item.amount),
+  source:item.source||"Imported",
+  imported:true,
+  note:item.note||""
+ });
+}
+
+function collectTransactions(){
+ const list=[];
+ let salesUnallocated=0;
+ let purchaseUnallocated=0;
+ let expenseUnallocated=0;
+ let purchaseMismatch=0;
+ let expenseMismatch=0;
+
+ // Sales: the current Sales Register stores only aggregate amount paid.
+ // It does not store individual payment dates or payment methods.
+ // Therefore, do not use sale date as payment date.
+ db.sales.forEach(s=>{
+  const paid=num(s.paid);
+  if(paid>0){
+   salesUnallocated+=paid;
+   addImported(list,{
+    id:"SALE-"+(s.id||s.number||makeId()),
+    date:"",
+    type:"IN",
+    account:"UNALLOCATED",
+    category:"Sales receipt — date/method not recorded",
+    description:"Amount received against sale "+(s.number||""),
+    reference:s.number||"",
+    amount:paid,
+    source:"Sales Register",
+    note:"Payment date and payment method are not stored separately in the current Sales Register."
+   });
+  }
+ });
+
+ // Purchases: use paymentHistory only, not the aggregate paid amount
+ // as a second transaction.
+ db.receipts.forEach(r=>{
+  const history=Array.isArray(r.paymentHistory)?r.paymentHistory:[];
+  let historyTotal=0;
+  history.forEach((p,i)=>{
+   const amount=num(p.amount);
+   historyTotal+=amount;
+   addImported(list,{
+    id:"PUR-"+(r.id||r.grnNumber)+"-"+(p.id||i),
+    date:p.date,
+    type:"OUT",
+    account:accountFromMethod(p.method),
+    category:"Supplier payment",
+    description:"Payment to "+((r.supplierSnapshot||{}).name||"Supplier")+" · "+(r.grnNumber||""),
+    reference:p.reference||r.invoiceNumber||r.grnNumber||"",
+    amount,
+    source:"Purchase Register",
+    note:p.method||"Payment method not recorded"
+   });
+   if(accountFromMethod(p.method)==="UNALLOCATED")purchaseUnallocated+=amount;
+  });
+  const aggregate=num(r.amountPaid);
+  const difference=aggregate-historyTotal;
+  if(difference>0.01){
+   purchaseMismatch+=difference;
+   purchaseUnallocated+=difference;
+   addImported(list,{
+    id:"PUR-UNALLOCATED-"+(r.id||r.grnNumber),
+    date:"",
+    type:"OUT",
+    account:"UNALLOCATED",
+    category:"Purchase payment — history difference",
+    description:"Paid amount not matched to payment history · "+(r.grnNumber||""),
+    reference:r.grnNumber||"",
+    amount:difference,
+    source:"Purchase Register",
+    note:"No payment date or method is available for this difference."
+   });
+  }
+ });
+
+ // Expenses: use paymentHistory only.
+ db.expenses.forEach(e=>{
+  const history=Array.isArray(e.paymentHistory)?e.paymentHistory:[];
+  let historyTotal=0;
+  history.forEach((p,i)=>{
+   const amount=num(p.amount);
+   historyTotal+=amount;
+   const account=accountFromPaidFrom(p.paidFrom);
+   addImported(list,{
+    id:"EXP-"+(e.id||e.expenseNumber)+"-"+(p.id||i),
+    date:p.date,
+    type:"OUT",
+    account,
+    category:"Business expense · "+(e.category||"Expense"),
+    description:(e.description||"Expense")+" · "+(e.payee||""),
+    reference:p.reference||e.expenseNumber||"",
+    amount,
+    source:"Expense Register",
+    note:p.paidFrom||"Payment account not identified"
+   });
+   if(account==="UNALLOCATED")expenseUnallocated+=amount;
+  });
+  const aggregate=num(e.paidAmount);
+  const difference=aggregate-historyTotal;
+  if(difference>0.01){
+   expenseMismatch+=difference;
+   expenseUnallocated+=difference;
+   addImported(list,{
+    id:"EXP-UNALLOCATED-"+(e.id||e.expenseNumber),
+    date:"",
+    type:"OUT",
+    account:"UNALLOCATED",
+    category:"Expense payment — history difference",
+    description:"Paid amount not matched to payment history · "+(e.expenseNumber||""),
+    reference:e.expenseNumber||"",
+    amount:difference,
+    source:"Expense Register",
+    note:"No payment date or account is available for this difference."
+   });
+  }
+ });
+
+ // Manual Cash Book entries.
+ manual.forEach(e=>{
+  addImported(list,{
+   id:e.id,
+   date:e.date,
+   type:e.type,
+   account:e.account,
+   category:e.category,
+   description:e.description,
+   reference:e.reference,
+   amount:e.amount,
+   source:"Cash Book"
+  });
+ });
+
+ imported=list;
+ return {salesUnallocated,purchaseUnallocated,expenseUnallocated,purchaseMismatch,expenseMismatch};
+}
+
+function openingSettings(){
+ const s=db.cashBookSettings||{};
+ $("openingDate").value=validDate(s.openingDate)?s.openingDate:today();
+ $("openingCash").value=num(s.openingCash).toFixed(2);
+ $("openingBank").value=num(s.openingBank).toFixed(2);
+}
+
+function saveOpening(){
+ const date=$("openingDate").value;
+ const cash=num($("openingCash").value);
+ const bank=num($("openingBank").value);
+ if(!validDate(date)||cash<0||bank<0){
+  message("openingMessage","Enter a valid opening date and non-negative opening balances.",false);
+  return;
+ }
+ try{
+  saveCashBook();
+  message("openingMessage","Opening date and balances saved.",true);
+  render();
+ }catch(e){message("openingMessage",e.message,false)}
+}
+
+function saveManual(e){
+ e.preventDefault();
+ const date=$("entryDate").value;
+ const type=$("entryType").value;
+ const account=$("entryAccount").value;
+ const amount=num($("entryAmount").value);
+ const category=$("entryCategory").value;
+ const description=$("entryDescription").value.trim();
+ if(!validDate(date)||!["IN","OUT"].includes(type)||!["CASH","BANK"].includes(account)||amount<=0||!category||!description){
+  message("entryMessage","Please check all required fields and enter a valid amount.",false);
+  return;
+ }
+ if(date<$("openingDate").value){
+  message("entryMessage","This transaction is earlier than the opening date. Change the opening date or enter the correct opening balance first.",false);
+  return;
+ }
+ const entry={
+  id:makeId(),date,type,account,amount,category,description,
+  reference:$("entryReference").value.trim(),
+  createdAt:new Date().toISOString()
+ };
+ manual.push(entry);
+ try{
+  saveCashBook();
+  $("entryForm").reset();
+  $("entryDate").value=today();
+  message("entryMessage","Transaction saved successfully.",true);
+  render();
+ }catch(err){
+  manual=manual.filter(x=>x.id!==entry.id);
+  message("entryMessage",err.message,false);
+ }
+}
+
+function openingDate(){
+ return $("openingDate").value||today();
+}
+
+function filteredRows(){
+ const from=$("filterFrom").value,to=$("filterTo").value;
+ const account=$("filterAccount").value;
+ const q=$("searchText").value.trim().toLowerCase();
+ return imported.filter(x=>{
+  if(!x.date)return account==="ALL"||account==="UNALLOCATED";
+  if(from&&x.date<from)return false;
+  if(to&&x.date>to)return false;
+  if(account!=="ALL"&&x.account!==account)return false;
+  const hay=[x.date,x.type,x.account,x.category,x.description,x.reference,x.source,x.note].join(" ").toLowerCase();
+  return !q||hay.includes(q);
+ }).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(a.id).localeCompare(String(b.id)));
+}
+
+function render(){
+ const reconciliation=collectTransactions();
+ const start=openingDate();
+ const cashOpen=num($("openingCash").value);
+ const bankOpen=num($("openingBank").value);
+ let cash=cashOpen,bank=bankOpen;
+ let unallocatedIn=0,unallocatedOut=0;
+ let cashIn=0,cashOut=0,bankIn=0,bankOut=0;
+ let oldUndated=0;
+
+ imported.forEach(x=>{
+  if(x.account==="UNALLOCATED"){
+   if(x.type==="IN")unallocatedIn+=x.amount;
+   else unallocatedOut+=x.amount;
+   return;
+  }
+  if(!x.date||x.date<start){oldUndated+=1;return}
+  if(x.account==="CASH"){
+   if(x.type==="IN"){cash+=x.amount;cashIn+=x.amount}
+   else{cash-=x.amount;cashOut+=x.amount}
+  }
+  if(x.account==="BANK"){
+   if(x.type==="IN"){bank+=x.amount;bankIn+=x.amount}
+   else{bank-=x.amount;bankOut+=x.amount}
+  }
+ });
+
+ $("cashBalance").textContent=money(cash);
+ $("bankBalance").textContent=money(bank);
+ $("unallocatedIn").textContent=money(unallocatedIn);
+ $("unallocatedOut").textContent=money(unallocatedOut);
+
+ const rows=filteredRows();
+ $("transactionRows").innerHTML=rows.length?rows.map(x=>`
+  <tr>
+   <td>${esc(x.date||"Not recorded")}</td>
+   <td><span class="pill">${x.type==="IN"?"Money In":"Money Out"}</span></td>
+   <td>${esc(x.account)}</td>
+   <td>${esc(x.category)}<br><span class="muted">${esc(x.source||"")}</span></td>
+   <td>${esc(x.description)}${x.note?'<br><span class="muted">'+esc(x.note)+'</span>':""}</td>
+   <td>${esc(x.reference||"-")}</td>
+   <td class="in">${x.type==="IN"?money(x.amount):"-"}</td>
+   <td class="out">${x.type==="OUT"?money(x.amount):"-"}</td>
+  </tr>`).join(""):'<tr><td colspan="8" class="empty">No transactions match these filters.</td></tr>';
+ $("transactionCount").textContent=rows.length+" transaction(s) displayed. Unallocated transactions are not included in cash or bank balances.";
+
+ $("reconciliation").innerHTML=`
+  <p><strong>Opening date:</strong> ${esc(start)}</p>
+  <p><strong>Cash movement from opening date:</strong> Receipts ${money(cashIn)} · Payments ${money(cashOut)}</p>
+  <p><strong>Bank movement from opening date:</strong> Receipts ${money(bankIn)} · Payments ${money(bankOut)}</p>
+  <p><strong>Sales receipts awaiting payment details:</strong> ${money(reconciliation.salesUnallocated)}</p>
+  <p><strong>Purchase payments with unknown account:</strong> ${money(reconciliation.purchaseUnallocated)}</p>
+  <p><strong>Expense payments with unknown account:</strong> ${money(reconciliation.expenseUnallocated)}</p>
+  <p><strong>Purchase payment-history difference:</strong> ${money(reconciliation.purchaseMismatch)}</p>
+  <p><strong>Expense payment-history difference:</strong> ${money(reconciliation.expenseMismatch)}</p>
+  <p><strong>Imported dated/undated items before opening date:</strong> ${oldUndated}</p>
+  <p>Unallocated amounts are displayed for checking but are excluded from cash and bank balances. Sales receipts cannot be assigned to a payment date or account until the Sales Register records individual payment details. Payment-history differences should be checked against the original registers.</p>
+  <p><strong>Current balances:</strong> Cash ${money(cash)} · Bank ${money(bank)}</p>
+ `;
+}
+
+function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
+function exportCSV(){
+ const rows=filteredRows();
+ const data=[["Date","Type","Account","Category","Description","Reference","Money In","Money Out","Source"]];
+ rows.forEach(x=>data.push([x.date||"",x.type,x.account,x.category,x.description,x.reference,x.type==="IN"?x.amount:"",x.type==="OUT"?x.amount:"",x.source]));
+ const csv="\uFEFF"+data.map(r=>r.map(csvCell).join(",")).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="MoneyTools-Cash-Book.csv";a.click();
+ URL.revokeObjectURL(url);
+}
+
+$("saveOpening").addEventListener("click",saveOpening);
+$("entryForm").addEventListener("submit",saveManual);
+$("exportCSV").addEventListener("click",exportCSV);
+$("printBook").addEventListener("click",()=>window.print());
+["filterFrom","filterTo","filterAccount","searchText"].forEach(id=>{
+ $(id).addEventListener("input",render);
+});
+$("openingDate").addEventListener("change",render);
+$("openingCash").addEventListener("input",render);
+$("openingBank").addEventListener("input",render);
+
+try{
+ loadDB();
+ openingSettings();
+ $("entryDate").value=today();
+ render();
+}catch(e){
+ document.querySelector("main").innerHTML='<div class="notice"><strong>Cash Book could not connect.</strong><br>'+esc(e.message)+'<br><br>Do not clear browser data or restore an old backup. Check that your existing MoneyTools Inventory Management records open correctly in this same browser.</div>';
+}
+
+})();
+</script>
+</body>
+</html>
