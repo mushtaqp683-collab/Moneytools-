@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102e50">
+<title>Expense Register | MoneyTools</title>
+<meta name="description" content="Record, manage and review daily business expenses with MoneyTools Expense Register.">
+<style>
+:root{
+  --navy:#102e50;
+  --gold:#e6b84c;
+  --teal:#159e9a;
+  --purple:#7560bd;
+  --bg:#f3f6fa;
+  --text:#253449;
+  --muted:#68778b;
+  --border:#dce4ed;
+  --white:#fff;
+  --red:#c0392b;
+  --green:#16834b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:19px 15px;
+  border-bottom:4px solid var(--gold);
+}
+.header-inner{max-width:1100px;margin:auto}
+.brand{font-size:25px;font-weight:800;letter-spacing:.2px}
+.tagline{color:#d9e5f1;font-size:13px;margin-top:4px}
+.page{max-width:1100px;margin:18px auto;padding:0 12px 35px}
+.topline{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;margin-bottom:14px
+}
+h1{font-size:23px;margin:0;color:var(--navy)}
+.sub{font-size:13px;color:var(--muted);margin-top:5px}
+.notice{
+  background:#fff8e6;border:1px solid #f0d58d;
+  border-radius:10px;padding:12px 14px;
+  font-size:13px;line-height:1.55;margin-bottom:16px
+}
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-bottom:17px
+}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:12px;padding:15px;box-shadow:0 2px 7px #102e500a
+}
+.card-label{font-size:12px;color:var(--muted);margin-bottom:8px}
+.card-value{font-size:22px;font-weight:800;color:var(--navy);overflow-wrap:anywhere}
+.card:nth-child(2) .card-value{color:var(--green)}
+.card:nth-child(3) .card-value{color:var(--red)}
+.panel{
+  background:white;border:1px solid var(--border);
+  border-radius:12px;padding:16px;margin-bottom:16px;
+  box-shadow:0 2px 7px #102e5008
+}
+.panel h2{font-size:18px;color:var(--navy);margin:0 0 14px}
+.form-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
+}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#40536a}
+input,select,textarea{
+  width:100%;padding:11px 10px;border:1px solid #cbd6e2;
+  border-radius:8px;background:white;color:var(--text);
+  font-size:14px;min-height:42px
+}
+textarea{min-height:75px;resize:vertical}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid #159e9a44;border-color:var(--teal)
+}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{
+  border:0;border-radius:8px;padding:11px 15px;
+  font-size:13px;font-weight:700;cursor:pointer
+}
+.primary{background:var(--navy);color:white}
+.secondary{background:#e9eef5;color:var(--navy)}
+.teal{background:var(--teal);color:white}
+.danger{background:#fcebea;color:var(--red)}
+.gold{background:var(--gold);color:#34270b}
+button:disabled{opacity:.5;cursor:not-allowed}
+.small{padding:7px 10px;font-size:12px}
+.hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4}
+.status{
+  display:inline-block;padding:4px 8px;border-radius:20px;
+  font-size:11px;font-weight:700;white-space:nowrap
+}
+.paid{background:#e4f5eb;color:#167443}
+.partial{background:#fff2d4;color:#8b5b00}
+.unpaid{background:#fde9e7;color:#a42e25}
+.table-wrap{overflow-x:auto;width:100%}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}
+th,td{padding:11px 9px;text-align:left;border-bottom:1px solid #e8edf2;vertical-align:top}
+th{background:#f2f5f9;color:#42546a;font-size:12px}
+td.amount{text-align:right;white-space:nowrap;font-weight:700}
+td .row-actions{display:flex;gap:5px;flex-wrap:wrap}
+.filters{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;margin-bottom:12px
+}
+.filters .field{min-width:0}
+.empty{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+.summary-line{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:9px 0;border-bottom:1px solid #edf0f4;font-size:13px
+}
+.summary-line:last-child{border-bottom:0}
+.summary-line strong{text-align:right}
+.category-bar{
+  height:8px;background:#e8edf2;border-radius:20px;overflow:hidden;margin-top:5px
+}
+.category-fill{height:100%;background:var(--teal);border-radius:20px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+.hidden{display:none!important}
+#message{
+  display:none;padding:11px 13px;border-radius:8px;
+  margin-bottom:12px;font-size:13px;line-height:1.4
+}
+#message.good{display:block;background:#e7f6ed;color:#176c3c}
+#message.bad{display:block;background:#fdebea;color:#a42e25}
+@media(max-width:650px){
+  .cards{grid-template-columns:1fr}
+  .card{padding:12px}
+  .card-value{font-size:21px}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page{margin-top:13px}
+  .panel{padding:13px}
+}
+@media(max-width:380px){
+  .filters{grid-template-columns:1fr}
+}
+@media print{
+  header,.notice,.topline .no-print,#expenseFormPanel,.filters,
+  .row-actions,.actions,footer{display:none!important}
+  body{background:white}
+  .page{max-width:none;margin:0;padding:0}
+  .panel,.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  table{min-width:0;font-size:10px}
+  th,td{padding:6px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">MoneyTools</div>
+    <div class="tagline">Smart Tools. Simple Solutions.</div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="topline">
+    <div>
+      <h1>Expense Register</h1>
+      <div class="sub">Daily business expenses · Payments · Reports</div>
+    </div>
+    <div class="no-print">
+      <button class="secondary" onclick="goBack()">← Back</button>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Connected MoneyTools records:</strong>
+    Expenses are saved in this browser on this device, in the existing
+    MoneyTools business database. They are not uploaded to a server.
+    Download your Inventory Management backup regularly to protect all records.
+    Avoid clearing browser data or site storage.
+  </div>
+
+  <div id="message" role="status"></div>
+
+  <section class="cards">
+    <div class="card">
+      <div class="card-label">Total Expenses</div>
+      <div class="card-value" id="totalExpenses">₹0.00</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Amount Paid</div>
+      <div class="card-value" id="totalPaid">₹0.00</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Outstanding Expenses</div>
+      <div class="card-value" id="totalOutstanding">₹0.00</div>
+    </div>
+  </section>
+
+  <section class="panel" id="expenseFormPanel">
+    <h2 id="formTitle">+ Record New Expense</h2>
+    <form id="expenseForm">
+      <input type="hidden" id="editId">
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="expenseDate">Expense Date *</label>
+          <input type="date" id="expenseDate" required>
+        </div>
+
+        <div class="field">
+          <label for="expenseNumber">Expense Number</label>
+          <input type="text" id="expenseNumber" readonly>
+          <div class="hint">Automatically generated when saved.</div>
+        </div>
+
+        <div class="field">
+          <label for="category">Expense Category *</label>
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option>Rent</option>
+            <option>Salary & Wages</option>
+            <option>Electricity</option>
+            <option>Water</option>
+            <option>Telephone & Internet</option>
+            <option>Transport & Delivery</option>
+            <option>Fuel</option>
+            <option>Repairs & Maintenance</option>
+            <option>Office Supplies</option>
+            <option>Packaging</option>
+            <option>Marketing & Advertising</option>
+            <option>Travel</option>
+            <option>Bank Charges</option>
+            <option>Professional Fees</option>
+            <option>Government Fees & Taxes</option>
+            <option>Insurance</option>
+            <option>Cleaning & Housekeeping</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="payee">Vendor / Payee</label>
+          <input type="text" id="payee" placeholder="Person or company name">
+        </div>
+
+        <div class="field full">
+          <label for="description">Expense Description *</label>
+          <input type="text" id="description" required maxlength="180"
+                 placeholder="Enter details of the expense">
+        </div>
+
+        <div class="field">
+          <label for="amount">Total Expense Amount (₹) *</label>
+          <input type="number" id="amount" min="0.01" step="0.01"
+                 required placeholder="0.00">
+        </div>
+
+        <div class="field">
+          <label for="paidNow">Amount Paid Now (₹)</label>
+          <input type="number" id="paidNow" min="0" step="0.01"
+                 value="0" placeholder="0.00">
+          <div class="hint" id="paidHint">Enter the amount paid at the time of recording.</div>
+        </div>
+
+        <div class="field">
+          <label for="paymentDate">Payment Date</label>
+          <input type="date" id="paymentDate">
+        </div>
+
+        <div class="field">
+          <label for="paymentMethod">Payment Method</label>
+          <select id="paymentMethod">
+            <option value="">Select method</option>
+            <option>Cash</option>
+            <option>Bank Transfer</option>
+            <option>UPI</option>
+            <option>Cheque</option>
+            <option>Card</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="paidFrom">Paid From</label>
+          <input type="text" id="paidFrom" placeholder="Cash box / Bank name / Account">
+        </div>
+
+        <div class="field">
+          <label for="reference">Payment Reference</label>
+          <input type="text" id="reference" placeholder="Transaction or cheque number">
+        </div>
+
+        <div class="field full">
+          <label for="notes">Notes</label>
+          <textarea id="notes" placeholder="Additional information (optional)"></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary" id="saveButton">Save Expense</button>
+        <button type="button" class="secondary" onclick="resetForm()">Clear Form</button>
+      </div>
+      <div class="hint" id="editHint"></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Expense History</h2>
+    <div class="filters">
+      <div class="field">
+        <label for="filterFrom">From Date</label>
+        <input type="date" id="filterFrom">
+      </div>
+      <div class="field">
+        <label for="filterTo">To Date</label>
+        <input type="date" id="filterTo">
+      </div>
+      <div class="field">
+        <label for="filterCategory">Category</label>
+        <select id="filterCategory">
+          <option value="">All Categories</option>
+          <option>Rent</option>
+          <option>Salary & Wages</option>
+          <option>Electricity</option>
+          <option>Water</option>
+          <option>Telephone & Internet</option>
+          <option>Transport & Delivery</option>
+          <option>Fuel</option>
+          <option>Repairs & Maintenance</option>
+          <option>Office Supplies</option>
+          <option>Packaging</option>
+          <option>Marketing & Advertising</option>
+          <option>Travel</option>
+          <option>Bank Charges</option>
+          <option>Professional Fees</option>
+          <option>Government Fees & Taxes</option>
+          <option>Insurance</option>
+          <option>Cleaning & Housekeeping</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="searchText">Search</label>
+        <input type="search" id="searchText" placeholder="Number, payee, details...">
+      </div>
+    </div>
+
+    <div class="actions no-print" style="margin-top:0;margin-bottom:12px">
+      <button class="secondary small" onclick="clearFilters()">Clear Filters</button>
+      <button class="teal small" onclick="exportCSV()">Export CSV</button>
+      <button class="secondary small" onclick="window.print()">Print Report</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Expense No.</th>
+            <th>Category / Description</th>
+            <th>Payee</th>
+            <th>Total (₹)</th>
+            <th>Paid (₹)</th>
+            <th>Due (₹)</th>
+            <th>Status</th>
+            <th class="no-print">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="expenseRows"></tbody>
+      </table>
+      <div id="emptyMessage" class="empty">No expenses recorded yet.</div>
+    </div>
+    <div id="filteredTotals" class="hint" style="margin-top:12px"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Expense Category Summary</h2>
+    <div id="categorySummary">
+      <div class="empty">No expense data available.</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Important Information</h2>
+    <div class="summary-line">
+      <span>Storage</span><strong>Local browser storage</strong>
+    </div>
+    <div class="summary-line">
+      <span>Connected database</span><strong>MoneyTools business database</strong>
+    </div>
+    <div class="summary-line">
+      <span>Backup</span><strong>Use Inventory Management backup</strong>
+    </div>
+    <div class="hint" style="margin-top:10px">
+      Editing an expense does not erase its payment history or change the amount
+      already paid. Additional payments will be handled by the future
+      MoneyTools Payment & Receipt Register.
+    </div>
+  </section>
+</main>
+
+<footer>
+  MoneyTools · Smart Tools. Simple Solutions.
+</footer>
+
+<script>
+"use strict";
+
+/* -------------------------------------------------------
+   MONEYTOOLS SHARED DATABASE
+   Keep the existing database and all its other records.
+------------------------------------------------------- */
+const DB_KEY = "moneytools_inventory_v2";
+
+let db = null;
+let databaseReady = false;
+
+function createEmptyDatabase(){
+  return {
+    version:2,
+    products:[],
+    suppliers:[],
+    receipts:[],
+    ledger:[],
+    nextProductCode:1,
+    sales:[],
+    expenses:[]
+  };
+}
+
+function loadDatabase(){
+  try{
+    const raw = localStorage.getItem(DB_KEY);
+
+    if(raw){
+      const parsed = JSON.parse(raw);
+
+      if(!parsed || typeof parsed !== "object" ||
+         !Array.isArray(parsed.products) ||
+         !Array.isArray(parsed.suppliers) ||
+         !Array.isArray(parsed.receipts) ||
+         !Array.isArray(parsed.ledger)){
+        throw new Error("The existing MoneyTools database has an unexpected format. No records were changed.");
+      }
+
+      db = parsed;
+    }else{
+      db = createEmptyDatabase();
+    }
+
+    if(!Array.isArray(db.expenses)) db.expenses = [];
+    databaseReady = true;
+    return true;
+
+  }catch(error){
+    databaseReady = false;
+    showMessage(error.message || "Unable to read MoneyTools records.",false);
+    document.getElementById("saveButton").disabled = true;
+    return false;
+  }
+}
+
+/* Re-read the latest database before saving.
+   Only the expenses array is updated. */
+function saveExpenses(){
+  if(!databaseReady) throw new Error("Database is not ready.");
+
+  const raw = localStorage.getItem(DB_KEY);
+  let latest;
+
+  if(raw){
+    latest = JSON.parse(raw);
+
+    if(!latest || !Array.isArray(latest.products) ||
+       !Array.isArray(latest.suppliers) ||
+       !Array.isArray(latest.receipts) ||
+       !Array.isArray(latest.ledger)){
+      throw new Error("Database validation failed. Nothing was saved.");
+    }
+  }else{
+    latest = createEmptyDatabase();
+  }
+
+  latest.expenses = db.expenses;
+  if(!Array.isArray(latest.sales)) latest.sales = [];
+  if(!latest.version) latest.version = 2;
+
+  localStorage.setItem(DB_KEY,JSON.stringify(latest));
+  db = latest;
+}
+
+/* -------------------------------------------------------
+   GENERAL HELPERS
+------------------------------------------------------- */
+const $ = id => document.getElementById(id);
+
+function money(value){
+  return "₹" + (Number(value)||0).toLocaleString("en-IN",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+}
+
+function number(value){
+  const n = Number(value);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function today(){
+  const d = new Date();
+  const local = new Date(d.getTime()-d.getTimezoneOffset()*60000);
+  return local.toISOString().slice(0,10);
+}
+
+function safeText(value){
+  return String(value ?? "").replace(/[&<>"']/g,char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function showMessage(message,success=true){
+  const box = $("message");
+  box.textContent = message;
+  box.className = success ? "good" : "bad";
+  box.style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+  clearTimeout(showMessage.timer);
+  showMessage.timer = setTimeout(()=>{
+    box.style.display="none";
+  },5000);
+}
+
+function getPaid(expense){
+  return Math.max(0,number(expense.paidAmount));
+}
+
+function getDue(expense){
+  return Math.max(0,number(expense.amount)-getPaid(expense));
+}
+
+function getStatus(expense){
+  const total = number(expense.amount);
+  const paid = getPaid(expense);
+  if(paid <= 0) return "Unpaid";
+  if(paid >= total) return "Paid";
+  return "Partially Paid";
+}
+
+function nextExpenseNumber(){
+  let highest = 0;
+  db.expenses.forEach(item=>{
+    const match = String(item.expenseNumber||"").match(/^EXP-(\d+)$/i);
+    if(match) highest = Math.max(highest,Number(match[1]));
+  });
+  return "EXP-" + String(highest+1).padStart(5,"0");
+}
+
+function makeId(){
+  return "exp-" + Date.now().toString(36) + "-" +
+    Math.random().toString(36).slice(2,9);
+}
+
+function findExpense(id){
+  return db.expenses.find(item=>item.id===id);
+}
+
+/* -------------------------------------------------------
+   FORM MANAGEMENT
+------------------------------------------------------- */
+function resetForm(){
+  $("expenseForm").reset();
+  $("editId").value="";
+  $("expenseDate").value=today();
+  $("expenseNumber").value=nextExpenseNumber();
+  $("paidNow").value="0";
+  $("paymentDate").value=today();
+  $("paidNow").disabled=false;
+  $("paymentMethod").disabled=false;
+  $("paidFrom").disabled=false;
+  $("reference").disabled=false;
+  $("paidHint").textContent="Enter the amount paid at the time of recording.";
+  $("editHint").textContent="";
+  $("formTitle").textContent="+ Record New Expense";
+  $("saveButton").textContent="Save Expense";
+}
+
+function editExpense(id){
+  const item = findExpense(id);
+  if(!item) return;
+
+  $("editId").value=item.id;
+  $("expenseDate").value=item.date || today();
+  $("expenseNumber").value=item.expenseNumber || "";
+  $("category").value=item.category || "";
+  $("payee").value=item.payee || "";
+  $("description").value=item.description || "";
+  $("amount").value=number(item.amount).toFixed(2);
+  $("paidNow").value=getPaid(item).toFixed(2);
+  $("paymentDate").value=item.paymentDate || "";
+  $("paymentMethod").value=item.paymentMethod || "";
+  $("paidFrom").value=item.paidFrom || "";
+  $("reference").value=item.reference || "";
+  $("notes").value=item.notes || "";
+
+  /* Existing payment amount and payment details are locked.
+     Editing the expense cannot rewrite past payments. */
+  $("paidNow").disabled=true;
+  $("paymentDate").disabled=true;
+  $("paymentMethod").disabled=true;
+  $("paidFrom").disabled=true;
+  $("reference").disabled=true;
+
+  $("paidHint").textContent="Existing payment is protected. Use the future Payment & Receipt Register to record further payments.";
+  $("editHint").textContent="You are editing an existing expense. Its payment records will be preserved.";
+  $("formTitle").textContent="Edit Expense " + item.expenseNumber;
+  $("saveButton").textContent="Update Expense";
+
+  $("expenseFormPanel").scrollIntoView({behavior:"smooth"});
+}
+
+/* -------------------------------------------------------
+   SAVE NEW OR UPDATED EXPENSE
+------------------------------------------------------- */
+$("expenseForm").addEventListener("submit",function(event){
+  event.preventDefault();
+
+  if(!databaseReady){
+    showMessage("Database is not ready. No record was saved.",false);
+    return;
+  }
+
+  const id = $("editId").value;
+  const oldItem = id ? findExpense(id) : null;
+
+  if(id && !oldItem){
+    showMessage("This expense could not be found. Please refresh the page.",false);
+    return;
+  }
+
+  const date = $("expenseDate").value;
+  const category = $("category").value;
+  const description = $("description").value.trim();
+  const amount = number($("amount").value);
+
+  if(!date || !category || !description){
+    showMessage("Please complete all required fields.",false);
+    return;
+  }
+
+  if(!Number.isFinite(amount) || amount<=0){
+    showMessage("Enter a valid expense amount greater than zero.",false);
+    return;
+  }
+
+  let paidAmount;
+  let paymentHistory;
+
+  if(oldItem){
+    paidAmount = getPaid(oldItem);
+    paymentHistory = Array.isArray(oldItem.paymentHistory)
+      ? oldItem.paymentHistory : [];
+
+    if(amount + 0.000001 < paidAmount){
+      showMessage("The expense amount cannot be lower than the amount already paid.",false);
+      return;
+    }
+  }else{
+    paidAmount = number($("paidNow").value);
+
+    if(paidAmount<0 || paidAmount>amount){
+      showMessage("Amount paid must be between zero and the total expense amount.",false);
+      return;
+    }
+
+    paymentHistory = [];
+
+    if(paidAmount>0){
+      const method = $("paymentMethod").value;
+      if(!method){
+        showMessage("Select a payment method when an amount has been paid.",false);
+        return;
+      }
+
+      paymentHistory.push({
+        id:makeId(),
+        date:$("paymentDate").value || date,
+        amount:paidAmount,
+        method:method,
+        paidFrom:$("paidFrom").value.trim(),
+        reference:$("reference").value.trim(),
+        notes:"Initial payment recorded with expense."
+      });
+    }
+  }
+
+  const record = {
+    ...(oldItem || {}),
+    id:oldItem ? oldItem.id : makeId(),
+    expenseNumber:oldItem ? oldItem.expenseNumber : nextExpenseNumber(),
+    date:date,
+    category:category,
+    payee:$("payee").value.trim(),
+    description:description,
+    amount:amount,
+    paidAmount:paidAmount,
+    paymentHistory:paymentHistory,
+    paymentDate:oldItem ? oldItem.paymentDate : (paidAmount>0 ? ($("paymentDate").value || date) : ""),
+    paymentMethod:oldItem ? oldItem.paymentMethod : (paidAmount>0 ? $("paymentMethod").value : ""),
+    paidFrom:oldItem ? oldItem.paidFrom : (paidAmount>0 ? $("paidFrom").value.trim() : ""),
+    reference:oldItem ? oldItem.reference : (paidAmount>0 ? $("reference").value.trim() : ""),
+    notes:$("notes").value.trim(),
+    updatedAt:new Date().toISOString()
+  };
+
+  try{
+    if(oldItem){
+      const index=db.expenses.findIndex(item=>item.id===id);
+      db.expenses[index]=record;
+    }else{
+      record.createdAt=new Date().toISOString();
+      db.expenses.push(record);
+    }
+
+    saveExpenses();
+    showMessage(oldItem ? "Expense updated successfully." : "Expense saved successfully.");
+    resetForm();
+    renderAll();
+
+  }catch(error){
+    showMessage("Save failed: "+error.message,false);
+  }
+});
+
+/* -------------------------------------------------------
+   FILTERS AND HISTORY
+------------------------------------------------------- */
+function getFilteredExpenses(){
+  const from=$("filterFrom").value;
+  const to=$("filterTo").value;
+  const category=$("filterCategory").value;
+  const search=$("searchText").value.trim().toLowerCase();
+
+  return db.expenses.filter(item=>{
+    if(from && item.date<from) return false;
+    if(to && item.date>to) return false;
+    if(category && item.category!==category) return false;
+
+    if(search){
+      const haystack=[
+        item.expenseNumber,item.category,item.description,
+        item.payee,item.notes,item.reference
+      ].join(" ").toLowerCase();
+
+      if(!haystack.includes(search)) return false;
+    }
+    return true;
+  }).sort((a,b)=>{
+    const dateCompare=String(b.date||"").localeCompare(String(a.date||""));
+    if(dateCompare!==0) return dateCompare;
+    return String(b.createdAt||"").localeCompare(String(a.createdAt||""));
+  });
+}
+
+function renderHistory(){
+  const rows=$("expenseRows");
+  const items=getFilteredExpenses();
+  rows.innerHTML="";
+
+  let total=0,paid=0,due=0;
+
+  items.forEach(item=>{
+    const amount=number(item.amount);
+    const paidValue=getPaid(item);
+    const dueValue=getDue(item);
+    total+=amount;
+    paid+=paidValue;
+    due+=dueValue;
+
+    const status=getStatus(item);
+    const statusClass=status==="Paid" ? "paid" :
+      status==="Unpaid" ? "unpaid" : "partial";
+
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td>${safeText(item.date||"—")}</td>
+      <td><strong>${safeText(item.expenseNumber||"—")}</strong></td>
+      <td>${safeText(item.category||"—")}<br>
+        <span style="color:#68778b">${safeText(item.description||"")}</span></td>
+      <td>${safeText(item.payee||"—")}</td>
+      <td class="amount">${money(amount)}</td>
+      <td class="amount">${money(paidValue)}</td>
+      <td class="amount">${money(dueValue)}</td>
+      <td><span class="status ${statusClass}">${status}</span></td>
+      <td class="no-print">
+        <div class="row-actions">
+          <button class="secondary small" data-edit="${safeText(item.id)}">Edit</button>
+          <button class="danger small" data-delete="${safeText(item.id)}">Delete</button>
+        </div>
+      </td>`;
+    rows.appendChild(tr);
+  });
+
+  $("emptyMessage").style.display=items.length ? "none" : "block";
+  $("filteredTotals").textContent=
+    `Showing ${items.length} record(s) · Total ${money(total)} · Paid ${money(paid)} · Outstanding ${money(due)}`;
+}
+
+$("expenseRows").addEventListener("click",function(event){
+  const editButton=event.target.closest("[data-edit]");
+  const deleteButton=event.target.closest("[data-delete]");
+
+  if(editButton) editExpense(editButton.dataset.edit);
+  if(deleteButton) deleteExpense(deleteButton.dataset.delete);
+});
+
+function deleteExpense(id){
+  const item=findExpense(id);
+  if(!item) return;
+
+  if(Array.isArray(item.paymentHistory) && item.paymentHistory.length>0){
+    const confirmText=
+      "This expense has payment history. Deleting it will remove the expense and its linked payment history from this browser. Continue?";
+    if(!confirm(confirmText)) return;
+  }else{
+    if(!confirm("Delete this expense record? This cannot be undone.")) return;
+  }
+
+  try{
+    db.expenses=db.expenses.filter(record=>record.id!==id);
+    saveExpenses();
+    if($("editId").value===id) resetForm();
+    showMessage("Expense deleted.");
+    renderAll();
+  }catch(error){
+    showMessage("Could not delete expense: "+error.message,false);
+  }
+}
+
+function clearFilters(){
+  $("filterFrom").value="";
+  $("filterTo").value="";
+  $("filterCategory").value="";
+  $("searchText").value="";
+  renderAll();
+}
+
+/* -------------------------------------------------------
+   DASHBOARD AND CATEGORY SUMMARY
+------------------------------------------------------- */
+function renderDashboard(){
+  const total=db.expenses.reduce((sum,item)=>sum+number(item.amount),0);
+  const paid=db.expenses.reduce((sum,item)=>sum+getPaid(item),0);
+  const due=db.expenses.reduce((sum,item)=>sum+getDue(item),0);
+
+  $("totalExpenses").textContent=money(total);
+  $("totalPaid").textContent=money(paid);
+  $("totalOutstanding").textContent=money(due);
+}
+
+function renderCategorySummary(){
+  const container=$("categorySummary");
+  const totals={};
+
+  db.expenses.forEach(item=>{
+    const category=item.category||"Other";
+    totals[category]=(totals[category]||0)+number(item.amount);
+  });
+
+  const entries=Object.entries(totals).sort((a,b)=>b[1]-a[1]);
+  const grandTotal=entries.reduce((sum,item)=>sum+item[1],0);
+
+  if(!entries.length){
+    container.innerHTML='<div class="empty">No expense data available.</div>';
+    return;
+  }
+
+  container.innerHTML=entries.map(([category,amount])=>{
+    const percent=grandTotal ? (amount/grandTotal)*100 : 0;
+    return `
+      <div class="summary-line">
+        <span>${safeText(category)}</span>
+        <strong>${money(amount)}</strong>
+      </div>
+      <div class="category-bar">
+        <div class="category-fill" style="width:${percent.toFixed(2)}%"></div>
+      </div>`;
+  }).join("")+
+  `<div class="summary-line" style="margin-top:10px">
+    <strong>Total</strong><strong>${money(grandTotal)}</strong>
+  </div>`;
+}
+
+function renderAll(){
+  renderDashboard();
+  renderHistory();
+  renderCategorySummary();
+}
+
+/* -------------------------------------------------------
+   CSV EXPORT
+------------------------------------------------------- */
+function csvCell(value){
+  const text=String(value ?? "");
+  return '"' + text.replace(/"/g,'""') + '"';
+}
+
+function exportCSV(){
+  const items=getFilteredExpenses();
+
+  if(!items.length){
+    showMessage("There are no expense records to export.",false);
+    return;
+  }
+
+  const headings=[
+    "Expense Date","Expense Number","Category","Description",
+    "Vendor / Payee","Total Amount","Amount Paid","Outstanding",
+    "Status","Payment Date","Payment Method","Paid From",
+    "Payment Reference","Notes"
+  ];
+
+  const lines=[headings.map(csvCell).join(",")];
+
+  items.forEach(item=>{
+    lines.push([
+      item.date,item.expenseNumber,item.category,item.description,
+      item.payee,number(item.amount).toFixed(2),
+      getPaid(item).toFixed(2),getDue(item).toFixed(2),
+      getStatus(item),item.paymentDate,item.paymentMethod,
+      item.paidFrom,item.reference,item.notes
+    ].map(csvCell).join(","));
+  });
+
+  const csv="\uFEFF"+lines.join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="MoneyTools-Expense-Register-"+today()+".csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* -------------------------------------------------------
+   NAVIGATION
+------------------------------------------------------- */
+function goBack(){
+  if(history.length>1){
+    history.back();
+  }else{
+    window.location.href="other-business-tools.html";
+  }
+}
+
+/* -------------------------------------------------------
+   START
+------------------------------------------------------- */
+["filterFrom","filterTo","filterCategory","searchText"].forEach(id=>{
+  $(id).addEventListener("input",renderHistory);
+  $(id).addEventListener("change",renderHistory);
+});
+
+if(loadDatabase()){
+  $("expenseDate").value=today();
+  $("paymentDate").value=today();
+  resetForm();
+  renderAll();
+}
+</script>
+</body>
+</html>
